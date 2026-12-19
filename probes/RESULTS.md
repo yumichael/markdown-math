@@ -35,3 +35,17 @@ See the official [GitHub mathematical-expression documentation](https://docs.git
 The user clarified that the suspected punctuation was a hyphen. [HYPHENS.md](HYPHENS.md) tests each direction in matched headings and prose, with ASCII hyphen-minus, Unicode hyphen, nonbreaking hyphen, en dash, em dash, and Unicode minus sign. In all six variants, math followed by the punctuation and a word renders on GitHub. A word followed by the punctuation immediately before the opening math delimiter does not render. Putting that combination on both sides also fails. These failures occur in ordinary prose as well as headings. Adding whitespace before the opening math delimiter restores rendering in the tested control.
 
 The installed VS Code parser renders all 18 hyphen/dash adjacency cases and their prose matches. The control with ordinary letters touching both dollar delimiters fails in both renderers. The formula containing an internal subtraction sign renders in both. Thus this observed GitHub failure depends on adjacency before the opening delimiter; it is not specific to headings or to the ASCII hyphen.
+
+## Spaced hyphen prefix follow-up
+
+Checked December 19, 2026 against the [spaced hyphen prefix probe](https://github.com/yumichael/markdown-math/blob/cb9b277a46a70fec21c002154529c4a1d6e5d148/probes/SPACED_HYPHENS.md). GitHub’s rendered file preview was inspected visually in Chrome and its accessible math elements were checked. The local comparison generated HTML using the project's pinned markdown-it 14.3.3, VS Code math plugin 1.1.2, and KaTeX 0.19.1; the VS Code preview UI was not inspected.
+
+| Source | GitHub rendered file | Pinned local reference (generated HTML) |
+| --- | --- | --- |
+| `pre-$k$` | Remains literal | Renders |
+| `pre- $k$` | Renders | Renders |
+| `pre-$k$-post` | Remains literal | Renders |
+| `pre- $k$-post` | Renders | Renders |
+| `$k$-post` | Renders | Renders |
+
+The space after the prefix hyphen is sufficient in both tested spaced forms. The hyphen remains visible, the variable renders as math, and a following hyphen can directly follow the closing dollar delimiter.
