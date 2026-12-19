@@ -49,3 +49,7 @@ Checked December 19, 2026 against the [spaced hyphen prefix probe](https://githu
 | `$k$-post` | Renders | Renders |
 
 The space after the prefix hyphen is sufficient in both tested spaced forms. The hyphen remains visible, the variable renders as math, and a following hyphen can directly follow the closing dollar delimiter.
+
+## Local reference revalidation
+
+On December 19, 2026, the project's pinned markdown-it reference was upgraded from 14.3.3 to 15.1.1 with the same VS Code math plugin 1.1.2 and KaTeX 0.19.1. All automated compatibility fixtures in both validation modes, the spaced hyphen HTML rendering regression, the documentation checks, and the Git package installation test passed. This is a local automated revalidation; the earlier GitHub and VS Code rendering observations retain their original versions and methods.
