@@ -1,72 +1,97 @@
-# Markdown math rendering probe
+# Markdown math
 
-Synthetic examples for comparing GitHub's rendered Markdown files with VS Code's built-in Markdown preview. Created November 12, 2026. This is a rendering test, not a claim that every LaTeX command is supported.
+Writing mathematical expressions in Markdown that work in both GitHub’s rendered file view and VS Code’s built-in Markdown preview.
 
-## Heading with inline math $x^2+\alpha$
+- [Writing guide](GUIDE.md): use these rules when writing or reviewing mathematical Markdown.
+- [Rendering probes](probes/README.md), [hyphens](probes/HYPHENS.md), [apostrophes](probes/APOSTROPHES.md), and [results](probes/RESULTS.md): manual compatibility evidence, including deliberately failing examples.
+- [Checker tests](tests/fixtures/math-cases.json): executable compatibility cases.
 
-### Heading with subscripts $a_n+b_n$
+## Installation
 
-Prose: $x^2+\alpha$. Subscripts: $a_n+b_n$. Bold text: **formula $x^2+\alpha$**. Italic text: *formula $x^2+\alpha$*.
+Requires Node.js 22.12 or newer and npm. First include this override in the consuming repository's root `package.json`, merging it with any existing overrides:
 
-- Unordered list: $x^2+\alpha$.
-  - Nested unordered list: $a_n+b_n$.
+```json
+{
+  "overrides": {
+    "@vscode/markdown-it-katex": {
+      "katex": "0.19.1"
+    }
+  }
+}
+```
 
-1. Ordered list: $x^2+\alpha$.
-2. Another ordered item: $\nu_2(p)$.
+The VS Code plugin declares a dependency on KaTeX 0.16, but the checker uses the patched KaTeX version pinned in [package.json](package.json). npm applies overrides only from the root project, so consumers must carry this one override and update it with the package if the pinned KaTeX version changes. The checker rejects a mismatched renderer installation rather than silently using a different version. The package supplies all renderer dependencies; consumers do not need to declare them separately. Install as a development dependency from GitHub, replacing `COMMIT_SHA` with the desired full commit hash:
 
-> Blockquote: $x^2+\alpha$.
+```sh
+npm install --save-dev "git+https://github.com/yumichael/markdown-math.git#COMMIT_SHA"
+```
 
-| Context | Formula $a_n$ |
+Commit the resulting lockfile. No registry publication is required. Use the installed command, not an unpinned network invocation.
+
+## Usage
+
+Check one or more explicit file paths in a single process:
+
+```sh
+npm exec --no -- markdown-math README.md docs/report.md
+npm exec --no -- markdown-math --render README.md docs/report.md
+```
+
+By default, the checker runs compatibility rules without rendering equations. Add `--render` to also catch invalid or unsupported formulas with KaTeX. Neither mode requires network access or a browser after installation. A document without potential math delimiters skips parser loading.
+
+For stdin, use `-` for a single document, or `--stdin-batch` for an array of objects with string fields `path` and `source`. Labels need not refer to files on disk. For example:
+
+```sh
+git show :docs/report.md | npm exec --no -- markdown-math -
+printf '%s' '[{"path":"report.md","source":"Take $x^2$."}]' |
+  npm exec --no -- markdown-math --stdin-batch
+```
+
+Diagnostics use `path:line: [RULE] message` on stderr. Exit status is 0 for no violations, 1 for violations, and 2 for invocation or input errors.
+
+### JavaScript API
+
+```js
+import { checkMath } from 'markdown-math';
+
+const issues = checkMath('Take $x^2$.', { render: true });
+// Each issue has { line, rule, message }; line numbers are one-based.
+```
+
+The default `render` option is false. A caller can reuse the same parser and rendering cache across documents. The checker is read-only and does not select files or format Markdown.
+
+### Repository integration
+
+Reference the [writing guide](https://github.com/yumichael/markdown-math/blob/main/GUIDE.md) from repository agent instructions. For pre-commit, select staged Markdown and pass indexed content to the checker in one process, skipping the checker if no relevant files are staged. For CI, select all maintained Markdown and enable rendering. Keep file selection, Git reads, Markdown formatting, and link checks in the consuming repository. Exclude intentional rendering probes.
+
+## Diagnostics
+
+| Rule | Meaning |
 | --- | --- |
-| Table body | $x^2+\alpha$ |
-| Subscripts | $a_n+b_n$ |
-| Absolute value without literal pipe | $\lvert x\rvert$ |
-| Divisibility without literal pipe | $a\mid b$ |
+| MATH001 | Math delimiters |
+| MATH002 | Delimiter adjacency |
+| MATH003 | Operator-name command |
+| MATH004 | Row breaks |
+| MATH005 | Backticks in formulas |
+| MATH006 | Italic spans |
+| MATH007 | Display layout |
+| MATH008 | Local KaTeX rendering error |
+| MATH009 | Plain-text heading convention |
+| MATH010 | Table pipes |
 
-## Display math
+Markdown parsing can expose a broken table formula as a delimiter error. Successful validation does not establish mathematical correctness or guarantee identical rendering on GitHub and VS Code.
 
-$$
-\sum_{j=1}^{n}j=\frac{n(n+1)}{2}
-$$
+The local reference uses the exact dependency versions recorded in [package.json](package.json) and the [fixtures](tests/fixtures/math-cases.json). The npm override keeps the plugin and the checker on the same patched KaTeX version. This reference does not reproduce either platform exactly. Historical evidence records the renderer versions used in the actual experiments.
 
-- Display math inside a list, indented to belong to the item:
+## Development
 
-  $$
-  x^2+\alpha
-  $$
+```sh
+npm ci
+npm test
+npm run check:docs
+npm run test:package
+```
 
-## Representative commands and environments
+The package smoke test installs a temporary Git snapshot in an isolated consumer with only the documented renderer override and verifies both the initial installation and a locked npm ci. The CI workflow runs the same test. Manual probes intentionally violate the policy and are outside automated document checks. Follow the [guide](GUIDE.md#tracking-the-boundary) when extending the supported subset.
 
-Operator name: $\operatorname{ord}(x)$. Roman operator: $\mathrm{ord}(x)$. Congruence: $H(2N-z)\equiv H(z)\pmod M$.
-
-$$
-\begin{aligned}a+b&=c\\d+e&=f\end{aligned}
-$$
-
-$$
-\begin{pmatrix}a&b\\c&d\end{pmatrix}
-$$
-
-## Delimiter probes
-
-Dollar-delimited positive control: $x^2+\alpha$.
-
-Backtick-in-dollar GitHub alternative: $`x^2+\alpha`$.
-
-Parenthesis delimiters, for comparison: \(x^2+\alpha\).
-
-Bracket delimiters, for comparison:
-
-\[
-x^2+\alpha
-\]
-
-Code span, which should remain literal: `$x^2+\alpha$`.
-
-## Intentional table-pipe conflict
-
-This last example deliberately contains an unescaped literal pipe inside math. Compare it with the `\lvert` example above. A table parser may split the formula into extra cells before math rendering.
-
-| Context | Formula |
-| --- | --- |
-| Literal pipe | $|x|$ |
+The initial checker and executable fixtures were extracted from [rug](https://github.com/yumichael/rug/tree/1a207caed508b0cebe56a9d9ec98f0c1cfe58ba4); the rendering probes retain their historical source and results.
