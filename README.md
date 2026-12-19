@@ -3,7 +3,7 @@
 Writing mathematical expressions in Markdown that work in both GitHub’s rendered file view and VS Code’s built-in Markdown preview.
 
 - [Writing guide](GUIDE.md): use these rules when writing or reviewing mathematical Markdown.
-- [Rendering probes](probes/README.md), [hyphens](probes/HYPHENS.md), [apostrophes](probes/APOSTROPHES.md), and [results](probes/RESULTS.md): manual compatibility evidence, including deliberately failing examples.
+- [Rendering probes](probes/README.md), [hyphens](probes/HYPHENS.md), [spaced hyphen prefixes](probes/SPACED_HYPHENS.md), [apostrophes](probes/APOSTROPHES.md), and [results](probes/RESULTS.md): manual compatibility evidence, including deliberately failing examples.
 - [Checker tests](tests/fixtures/math-cases.json): executable compatibility cases.
 
 ## Installation

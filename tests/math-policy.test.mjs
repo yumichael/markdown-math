@@ -51,3 +51,19 @@ test('the plugin and the checker resolve the same pinned KaTeX', () => {
   assert.equal(require('katex').version, fixtures.localReference.katex);
   assert.equal(pluginRequire('katex').version, fixtures.localReference.katex);
 });
+
+test('spaced hyphen prefixes produce the intended inline math in local HTML', () => {
+  const require = createRequire(import.meta.url);
+  const MarkdownIt = require('markdown-it');
+  const plugin = require('@vscode/markdown-it-katex').default;
+  const parser = new MarkdownIt({ html: true }).use(plugin);
+  for (const source of ['pre- $k$.', 'pre- $k$-post.']) {
+    const tokens = parser.parse(source, {}).flatMap((token) => token.children ?? []);
+    const math = tokens.filter((token) => token.type === 'math_inline');
+    assert.equal(math.length, 1);
+    assert.equal(math[0].content, 'k');
+    const html = parser.render(source);
+    assert.match(html, /pre- <span class="katex">/);
+    assert.match(html, /<annotation[^>]*>k<\/annotation>/);
+  }
+});
