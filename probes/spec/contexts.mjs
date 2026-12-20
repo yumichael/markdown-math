@@ -154,7 +154,8 @@ export function buildContextsCases() {
     id: 'ctx.list.display-same-line',
     title: 'Single-line display math inside list item',
     source: '- Item $$x^2 + \\tau$$',
-    expect: { mathCount: 1, container: 'li', textContains: ['x', '2', 'τ'] },
+    expect: displayMathExpect({ container: 'li', textContains: ['x', '2', 'τ'] }),
+    policy: { kind: 'convention', rules: ['MATH007'] },
   });
 
   // Blockquotes & GitHub admonitions
@@ -184,6 +185,7 @@ export function buildContextsCases() {
     title: 'Single-line display math inside blockquote',
     source: '> $$x^2 + \\tau$$',
     expect: displayMathExpect({ container: 'blockquote', textContains: ['x', '2', 'τ'] }),
+    policy: { kind: 'convention', rules: ['MATH007'] },
   });
   add({
     id: 'ctx.admonition.note-inline',
@@ -196,6 +198,7 @@ export function buildContextsCases() {
     title: 'Display math in GitHub WARNING admonition',
     source: '> [!WARNING]\n>\n> $$\n> x^2 + \\tau\n> $$',
     expect: displayMathExpect({ textContains: ['x', '2', 'τ'] }),
+    policy: { kind: 'convention', rules: ['MATH007'] },
   });
 
   // Tables
@@ -224,7 +227,8 @@ export function buildContextsCases() {
     id: 'ctx.table.display-in-cell',
     title: 'Double-dollar math inside table cell',
     source: '| Cell |\n| --- |\n| $$x^2$$ |',
-    expect: { mathCount: 1, container: 'table', tableRows: 1, tableCols: 1, textContains: ['x', '2'] },
+    expect: displayMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['x', '2'] }),
+    policy: { kind: 'convention', rules: ['MATH007'] },
   });
 
   // Links & images

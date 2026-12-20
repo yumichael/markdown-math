@@ -4,12 +4,14 @@ import {
   analyzeCaseHtml,
   resolveFootnoteHtml,
   sliceRenderedDocument,
+  stripMrowGrouping,
   verifyFileCanaries,
 } from '../src/analyze.mjs';
 import {
   computeFingerprint,
   computeInfraFingerprint,
   diffRunAgainstBaseline,
+  formatDiffMarkdown,
   toBaseline,
 } from '../src/diff.mjs';
 
@@ -234,4 +236,68 @@ test('diffing catches display flips, semantic MathML changes, pure mrow informat
     behaviorChanges: [],
   }]);
   assert.notEqual(fp1, fp2);
+});
+
+test('stripMrowGrouping preserves positional operand boundaries inside mfrac/msup', () => {
+  const frac1 = '<math><mfrac><mrow><mi>a</mi><mi>b</mi></mrow><mi>c</mi></mfrac></math>';
+  const frac2 = '<math><mfrac><mi>a</mi><mrow><mi>b</mi><mi>c</mi></mrow></mfrac></math>';
+  assert.notEqual(stripMrowGrouping(frac1), stripMrowGrouping(frac2));
+  assert.equal(
+    stripMrowGrouping('<math><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>'),
+    '<math><mi>x</mi><mo>+</mo><mn>1</mn></math>',
+  );
+});
+
+test('enforces expect.stripped, positional prefix/suffix, KaTeX non-self-matching span, and mover accent reconstruction', () => {
+  const exposedComment = analyzeCaseHtml(
+    { id: 'fp.html.comment', expect: { mathCount: 0, stripped: true } },
+    '<p>&lt;!-- $x$ --&gt;</p>',
+    { platform: 'github' },
+  );
+  assert.equal(exposedComment.matchesExpectation, false);
+
+  const swappedPrefix = analyzeCaseHtml(
+    { id: 'adj.swap', expect: { mathCount: 1, display: ['inline'], prefixText: 'word-', suffixText: '-post' } },
+    '<p>-post <math-renderer class="js-inline-math"><math><mi>H</mi></math></math-renderer> word-</p>',
+    { platform: 'github' },
+  );
+  assert.equal(swappedPrefix.status, 'altered');
+  assert.equal(swappedPrefix.matchesExpectation, false);
+
+  // KaTeX <span class="katex"> must NOT self-match expect.container: "span"
+  const lostSpan = analyzeCaseHtml(
+    { id: 'ctx.html.span-inline', expect: { mathCount: 1, display: ['inline'], container: 'span', textContains: ['x', '2'] } },
+    '<p>Text <span class="katex"><span class="katex-mathml"><math><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span></span> end.</p>',
+    { platform: 'vscode' },
+  );
+  assert.equal(lostSpan.status, 'structural-break');
+  assert.equal(lostSpan.matchesExpectation, false);
+
+  // KaTeX <mover> accented letters reconstruct to NFC precomposed letters
+  const accented = analyzeCaseHtml(
+    { id: 'uni.combining.precomposed-latin', expect: { mathCount: 1, display: ['inline'], textContains: ['é', 'ñ'] } },
+    '<p><span class="katex"><span class="katex-mathml"><math><semantics><mrow><mover><mtext>e</mtext><mo>ˊ</mo></mover><mo>+</mo><mover><mtext>n</mtext><mo>~</mo></mover></mrow></semantics></math></span></span></p>',
+    { platform: 'vscode' },
+  );
+  assert.equal(accented.status, 'rendered');
+  assert.equal(accented.matchesExpectation, true);
+});
+
+test('formatDiffMarkdown surfaces added and removed baseline coverage counts', () => {
+  const baseline = toBaseline({
+    platform: 'github',
+    meta: { date: '2026-12-01', versions: {} },
+    results: { oldCase: { status: 'rendered', matchesExpectation: true, mathCount: 1, display: ['inline'] } },
+  });
+  const current = {
+    platform: 'github',
+    meta: { date: '2026-12-20', versions: {} },
+    results: { newCase: { status: 'rendered', matchesExpectation: true, mathCount: 1, display: ['inline'] } },
+    infraErrors: [],
+  };
+  const diff = diffRunAgainstBaseline(current, baseline);
+  const md = formatDiffMarkdown([diff]);
+  assert.match(md, /\+1 \/ -1/);
+  assert.match(md, /newCase/);
+  assert.match(md, /oldCase/);
 });

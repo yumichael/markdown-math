@@ -77,24 +77,27 @@ jobs:
           printf '\n---\n\n' >> "$GITHUB_STEP_SUMMARY"
           cat monitor/out/audit.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Synthesize fallback infrastructure report on earlier failure
+      - name: Record workflow failure into infrastructure report
         if: failure()
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           JOB_SHA: ${{ github.sha }}
         run: |
-          if [ ! -f monitor/out/report.json ]; then
-            mkdir -p monitor/out
-            node -e '
-              const fs = require("node:fs");
-              const now = new Date().toISOString();
+          mkdir -p monitor/out
+          node -e '
+            const fs = require("node:fs");
+            const reportPath = "monitor/out/report.json";
+            const mdPath = "monitor/out/report.md";
+            const now = new Date().toISOString();
+            const runUrl = process.env.RUN_URL;
+            if (!fs.existsSync(reportPath)) {
               const msg = "Monitor workflow failed before report.json was written; inspect the workflow logs.";
               const report = {
                 generatedAt: now,
                 sourceRevision: process.env.JOB_SHA,
                 githubRef: process.env.JOB_SHA,
                 fingerprint: null,
-                runUrl: process.env.RUN_URL,
+                runUrl,
                 meaningfulCount: 0,
                 infraErrorCount: 1,
                 diffs: [{
@@ -110,10 +113,32 @@ jobs:
                   infraErrors: [msg],
                 }],
               };
-              fs.writeFileSync("monitor/out/report.json", JSON.stringify(report, null, 2) + "\n");
-              fs.writeFileSync("monitor/out/report.md", `# Rendering Compatibility Probe Report\n\nWorkflow failure before report generation.\n\nRun: ${process.env.RUN_URL}\n`);
-            '
-          fi
+              fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
+              fs.writeFileSync(mdPath, `# Rendering Compatibility Probe Report\n\nWorkflow failure before report generation.\n\nRun: ${runUrl}\n`);
+            } else {
+              const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+              if ((report.infraErrorCount ?? 0) === 0) {
+                const msg = "A workflow step failed after report.json was written (for example, policy audit); inspect the workflow logs.";
+                report.infraErrorCount = 1;
+                report.diffs = report.diffs ?? [];
+                report.diffs.push({
+                  platform: "workflow",
+                  hasBaseline: false,
+                  summary: { total: 0, matchesExpectation: 0, regressions: 0, improvements: 0, behaviorChanges: 0, informational: 0, addedCases: 0, removedCases: 0, infraErrors: 1, meaningfulCount: 0 },
+                  regressions: [],
+                  improvements: [],
+                  behaviorChanges: [],
+                  informational: [],
+                  addedCases: [],
+                  removedCases: [],
+                  infraErrors: [msg],
+                });
+                fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
+                const prevMd = fs.existsSync(mdPath) ? fs.readFileSync(mdPath, "utf8") : "";
+                fs.writeFileSync(mdPath, `${prevMd}\n## Workflow failure\n\n- ${msg}\n`);
+              }
+            }
+          '
 
       - name: Upload diagnostic artifacts
         if: always()

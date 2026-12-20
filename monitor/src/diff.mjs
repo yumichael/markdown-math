@@ -188,11 +188,12 @@ export function formatDiffMarkdown(diffs, { fingerprint = null, runUrl = null } 
   if (runUrl) lines.push(`Workflow run: ${runUrl}`, '');
   if (fingerprint) lines.push(`Delta fingerprint: \`${fingerprint}\``, '');
 
-  lines.push('| Platform | Cases | Matches | Regressions | Improvements | Behavior changes | Infra errors |');
-  lines.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: |');
+  lines.push('| Platform | Cases | Matches | Regressions | Improvements | Behavior changes | Unmatched (+ / -) | Infra errors |');
+  lines.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
   for (const d of diffs) {
     const s = d.summary;
-    lines.push(`| ${d.platform} | ${s.total} | ${s.matchesExpectation} | ${s.regressions} | ${s.improvements} | ${s.behaviorChanges} | ${s.infraErrors} |`);
+    const unmatched = d.hasBaseline ? `+${s.addedCases} / -${s.removedCases}` : 'no baseline';
+    lines.push(`| ${d.platform} | ${s.total} | ${s.matchesExpectation} | ${s.regressions} | ${s.improvements} | ${s.behaviorChanges} | ${unmatched} | ${s.infraErrors} |`);
   }
   lines.push('');
 
@@ -229,6 +230,18 @@ export function formatDiffMarkdown(diffs, { fingerprint = null, runUrl = null } 
     renderDeltaTable('Compatibility improvements', d.improvements);
     renderDeltaTable('Behavioral changes', d.behaviorChanges);
 
+    if (d.hasBaseline && (d.addedCases.length > 0 || d.removedCases.length > 0)) {
+      lines.push(`### Unmatched baseline coverage (+${d.addedCases.length} added, -${d.removedCases.length} removed)`, '');
+      if (d.addedCases.length > 0) {
+        const ids = d.addedCases.slice(0, 20).map((c) => `\`${c.id}\``).join(', ');
+        lines.push(`- Added (no baseline yet): ${ids}${d.addedCases.length > 20 ? ` (+${d.addedCases.length - 20} more)` : ''}`);
+      }
+      if (d.removedCases.length > 0) {
+        const ids = d.removedCases.slice(0, 20).map((c) => `\`${c.id}\``).join(', ');
+        lines.push(`- Removed from catalog: ${ids}${d.removedCases.length > 20 ? ` (+${d.removedCases.length - 20} more)` : ''}`);
+      }
+      lines.push('');
+    }
     if (d.summary.informational > 0) {
       lines.push(`_Informational <mrow>-only grouping diffs (not alerting): ${d.summary.informational}_`, '');
     }

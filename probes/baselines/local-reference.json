@@ -3,7 +3,7 @@
   "platform": "local-reference",
   "meta": {
     "date": "2026-12-20",
-    "sourceRevision": "34b7f4f75b2255d65ae9d197eca009f5129e4e5f",
+    "sourceRevision": "6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4",
     "versions": {
       "markdown-it": "15.1.1",
       "@vscode/markdown-it-katex": "1.1.2",
@@ -6647,18 +6647,14 @@
       ]
     },
     "uni.combining.precomposed-latin": {
-      "status": "altered",
-      "matchesExpectation": false,
+      "status": "rendered",
+      "matchesExpectation": true,
       "mathCount": 1,
       "display": [
         "inline"
       ],
       "mathml": [
         "<math><mrow><mover><mi>e</mi><mo>ˊ</mo></mover><mo>+</mo><mover><mi>n</mi><mo>~</mo></mover></mrow></math>"
-      ],
-      "reasons": [
-        "expected math token \"é\" missing from \"e ˊ + n ~\"",
-        "expected math token \"ñ\" missing from \"e ˊ + n ~\""
       ]
     },
     "uni.greek.alpha": {
@@ -6982,17 +6978,14 @@
       ]
     },
     "uni.text.greek-word": {
-      "status": "altered",
-      "matchesExpectation": false,
+      "status": "rendered",
+      "matchesExpectation": true,
       "mathCount": 1,
       "display": [
         "inline"
       ],
       "mathml": [
         "<math><mrow><mrow><mtext>λ</mtext><mover><mtext>ο</mtext><mo>ˊ</mo></mover><mtext>γος</mtext></mrow><mo>+</mo><mi>x</mi></mrow></math>"
-      ],
-      "reasons": [
-        "expected math token \"λόγος\" missing from \"λ ο ˊ γος + x\""
       ]
     },
     "uni.text.latin-accents": {

@@ -54,7 +54,7 @@ export function buildDelimitersCases() {
     id: 'delim.display.inline-in-prose',
     title: 'Double dollar embedded inside a paragraph',
     source: 'Before $$x^2+\\tau$$ after.',
-    expect: { mathCount: 1, mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] },
+    expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] }),
     policy: { kind: 'convention', rules: ['MATH007'] },
   });
   add({
@@ -200,12 +200,14 @@ export function buildDelimitersCases() {
     title: 'Tilde fenced math block',
     source: '~~~math\nx^2 + \\tau\n~~~',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] }),
+    policy: { kind: 'convention', rules: [] },
   });
   add({
     id: 'delim.alt.fenced-math-four-backticks',
     title: 'Four-backtick fenced math block',
     source: '````math\nx^2 + \\tau\n````',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] }),
+    policy: { kind: 'convention', rules: [] },
   });
 
   // Multiline inline math

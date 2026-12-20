@@ -33,6 +33,7 @@ export function buildCollisionsCases() {
     title: 'Double-escaped norm pipe inside table math',
     source: '| Norm |\n| --- |\n| $\\|x\\|$ |',
     expect: inlineMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['x'] }),
+    policy: { kind: 'convention', rules: ['MATH010'] },
   });
   add({
     id: 'col.pipe.table-lvert-rvert',

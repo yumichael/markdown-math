@@ -129,7 +129,7 @@ export function buildUnicodeCases() {
 
   // 8. Non-ASCII text inside \text{...}
   const nonAsciiText = [
-    ['latin-accents', '\\text{café} + x', ['caf', 'x']],
+    ['latin-accents', '\\text{café} + x', ['café', 'x']],
     ['greek-word', '\\text{λόγος} + x', ['λόγος', 'x']],
     ['cjk', '\\text{函数}(x)', ['函数', 'x']],
     ['cyrillic', '\\text{сумма} = n', ['сумма', 'n']],

@@ -4,7 +4,7 @@
   "meta": {
     "date": "2026-12-20",
     "repo": "yumichael/markdown-math",
-    "sourceRevision": "34b7f4f75b2255d65ae9d197eca009f5129e4e5f",
+    "sourceRevision": "6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4",
     "method": "Playwright Chromium against public GitHub blob pages",
     "versions": {
       "chromium": "161.0.8219.4",
@@ -14,20 +14,20 @@
       "node": "v26.13.0"
     },
     "fileUrls": {
-      "delimiters.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/delimiters.md",
-      "unclosed-inline-open.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unclosed-inline-open.md",
-      "unclosed-inline-close.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unclosed-inline-close.md",
-      "unclosed-inline-three.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unclosed-inline-three.md",
-      "unclosed-display-open.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unclosed-display-open.md",
-      "adjacency.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/adjacency.md",
-      "contexts.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/contexts.md",
-      "collisions.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/collisions.md",
-      "collisions-html-em.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/collisions-html-em.md",
-      "collisions-html-comment.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/collisions-html-comment.md",
-      "commands.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/commands.md",
-      "environments.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/environments.md",
-      "unicode.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unicode.md",
-      "false-positives.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/false-positives.md"
+      "delimiters.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/delimiters.md",
+      "unclosed-inline-open.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unclosed-inline-open.md",
+      "unclosed-inline-close.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unclosed-inline-close.md",
+      "unclosed-inline-three.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unclosed-inline-three.md",
+      "unclosed-display-open.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unclosed-display-open.md",
+      "adjacency.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/adjacency.md",
+      "contexts.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/contexts.md",
+      "collisions.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/collisions.md",
+      "collisions-html-em.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/collisions-html-em.md",
+      "collisions-html-comment.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/collisions-html-comment.md",
+      "commands.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/commands.md",
+      "environments.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/environments.md",
+      "unicode.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unicode.md",
+      "false-positives.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/false-positives.md"
     }
   },
   "results": {
@@ -135,7 +135,9 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre-\" missing before math in \"pre-$H$-post\"",
+        "expected suffix text \"-post\" missing after math in \"pre-$H$-post\""
       ]
     },
     "adj.hyphen.both.u2010": {
@@ -144,7 +146,9 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre‐\" missing before math in \"pre‐$H$‐post\"",
+        "expected suffix text \"‐post\" missing after math in \"pre‐$H$‐post\""
       ]
     },
     "adj.hyphen.both.u2011": {
@@ -153,7 +157,9 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre‑\" missing before math in \"pre‑$H$‑post\"",
+        "expected suffix text \"‑post\" missing after math in \"pre‑$H$‑post\""
       ]
     },
     "adj.hyphen.both.u2013": {
@@ -162,7 +168,9 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre–\" missing before math in \"pre–$H$–post\"",
+        "expected suffix text \"–post\" missing after math in \"pre–$H$–post\""
       ]
     },
     "adj.hyphen.both.u2014": {
@@ -171,7 +179,9 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre—\" missing before math in \"pre—$H$—post\"",
+        "expected suffix text \"—post\" missing after math in \"pre—$H$—post\""
       ]
     },
     "adj.hyphen.both.u2212": {
@@ -180,7 +190,9 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre−\" missing before math in \"pre−$H$−post\"",
+        "expected suffix text \"−post\" missing after math in \"pre−$H$−post\""
       ]
     },
     "adj.hyphen.heading-prefix.ascii": {
@@ -320,7 +332,8 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word-\" missing before math in \"word-$H$\""
       ]
     },
     "adj.hyphen.prefix.u2010": {
@@ -329,7 +342,8 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word‐\" missing before math in \"word‐$H$\""
       ]
     },
     "adj.hyphen.prefix.u2011": {
@@ -338,7 +352,8 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word‑\" missing before math in \"word‑$H$\""
       ]
     },
     "adj.hyphen.prefix.u2013": {
@@ -347,7 +362,8 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word–\" missing before math in \"word–$H$\""
       ]
     },
     "adj.hyphen.prefix.u2014": {
@@ -356,7 +372,8 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word—\" missing before math in \"word—$H$\""
       ]
     },
     "adj.hyphen.prefix.u2212": {
@@ -365,7 +382,8 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word−\" missing before math in \"word−$H$\""
       ]
     },
     "adj.hyphen.spaced-both": {
@@ -798,7 +816,8 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word'\" missing before math in \"word'$H$.\""
       ]
     },
     "adj.quote.ascii-apos-prefix-word-suffix": {
@@ -838,7 +857,8 @@
       "mathCount": 0,
       "display": [],
       "reasons": [
-        "expected 1 math element(s), got 0"
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word’\" missing before math in \"word’$H$.\""
       ]
     },
     "adj.quote.curly-apos-prefix-word-suffix": {
@@ -4399,14 +4419,17 @@
       ]
     },
     "ctx.list.display-same-line": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "altered",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
       "mathml": [
         "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ],
+      "reasons": [
+        "math[0] expected display mode, got inline"
       ]
     },
     "ctx.list.ordered": {
@@ -4486,14 +4509,17 @@
       ]
     },
     "ctx.table.display-in-cell": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "altered",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
       "mathml": [
         "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ],
+      "reasons": [
+        "math[0] expected display mode, got inline"
       ]
     },
     "ctx.table.header-and-cells": {
@@ -4765,14 +4791,17 @@
       ]
     },
     "delim.display.inline-in-prose": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "altered",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
       "mathml": [
         "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ],
+      "reasons": [
+        "math[0] expected display mode, got inline"
       ]
     },
     "delim.display.multiline-formula": {

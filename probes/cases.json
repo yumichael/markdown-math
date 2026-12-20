@@ -206,6 +206,9 @@
       "source": "Before $$x^2+\\tau$$ after.",
       "expect": {
         "mathCount": 1,
+        "display": [
+          "display"
+        ],
         "mathmlTags": [
           "msup"
         ],
@@ -801,6 +804,10 @@
           "τ"
         ]
       },
+      "policy": {
+        "kind": "convention",
+        "rules": []
+      },
       "file": "delimiters.md"
     },
     {
@@ -821,6 +828,10 @@
           "2",
           "τ"
         ]
+      },
+      "policy": {
+        "kind": "convention",
+        "rules": []
       },
       "file": "delimiters.md"
     },
@@ -3640,11 +3651,20 @@
       "source": "- Item $$x^2 + \\tau$$",
       "expect": {
         "mathCount": 1,
+        "display": [
+          "display"
+        ],
         "container": "li",
         "textContains": [
           "x",
           "2",
           "τ"
+        ]
+      },
+      "policy": {
+        "kind": "convention",
+        "rules": [
+          "MATH007"
         ]
       },
       "file": "contexts.md"
@@ -3734,6 +3754,12 @@
           "τ"
         ]
       },
+      "policy": {
+        "kind": "convention",
+        "rules": [
+          "MATH007"
+        ]
+      },
       "file": "contexts.md"
     },
     {
@@ -3768,6 +3794,12 @@
           "x",
           "2",
           "τ"
+        ]
+      },
+      "policy": {
+        "kind": "convention",
+        "rules": [
+          "MATH007"
         ]
       },
       "file": "contexts.md"
@@ -3825,12 +3857,21 @@
       "source": "| Cell |\n| --- |\n| $$x^2$$ |",
       "expect": {
         "mathCount": 1,
+        "display": [
+          "display"
+        ],
         "container": "table",
         "tableRows": 1,
         "tableCols": 1,
         "textContains": [
           "x",
           "2"
+        ]
+      },
+      "policy": {
+        "kind": "convention",
+        "rules": [
+          "MATH007"
         ]
       },
       "file": "contexts.md"
@@ -4563,6 +4604,12 @@
         "tableCols": 1,
         "textContains": [
           "x"
+        ]
+      },
+      "policy": {
+        "kind": "convention",
+        "rules": [
+          "MATH010"
         ]
       },
       "file": "collisions.md"
@@ -10462,7 +10509,7 @@
           "inline"
         ],
         "textContains": [
-          "caf",
+          "café",
           "x"
         ]
       },
