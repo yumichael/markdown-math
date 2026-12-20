@@ -1,0 +1,12 @@
+{
+  "name": "markdown-math-preview-smoke-ext",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./ext.cjs"
+}

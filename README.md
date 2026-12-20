@@ -3,8 +3,9 @@
 Writing mathematical expressions in Markdown that work in both GitHub’s rendered file view and VS Code’s built-in Markdown preview.
 
 - [Writing guide](GUIDE.md): use these rules when writing or reviewing mathematical Markdown.
-- [Rendering probes](probes/README.md), [hyphens](probes/HYPHENS.md), [spaced hyphen prefixes](probes/SPACED_HYPHENS.md), [apostrophes](probes/APOSTROPHES.md), and [results](probes/RESULTS.md): manual compatibility evidence, including deliberately failing examples.
-- [Checker tests](tests/fixtures/math-cases.json): executable compatibility cases.
+- [Automated compatibility monitor](probes/MONITORING.md) and [probe catalog](probes/cases.json): machine-readable rendering probe suite, generated public Markdown probes under `probes/generated/`, platform baselines, and monthly GitHub/VS Code monitoring.
+- [Historical manual probes](probes/README.md), [hyphens](probes/HYPHENS.md), [spaced hyphen prefixes](probes/SPACED_HYPHENS.md), [apostrophes](probes/APOSTROPHES.md), and [results](probes/RESULTS.md): fixed-commit historical compatibility evidence, including deliberately failing examples.
+- [Checker tests](tests/math-policy.test.mjs) and [checker-only fixtures](tests/fixtures/math-cases.json): executable policy tests combining probe-backed policy cases with checker-only syntax and regression cases.
 
 ## Installation
 

@@ -1,0 +1,6849 @@
+{
+  "schemaVersion": 1,
+  "platform": "github",
+  "meta": {
+    "date": "2026-12-20",
+    "repo": "yumichael/markdown-math",
+    "sourceRevision": "6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4",
+    "method": "Playwright Chromium against public GitHub blob pages",
+    "versions": {
+      "chromium": "161.0.8219.4",
+      "mathRendererAssets": [
+        "https://github.githubassets.com/assets/chunk-lazy-element-math-renderer-fd04ef23166d3e17.js"
+      ],
+      "node": "v26.13.0"
+    },
+    "fileUrls": {
+      "delimiters.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/delimiters.md",
+      "unclosed-inline-open.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unclosed-inline-open.md",
+      "unclosed-inline-close.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unclosed-inline-close.md",
+      "unclosed-inline-three.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unclosed-inline-three.md",
+      "unclosed-display-open.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unclosed-display-open.md",
+      "adjacency.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/adjacency.md",
+      "contexts.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/contexts.md",
+      "collisions.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/collisions.md",
+      "collisions-html-em.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/collisions-html-em.md",
+      "collisions-html-comment.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/collisions-html-comment.md",
+      "commands.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/commands.md",
+      "environments.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/environments.md",
+      "unicode.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/unicode.md",
+      "false-positives.md": "https://github.com/yumichael/markdown-math/blob/6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4/probes/generated/false-positives.md"
+    }
+  },
+  "results": {
+    "adj.bracket.cjk-corners": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.bracket.curly": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.bracket.guillemets": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.bracket.parens": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>",
+        "<math><mi>N</mi></math>"
+      ]
+    },
+    "adj.bracket.square": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.emoji.prefix": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.emoji.suffix": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.heading.apos-prefix": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.heading.apos-suffix": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.heading.cjk-both": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.hyphen.both.ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre-\" missing before math in \"pre-$H$-post\"",
+        "expected suffix text \"-post\" missing after math in \"pre-$H$-post\""
+      ]
+    },
+    "adj.hyphen.both.u2010": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre‐\" missing before math in \"pre‐$H$‐post\"",
+        "expected suffix text \"‐post\" missing after math in \"pre‐$H$‐post\""
+      ]
+    },
+    "adj.hyphen.both.u2011": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre‑\" missing before math in \"pre‑$H$‑post\"",
+        "expected suffix text \"‑post\" missing after math in \"pre‑$H$‑post\""
+      ]
+    },
+    "adj.hyphen.both.u2013": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre–\" missing before math in \"pre–$H$–post\"",
+        "expected suffix text \"–post\" missing after math in \"pre–$H$–post\""
+      ]
+    },
+    "adj.hyphen.both.u2014": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre—\" missing before math in \"pre—$H$—post\"",
+        "expected suffix text \"—post\" missing after math in \"pre—$H$—post\""
+      ]
+    },
+    "adj.hyphen.both.u2212": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"pre−\" missing before math in \"pre−$H$−post\"",
+        "expected suffix text \"−post\" missing after math in \"pre−$H$−post\""
+      ]
+    },
+    "adj.hyphen.heading-prefix.ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.hyphen.heading-prefix.u2010": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.hyphen.heading-prefix.u2011": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.hyphen.heading-prefix.u2013": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.hyphen.heading-prefix.u2014": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.hyphen.heading-prefix.u2212": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.hyphen.heading-suffix.ascii": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.heading-suffix.u2010": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.heading-suffix.u2011": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.heading-suffix.u2013": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.heading-suffix.u2014": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.heading-suffix.u2212": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.inside-math-control": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi><mo>−</mo><mn>1</mn></math>"
+      ]
+    },
+    "adj.hyphen.prefix.ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word-\" missing before math in \"word-$H$\""
+      ]
+    },
+    "adj.hyphen.prefix.u2010": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word‐\" missing before math in \"word‐$H$\""
+      ]
+    },
+    "adj.hyphen.prefix.u2011": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word‑\" missing before math in \"word‑$H$\""
+      ]
+    },
+    "adj.hyphen.prefix.u2013": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word–\" missing before math in \"word–$H$\""
+      ]
+    },
+    "adj.hyphen.prefix.u2014": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word—\" missing before math in \"word—$H$\""
+      ]
+    },
+    "adj.hyphen.prefix.u2212": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word−\" missing before math in \"word−$H$\""
+      ]
+    },
+    "adj.hyphen.spaced-both": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.spaced-prefix": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>k</mi></math>"
+      ]
+    },
+    "adj.hyphen.spaced-prefix-unspaced-suffix": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>k</mi></math>"
+      ]
+    },
+    "adj.hyphen.suffix.ascii": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.suffix.u2010": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.suffix.u2011": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.suffix.u2013": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.suffix.u2014": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.hyphen.suffix.u2212": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.op.both.equals": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.both.pipe": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.both.plus": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.both.slash": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.both.star": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.both.tilde": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.prefix.equals": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.prefix.pipe": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.prefix.plus": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.prefix.slash": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.prefix.star": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.prefix.tilde": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.op.suffix.equals": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.op.suffix.pipe": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.op.suffix.plus": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.op.suffix.slash": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.op.suffix.star": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.op.suffix.tilde": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.punct.prefix.bang": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.punct.prefix.colon": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.punct.prefix.comma": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.punct.prefix.ellipsis": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.punct.prefix.period": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.punct.prefix.question": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.punct.prefix.semicolon": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.punct.suffix.bang": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.punct.suffix.colon": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.punct.suffix.comma": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.punct.suffix.ellipsis": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.punct.suffix.period": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.punct.suffix.question": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.punct.suffix.semicolon": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.quote.ascii-apos-possessive": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.quote.ascii-apos-prefix": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word'\" missing before math in \"word'$H$.\""
+      ]
+    },
+    "adj.quote.ascii-apos-prefix-word-suffix": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.quote.ascii-apos-suffix-word": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.quote.curly-apos-possessive": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.quote.curly-apos-prefix": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0",
+        "expected prefix text \"word’\" missing before math in \"word’$H$.\""
+      ]
+    },
+    "adj.quote.curly-apos-prefix-word-suffix": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.quote.curly-apos-suffix-word": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.quote.double-prefix-after-word": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.quote.double-wrapped-ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.quote.double-wrapped-curly": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.quote.prime-control": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>H</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+      ]
+    },
+    "adj.quote.single-wrapped-ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.quote.single-wrapped-curly": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.both.cjk-zhong": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.both.digit-ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.both.greek-alpha": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.both.letter-ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.both.underscore": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.plural-s": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.prefix.cjk-zhong": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.prefix.digit-ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.prefix.greek-alpha": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.prefix.letter-ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.prefix.underscore": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.suffix.cjk-zhong": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.word.suffix.digit-ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.suffix.greek-alpha": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "adj.word.suffix.letter-ascii": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.suffix.underscore": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "adj.word.touching-words": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "cmd.accent.acute": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>x</mi><mo>´</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.bar": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>x</mi><mo>¯</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.bcancel": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><menclose notation=\"downdiagonalstrike\"><mi>x</mi></menclose></math>"
+      ]
+    },
+    "cmd.accent.boxed": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><menclose notation=\"box\"><mstyle displaystyle=\"true\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></mstyle></menclose></math>"
+      ]
+    },
+    "cmd.accent.breve": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>x</mi><mo>˘</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.cancel": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><menclose notation=\"updiagonalstrike\"><mi>x</mi></menclose></math>"
+      ]
+    },
+    "cmd.accent.check": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>x</mi><mo>ˇ</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.ddot": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>x</mi><mo>¨</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.dot": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>x</mi><mo>˙</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.grave": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>x</mi><mo>`</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.hat": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>x</mi><mo>^</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.overline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mo>―</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.overrightarrow": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>→</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.tilde": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>x</mi><mo>~</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.underline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><munder><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><mo>―</mo></munder></math>"
+      ]
+    },
+    "cmd.accent.vec": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>v</mi><mo>→</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.widehat": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mrow><mi>x</mi><mi>y</mi></mrow><mo>^</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.widetilde": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mi>G</mi><mo>~</mo></mover></math>"
+      ]
+    },
+    "cmd.accent.xcancel": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><menclose notation=\"updiagonalstrike downdiagonalstrike\"><mi>x</mi></menclose></math>"
+      ]
+    },
+    "cmd.annot.color": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mstyle mathcolor=\"red\"><mi>x</mi></mstyle><mo>+</mo><mi>y</mi></math>"
+      ]
+    },
+    "cmd.annot.colorbox": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "cmd.annot.href": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "cmd.annot.overbrace": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mover><mstyle displaystyle=\"true\"><mover><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mo>⏞</mo></mover></mstyle><mn>2</mn></mover></math>"
+      ]
+    },
+    "cmd.annot.overset": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mover><mo>=</mo><mo>?</mo></mover><mi>b</mi></math>"
+      ]
+    },
+    "cmd.annot.stackrel": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mover><mo>=</mo><mtext>def</mtext></mover><mi>b</mi></math>"
+      ]
+    },
+    "cmd.annot.textcolor": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mstyle mathcolor=\"blue\"><mi>x</mi></mstyle><mo>+</mo><mi>y</mi></math>"
+      ]
+    },
+    "cmd.annot.underbrace": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><munder><mstyle displaystyle=\"true\"><munder><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mo>⏟</mo></munder></mstyle><mtext>sum</mtext></munder></math>"
+      ]
+    },
+    "cmd.annot.underset": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><munder><mo>=</mo><mo>∗</mo></munder><mi>b</mi></math>"
+      ]
+    },
+    "cmd.annot.url": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "cmd.arrow.hookrightarrow": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>A</mi><mo>↪</mo><mi>B</mi></math>"
+      ]
+    },
+    "cmd.arrow.iff": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>P</mi><mo>⟺</mo><mi>Q</mi></math>"
+      ]
+    },
+    "cmd.arrow.implies": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>P</mi><mo>⟹</mo><mi>Q</mi></math>"
+      ]
+    },
+    "cmd.arrow.leftarrow": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>←</mo><mi>b</mi></math>"
+      ]
+    },
+    "cmd.arrow.leftrightarrow": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>↔</mo><mi>b</mi></math>"
+      ]
+    },
+    "cmd.arrow.mapsto": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>↦</mo><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "cmd.arrow.rightarrow": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>→</mo><mi>b</mi></math>"
+      ]
+    },
+    "cmd.arrow.to": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>f</mi><mo>:</mo><mi>X</mi><mo>→</mo><mi>Y</mi></math>"
+      ]
+    },
+    "cmd.arrow.twoheadrightarrow": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>A</mi><mo>↠</mo><mi>B</mi></math>"
+      ]
+    },
+    "cmd.arrow.xleftarrow": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>A</mi><munderover><mo>←</mo><mpadded><mi>g</mi></mpadded><mpadded><mi>f</mi></mpadded></munderover><mi>B</mi></math>"
+      ]
+    },
+    "cmd.arrow.xrightarrow": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>A</mi><mover><mo>→</mo><mpadded><mi>f</mi></mpadded></mover><mi>B</mi></math>"
+      ]
+    },
+    "cmd.delim.big-sizes": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>(</mo><mo>(</mo><mo>(</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>)</mo><mo>)</mo><mo>)</mo></math>"
+      ]
+    },
+    "cmd.delim.double-vert": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>‖</mo><mi>x</mi><mo>‖</mo></math>"
+      ]
+    },
+    "cmd.delim.langle-rangle": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>⟨</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>⟩</mo></math>"
+      ]
+    },
+    "cmd.delim.lceil-rceil": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>⌈</mo><mi>x</mi><mo>⌉</mo></math>"
+      ]
+    },
+    "cmd.delim.left-right-braces": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "Missing or unrecognized delimiter for \\left"
+      ],
+      "reasons": [
+        "render error: Missing or unrecognized delimiter for \\left"
+      ]
+    },
+    "cmd.delim.left-right-brackets": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><mo>[</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>]</mo></mrow></math>"
+      ]
+    },
+    "cmd.delim.left-right-dot": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mrow><mo></mo><mfrac><mrow><mi>d</mi><mi>f</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>|</mo></mrow><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></msub></math>"
+      ]
+    },
+    "cmd.delim.left-right-parens": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mfrac><mi>a</mi><mi>b</mi></mfrac><mo>)</mo></mrow></math>"
+      ]
+    },
+    "cmd.delim.lfloor-rfloor": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>⌊</mo><mi>x</mi><mo>⌋</mo></math>"
+      ]
+    },
+    "cmd.delim.lvert-rvert": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>|</mo><mi>x</mi><mo>|</mo></math>"
+      ]
+    },
+    "cmd.delim.middle-vert": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "Missing or unrecognized delimiter for \\left"
+      ],
+      "reasons": [
+        "render error: Missing or unrecognized delimiter for \\left"
+      ]
+    },
+    "cmd.eqnum.label-eqref": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "display",
+        "inline"
+      ],
+      "mtables": [
+        {
+          "rows": 1,
+          "colsPerRow": [
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable displaystyle=\"true\"><mlabeledtr><mtd><mtext>(</mtext><mtext>42</mtext><mtext>)</mtext></mtd><mtd><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mtd></mlabeledtr></mtable></math>",
+        "<math><mtext>(42)</mtext></math>"
+      ]
+    },
+    "cmd.eqnum.label-ref": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "display",
+        "inline"
+      ],
+      "mtables": [
+        {
+          "rows": 1,
+          "colsPerRow": [
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable displaystyle=\"true\"><mlabeledtr><mtd><mtext>(</mtext><mtext>43</mtext><mtext>)</mtext></mtd><mtd><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mtd></mlabeledtr></mtable></math>",
+        "<math><mtext>43</mtext></math>"
+      ]
+    },
+    "cmd.eqnum.tag": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 1,
+          "colsPerRow": [
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable displaystyle=\"true\"><mlabeledtr><mtd><mtext>(</mtext><mtext>1</mtext><mtext>)</mtext></mtd><mtd><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mtd></mlabeledtr></mtable></math>"
+      ]
+    },
+    "cmd.eqnum.tag-star": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 1,
+          "colsPerRow": [
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable displaystyle=\"true\"><mlabeledtr><mtd><mtext>[</mtext><mtext>A</mtext><mtext>]</mtext></mtd><mtd><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mtd></mlabeledtr></mtable></math>"
+      ]
+    },
+    "cmd.extra.htmlclass": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\htmlClass"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\htmlClass</mtext><mrow><mi>f</mi><mi>o</mi><mi>o</mi></mrow><mi>x</mi></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\htmlClass"
+      ]
+    },
+    "cmd.extra.htmlstyle": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\htmlStyle"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\htmlStyle</mtext><mrow><mi>c</mi><mi>o</mi><mi>l</mi><mi>o</mi><mi>r</mi><mo>:</mo><mi>r</mi><mi>e</mi><mi>d</mi></mrow><mi>x</mi></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\htmlStyle"
+      ]
+    },
+    "cmd.extra.includegraphics": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\includegraphics"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\includegraphics</mtext><mrow><mi>x</mi><mo>.</mo><mi>p</mi><mi>n</mi><mi>g</mi></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\includegraphics"
+      ]
+    },
+    "cmd.extra.mathclap": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><munder><mo>∑</mo><mpadded><mn>1</mn><mo>≤</mo><mi>i</mi><mo>≤</mo><mi>n</mi></mpadded></munder><msub><mi>a</mi><mi>i</mi></msub></math>"
+      ]
+    },
+    "cmd.extra.mhchem-ce": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><mi mathvariant=\"normal\">H</mi><msub><mpadded><mphantom><mi>A</mi></mphantom></mpadded><mpadded><mn>2</mn></mpadded></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
+      ]
+    },
+    "cmd.extra.operatorname-custom-limits": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow></msub><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.extra.slashed": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\slashed"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\slashed</mtext><mi>∂</mi></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\slashed"
+      ]
+    },
+    "cmd.font.bf-legacy": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"bold\">x</mi></math>"
+      ]
+    },
+    "cmd.font.bm": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\bm"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\bm</mtext><mi>τ</mi></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\bm"
+      ]
+    },
+    "cmd.font.boldsymbol": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"bold-italic\">τ</mi></math>"
+      ]
+    },
+    "cmd.font.cal-legacy": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"script\">C</mi></math>"
+      ]
+    },
+    "cmd.font.mathbb": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"double-struck\">R</mi></math>"
+      ]
+    },
+    "cmd.font.mathbf": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"bold\">v</mi></math>"
+      ]
+    },
+    "cmd.font.mathcal": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"script\">F</mi></math>"
+      ]
+    },
+    "cmd.font.mathfrak": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"fraktur\">g</mi></math>"
+      ]
+    },
+    "cmd.font.mathit": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"italic\">xy</mi></math>"
+      ]
+    },
+    "cmd.font.mathrm": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>Abc</mi></math>"
+      ]
+    },
+    "cmd.font.mathscr": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"script\">F</mi></math>"
+      ]
+    },
+    "cmd.font.mathsf": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"sans-serif\">T</mi></math>"
+      ]
+    },
+    "cmd.font.mathtt": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"monospace\">id</mi></math>"
+      ]
+    },
+    "cmd.font.pmb": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mpadded><mi>τ</mi></mpadded><mi>τ</mi></math>"
+      ]
+    },
+    "cmd.font.rm-legacy": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"normal\">d</mi><mi>x</mi></math>"
+      ]
+    },
+    "cmd.frac.binom": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
+      ]
+    },
+    "cmd.frac.cfrac": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mfrac><mrow><mpadded></mpadded><mn>1</mn></mrow><mrow><mpadded></mpadded><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><mpadded></mpadded><mn>1</mn></mrow><mrow><mpadded></mpadded><mi>x</mi></mrow></mfrac></mrow></mrow></mfrac></math>"
+      ]
+    },
+    "cmd.frac.choose": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
+      ]
+    },
+    "cmd.frac.dbinom": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mstyle displaystyle=\"true\"><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></mstyle></math>"
+      ]
+    },
+    "cmd.frac.dfrac": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mstyle displaystyle=\"true\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></math>"
+      ]
+    },
+    "cmd.frac.frac": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mrow><mi>c</mi><mo>+</mo><mi>d</mi></mrow></mfrac></math>"
+      ]
+    },
+    "cmd.frac.sqrt": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msqrt><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></msqrt></math>"
+      ]
+    },
+    "cmd.frac.sqrt-nth": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mroot><mi>x</mi><mn>3</mn></mroot></math>"
+      ]
+    },
+    "cmd.frac.tbinom": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
+      ]
+    },
+    "cmd.frac.tfrac": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>"
+      ]
+    },
+    "cmd.greek.alpha": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>α</mi></math>"
+      ]
+    },
+    "cmd.greek.epsilon": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ϵ</mi></math>"
+      ]
+    },
+    "cmd.greek.kappa": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>κ</mi></math>"
+      ]
+    },
+    "cmd.greek.nu": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ν</mi></math>"
+      ]
+    },
+    "cmd.greek.phi": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ϕ</mi></math>"
+      ]
+    },
+    "cmd.greek.rho": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ρ</mi></math>"
+      ]
+    },
+    "cmd.greek.sigma": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>σ</mi></math>"
+      ]
+    },
+    "cmd.greek.tau": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>τ</mi></math>"
+      ]
+    },
+    "cmd.greek.theta": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>θ</mi></math>"
+      ]
+    },
+    "cmd.greek.upper-delta": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"normal\">Δ</mi></math>"
+      ]
+    },
+    "cmd.greek.upper-gamma": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"normal\">Γ</mi></math>"
+      ]
+    },
+    "cmd.greek.upper-lambda": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"normal\">Λ</mi></math>"
+      ]
+    },
+    "cmd.greek.upper-omega": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"normal\">Ω</mi></math>"
+      ]
+    },
+    "cmd.greek.upper-sigma": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"normal\">Σ</mi></math>"
+      ]
+    },
+    "cmd.greek.varepsilon": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ε</mi></math>"
+      ]
+    },
+    "cmd.greek.varkappa": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ϰ</mi></math>"
+      ]
+    },
+    "cmd.greek.varphi": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>φ</mi></math>"
+      ]
+    },
+    "cmd.greek.varrho": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ϱ</mi></math>"
+      ]
+    },
+    "cmd.greek.varsigma": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ς</mi></math>"
+      ]
+    },
+    "cmd.greek.vartheta": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ϑ</mi></math>"
+      ]
+    },
+    "cmd.largeop.bigcap": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><munderover><mo>⋂</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>A</mi><mi>i</mi></msub></math>"
+      ]
+    },
+    "cmd.largeop.bigcup": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><munderover><mo>⋃</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>A</mi><mi>i</mi></msub></math>"
+      ]
+    },
+    "cmd.largeop.bigoplus": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><munderover><mo>⨁</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>V</mi><mi>i</mi></msub></math>"
+      ]
+    },
+    "cmd.largeop.bigotimes": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><munderover><mo>⨂</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>V</mi><mi>i</mi></msub></math>"
+      ]
+    },
+    "cmd.largeop.iint": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msub><mo>∬</mo><mi>D</mi></msub><mi>f</mi><mo>,</mo><mi>d</mi><mi>A</mi></math>"
+      ]
+    },
+    "cmd.largeop.int": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msubsup><mo>∫</mo><mn>0</mn><mi>τ</mi></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>,</mo><mi>d</mi><mi>x</mi></math>"
+      ]
+    },
+    "cmd.largeop.oint": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msub><mo>∮</mo><mi>C</mi></msub><mi>f</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>,</mo><mi>d</mi><mi>z</mi></math>"
+      ]
+    },
+    "cmd.largeop.prod": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><munderover><mo>∏</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>k</mi></math>"
+      ]
+    },
+    "cmd.largeop.substack": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 1,
+          "colsPerRow": [
+            1
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><munder><mo>∑</mo><mtable><mtr><mtd><mn>0</mn><mo><</mo><mi>i</mi><mo><</mo><mi>n</mi><mtext></mtext><mi>i</mi><mtext>odd</mtext></mtd></mtr></mtable></munder><msub><mi>a</mi><mi>i</mi></msub></math>"
+      ]
+    },
+    "cmd.largeop.sum": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>i</mi></math>"
+      ]
+    },
+    "cmd.macro.def": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\def",
+        "unexpanded command: \\probeDef"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\def</mtext><mtext mathcolor=\"red\">\\probeDef</mtext><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mtext mathcolor=\"red\">\\probeDef</mtext></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\def",
+        "render error: unexpanded command: \\probeDef"
+      ]
+    },
+    "cmd.macro.gdef-scope": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\gdef",
+        "unexpanded command: \\probeGlobal",
+        "unexpanded command: \\probeGlobal"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\gdef</mtext><mtext mathcolor=\"red\">\\probeGlobal</mtext><msup><mi>z</mi><mn>2</mn></msup><mtext mathcolor=\"red\">\\probeGlobal</mtext></math>",
+        "<math><mtext mathcolor=\"red\">\\probeGlobal</mtext></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\gdef",
+        "render error: unexpanded command: \\probeGlobal",
+        "render error: unexpanded command: \\probeGlobal"
+      ]
+    },
+    "cmd.macro.newcommand-cross-expr-scope": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\newcommand",
+        "unexpanded command: \\probeLocal",
+        "unexpanded command: \\probeLocal"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\newcommand</mtext><mtext mathcolor=\"red\">\\probeLocal</mtext><msup><mi>w</mi><mn>2</mn></msup><mtext mathcolor=\"red\">\\probeLocal</mtext></math>",
+        "<math><mtext mathcolor=\"red\">\\probeLocal</mtext></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\newcommand",
+        "render error: unexpanded command: \\probeLocal",
+        "render error: unexpanded command: \\probeLocal"
+      ]
+    },
+    "cmd.macro.newcommand-one-arg": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "You can't use 'macro parameter character #' in math mode"
+      ],
+      "reasons": [
+        "render error: You can't use 'macro parameter character #' in math mode"
+      ]
+    },
+    "cmd.macro.newcommand-two-arg": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "You can't use 'macro parameter character #' in math mode"
+      ],
+      "reasons": [
+        "render error: You can't use 'macro parameter character #' in math mode"
+      ]
+    },
+    "cmd.macro.newcommand-zero-arg": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\newcommand",
+        "unexpanded command: \\probeTau"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\newcommand</mtext><mtext mathcolor=\"red\">\\probeTau</mtext><mi>τ</mi><msup><mtext mathcolor=\"red\">\\probeTau</mtext><mn>2</mn></msup></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\newcommand",
+        "render error: unexpanded command: \\probeTau"
+      ]
+    },
+    "cmd.macro.renewcommand": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "unexpanded command: \\newcommand",
+        "unexpanded command: \\probeRe",
+        "unexpanded command: \\renewcommand"
+      ],
+      "mathml": [
+        "<math><mtext mathcolor=\"red\">\\newcommand</mtext><mtext mathcolor=\"red\">\\probeRe</mtext><mi>a</mi><mtext mathcolor=\"red\">\\renewcommand</mtext><mtext mathcolor=\"red\">\\probeRe</mtext><mi>b</mi><mtext mathcolor=\"red\">\\probeRe</mtext></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\newcommand",
+        "render error: unexpanded command: \\probeRe",
+        "render error: unexpanded command: \\renewcommand"
+      ]
+    },
+    "cmd.op.arg": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>arg</mi><mo>⁡</mo><mo>(</mo><mi>z</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.cos": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>cos</mi><mo>⁡</mo><mo>(</mo><mi>τ</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.declare-math-operator": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "The following macros are not allowed: DeclareMathOperator"
+      ],
+      "reasons": [
+        "render error: The following macros are not allowed: DeclareMathOperator"
+      ]
+    },
+    "cmd.op.deg": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>deg</mi><mo>⁡</mo><mo>(</mo><mi>f</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.det": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>det</mo><mo>(</mo><mi>A</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.dim": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>dim</mi><mo>⁡</mo><mo>(</mo><mi>V</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.exp": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>exp</mi><mo>⁡</mo><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.gcd": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>gcd</mo><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.hom": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>hom</mi><mo>⁡</mo><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.inf": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>inf</mo><mi>S</mi></math>"
+      ]
+    },
+    "cmd.op.ker": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ker</mi><mo>⁡</mo><mo>(</mo><mi>T</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.lim": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><munder><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>"
+      ]
+    },
+    "cmd.op.limsup": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><munder><mo>lim sup</mo><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>"
+      ]
+    },
+    "cmd.op.ln": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ln</mi><mo>⁡</mo><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.log": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>log</mi><mn>2</mn></msub><mo>⁡</mo><mo>(</mo><mi>n</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.mathrm-ord": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>ord</mi><msup><mn>2</mn><mi>m</mi></msup></msub><mo>(</mo><mi>z</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.max": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><munder><mo>max</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub></math>"
+      ]
+    },
+    "cmd.op.min": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><munder><mo>min</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub></math>"
+      ]
+    },
+    "cmd.op.operatorname": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "The following macros are not allowed: operatorname"
+      ],
+      "reasons": [
+        "render error: The following macros are not allowed: operatorname"
+      ]
+    },
+    "cmd.op.operatorname-star": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "The following macros are not allowed: operatorname"
+      ],
+      "reasons": [
+        "render error: The following macros are not allowed: operatorname"
+      ]
+    },
+    "cmd.op.sin": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>sin</mi><mo>⁡</mo><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.op.sup": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>sup</mo><mi>S</mi></math>"
+      ]
+    },
+    "cmd.rel.approx": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>≈</mo><mn>6.28</mn></math>"
+      ]
+    },
+    "cmd.rel.bmod": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>mod</mo><mi>m</mi></math>"
+      ]
+    },
+    "cmd.rel.cong": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>A</mi><mo>≅</mo><mi>B</mi></math>"
+      ]
+    },
+    "cmd.rel.equiv": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>≡</mo><mi>b</mi></math>"
+      ]
+    },
+    "cmd.rel.in-notin": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>∈</mo><mi>A</mi><mo>,</mo><mi>y</mi><mo>∉</mo><mi>B</mi></math>"
+      ]
+    },
+    "cmd.rel.le-ge-ne": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>≤</mo><mi>b</mi><mo>≥</mo><mi>c</mi><mo>≠</mo><mi>d</mi></math>"
+      ]
+    },
+    "cmd.rel.ll-gg": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>≪</mo><mi>b</mi><mo>≫</mo><mi>c</mi></math>"
+      ]
+    },
+    "cmd.rel.mid": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>∣</mo><mi>b</mi></math>"
+      ]
+    },
+    "cmd.rel.nmid": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>∤</mo><mi>b</mi></math>"
+      ]
+    },
+    "cmd.rel.not-equiv": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>≢</mo><mi>b</mi></math>"
+      ]
+    },
+    "cmd.rel.pmod": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi><mo>(</mo><mn>2</mn><mi>N</mi><mo>−</mo><mi>z</mi><mo>)</mo><mo>≡</mo><mi>H</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>(</mo><mi>mod</mi><mi>M</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.rel.pod": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>≡</mo><mi>b</mi><mo>(</mo><mi>m</mi><mo>)</mo></math>"
+      ]
+    },
+    "cmd.rel.propto": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>y</mi><mo>∝</mo><mi>x</mi></math>"
+      ]
+    },
+    "cmd.rel.sim": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>X</mi><mo>∼</mo><mi>N</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></math>"
+      ]
+    },
+    "cmd.rel.simeq": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>A</mi><mo>≃</mo><mi>B</mi></math>"
+      ]
+    },
+    "cmd.rel.subset-subseteq": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>A</mi><mo>⊂</mo><mi>B</mi><mo>⊆</mo><mi>C</mi></math>"
+      ]
+    },
+    "cmd.text.hphantom": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "The following macros are not allowed: hphantom"
+      ],
+      "reasons": [
+        "render error: The following macros are not allowed: hphantom"
+      ]
+    },
+    "cmd.text.phantom": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "The following macros are not allowed: phantom"
+      ],
+      "reasons": [
+        "render error: The following macros are not allowed: phantom"
+      ]
+    },
+    "cmd.text.quad-qquad": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mi>b</mi><mi>c</mi></math>"
+      ]
+    },
+    "cmd.text.smash": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mpadded><mfrac><mn>1</mn><mn>2</mn></mfrac></mpadded></math>"
+      ]
+    },
+    "cmd.text.text": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext>if</mtext><mi>x</mi><mo>></mo><mn>0</mn></math>"
+      ]
+    },
+    "cmd.text.textbf": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext mathvariant=\"bold\">bold</mtext></math>"
+      ]
+    },
+    "cmd.text.textit": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext mathvariant=\"italic\">italic</mtext></math>"
+      ]
+    },
+    "cmd.text.textrm": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext>roman</mtext></math>"
+      ]
+    },
+    "cmd.text.textsf": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext mathvariant=\"sans-serif\">sans</mtext></math>"
+      ]
+    },
+    "cmd.text.texttt": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext mathvariant=\"monospace\">code</mtext></math>"
+      ]
+    },
+    "cmd.text.vphantom": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "The following macros are not allowed: vphantom"
+      ],
+      "reasons": [
+        "render error: The following macros are not allowed: vphantom"
+      ]
+    },
+    "col.autolink-lookalike": {
+      "status": "structural-break",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "unexpected <a> element created",
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.backtick.latex-open-quote": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext>“hi”</mtext></math>"
+      ]
+    },
+    "col.backtick.pair-inside": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.backtick.single-inside": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>‘</mo><mi>b</mi></math>"
+      ]
+    },
+    "col.block.blockquote-gt": {
+      "status": "structural-break",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "unexpected <blockquote> element created",
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.block.heading-hash": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "You can't use 'macro parameter character #' in math mode"
+      ],
+      "reasons": [
+        "render error: You can't use 'macro parameter character #' in math mode"
+      ]
+    },
+    "col.block.list-dash": {
+      "status": "structural-break",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "unexpected <ul> element created",
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.block.setext-dashes": {
+      "status": "structural-break",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "unexpected <h2> element created",
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.block.setext-equals": {
+      "status": "structural-break",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "unexpected <h1> element created",
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.bslash.ampersand-inside-math": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "Unable to render expression."
+      ],
+      "reasons": [
+        "render error: Unable to render expression."
+      ]
+    },
+    "col.bslash.backslash-command": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>A</mi><mo>∖</mo><mi>B</mi></math>",
+        "<math><mi>A</mi><mi mathvariant=\"normal\">\\</mi><mi>B</mi></math>"
+      ]
+    },
+    "col.bslash.braces": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow></math>"
+      ],
+      "reasons": [
+        "expected math token \"{\" missing from \"1 , 2 , 3\"",
+        "expected math token \"}\" missing from \"1 , 2 , 3\""
+      ]
+    },
+    "col.bslash.braces-display": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><mi>S</mi><mo>=</mo><mrow><mi>x</mi><mo>∈</mo><mi mathvariant=\"double-struck\">Z</mi><mo>:</mo><msup><mi>x</mi><mn>2</mn></msup><mo><</mo><mn>9</mn></mrow></math>"
+      ],
+      "reasons": [
+        "expected math token \"{\" missing from \"S = x ∈ Z : x 2 < 9\"",
+        "expected math token \"}\" missing from \"S = x ∈ Z : x 2 < 9\""
+      ]
+    },
+    "col.bslash.dollar-inside-math": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mn>10</mn></math>"
+      ],
+      "reasons": [
+        "expected math token \"$\" missing from \"10\"",
+        "expected math token \"5\" missing from \"10\""
+      ]
+    },
+    "col.bslash.double-backslash-inline": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.bslash.hash-inside-math": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "You can't use 'macro parameter character #' in math mode"
+      ],
+      "reasons": [
+        "render error: You can't use 'macro parameter character #' in math mode"
+      ]
+    },
+    "col.bslash.percent": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mn>50</mn></math>"
+      ],
+      "reasons": [
+        "expected math token \"%\" missing from \"50\"",
+        "expected math token \"25\" missing from \"50\""
+      ]
+    },
+    "col.bslash.spacing-commands": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>,</mo><mi>b</mi><mo>:</mo><mi>c</mi><mo>;</mo><mi>d</mi><mo>!</mo><mi>e</mi><mtext></mtext><mi>f</mi></math>"
+      ]
+    },
+    "col.caret.nested-braced": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mn>2</mn><msup><mn>2</mn><mi>n</mi></msup></msup></math>"
+      ]
+    },
+    "col.entity.amp-literal": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "Unable to render expression."
+      ],
+      "reasons": [
+        "render error: Unable to render expression."
+      ]
+    },
+    "col.entity.lt-literal": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo><</mo><mi>b</mi></math>"
+      ]
+    },
+    "col.hash.macro-param": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "You can't use 'macro parameter character #' in math mode"
+      ],
+      "reasons": [
+        "render error: You can't use 'macro parameter character #' in math mode"
+      ]
+    },
+    "col.html.comment-lookalike": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mi>c</mi></math>"
+      ],
+      "reasons": [
+        "expected math token \"b\" missing from \"a c\""
+      ]
+    },
+    "col.html.compound-inequality": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo><</mo><mi>b</mi><mo>></mo><mi>c</mi></math>"
+      ]
+    },
+    "col.html.em-tag-inside-math": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.html.langle-rangle": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>⟨</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>⟩</mo></math>"
+      ]
+    },
+    "col.html.less-than-spaced": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo><</mo><mi>b</mi></math>"
+      ]
+    },
+    "col.html.less-than-tight": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo><</mo><mi>b</mi></math>"
+      ]
+    },
+    "col.html.lt-gt-commands": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo><</mo><mi>b</mi><mo>></mo><mi>c</mi></math>"
+      ]
+    },
+    "col.html.tag-inside-math": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.html.tight-tag-lookalike": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo><</mo><mi>b</mi></math>",
+        "<math><mi>c</mi><mo>></mo><mi>d</mi></math>"
+      ]
+    },
+    "col.link-lookalike": {
+      "status": "structural-break",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "unexpected <a> element created",
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.pipe.prose-abs": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>|</mo><mi>x</mi><mo>|</mo><mo>+</mo><mo>|</mo><mi>y</mi><mo>|</mo></math>"
+      ]
+    },
+    "col.pipe.prose-norm": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>|</mo><mi>x</mi><msub><mo>|</mo><mn>2</mn></msub></math>"
+      ]
+    },
+    "col.pipe.table-double-escaped": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>|</mo><mi>x</mi><mo>|</mo></math>"
+      ]
+    },
+    "col.pipe.table-double-vert": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>‖</mo><mi>x</mi><mo>‖</mo></math>"
+      ]
+    },
+    "col.pipe.table-escaped": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>|</mo><mi>b</mi></math>"
+      ]
+    },
+    "col.pipe.table-lvert-rvert": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>|</mo><mi>x</mi><mo>|</mo></math>"
+      ]
+    },
+    "col.pipe.table-mid": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>∣</mo><mi>b</mi></math>"
+      ]
+    },
+    "col.pipe.table-raw-abs": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.pipe.table-raw-mid": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.pipe.table-set-builder": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><mi>x</mi><mo>∈</mo><mi mathvariant=\"double-struck\">Z</mi><mo>∣</mo><mi>x</mi><mo>></mo><mn>0</mn></mrow></math>"
+      ]
+    },
+    "col.star.across-two-formulas": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 2 math element(s), got 0"
+      ]
+    },
+    "col.star.ast-command": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>f</mi><mo>∗</mo><mi>g</mi><mo>∗</mo><mi>h</mi></math>"
+      ]
+    },
+    "col.star.double-asterisk": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.star.superscript-conjugates": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>A</mi><mo>∗</mo></msup><mo>+</mo><msup><mi>B</mi><mo>∗</mo></msup></math>"
+      ]
+    },
+    "col.star.tight-multiplications": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.star.two-multiplications": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>∗</mo><mi>b</mi><mo>∗</mo><mi>c</mi></math>"
+      ]
+    },
+    "col.tilde.across-two-formulas": {
+      "status": "structural-break",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "unexpected <del, s> element created",
+        "expected 2 math element(s), got 0"
+      ]
+    },
+    "col.tilde.double-strike": {
+      "status": "structural-break",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "unexpected <del, s> element created",
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.tilde.single-tie": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "col.underscore.across-two-formulas": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>a</mi><mn>1</mn></msub></math>",
+        "<math><msub><mi>b</mi><mn>2</mn></msub></math>"
+      ]
+    },
+    "col.underscore.around-math-and-inside": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></math>"
+      ]
+    },
+    "col.underscore.double-in-display": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msub><mi>a</mi><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>j</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>c</mi><mrow><mi>i</mi><mo>,</mo><mi>k</mi></mrow></msub></math>"
+      ]
+    },
+    "col.underscore.escaped-in-text": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "'_' allowed only in math mode"
+      ],
+      "reasons": [
+        "render error: '_' allowed only in math mode"
+      ]
+    },
+    "col.underscore.nested-subscripts": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>x</mi><msub><mi>i</mi><mn>1</mn></msub></msub><mo>+</mo><msub><mi>y</mi><msub><mi>j</mi><mn>2</mn></msub></msub></math>"
+      ]
+    },
+    "col.underscore.two-subscripts": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><msub><mi>b</mi><mi>n</mi></msub></math>"
+      ]
+    },
+    "col.underscore.two-subscripts-no-spaces": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>a</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></math>"
+      ]
+    },
+    "ctx.admonition.note-inline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>τ</mi><mo>=</mo><mn>2</mn><mi>η</mi></math>"
+      ]
+    },
+    "ctx.admonition.warning-display": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.blockquote.display": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.blockquote.display-same-line": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.blockquote.inline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.blockquote.nested-inline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.bold-italic.mixed": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.bold-italic.star": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.bold.math-only": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.bold.star": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.bold.underscore": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.combo.blockquote-in-list": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.combo.bold-in-admonition": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>≤</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.combo.bold-in-blockquote": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>≥</mo><mn>0</mn></math>"
+      ]
+    },
+    "ctx.combo.bold-in-heading": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.combo.bold-in-link": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.combo.bold-in-list": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.combo.bold-in-table": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.combo.italic-in-admonition": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.combo.italic-in-blockquote": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.combo.italic-in-heading": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.combo.italic-in-list": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.combo.italic-in-table": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.combo.link-in-bold": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.combo.link-in-table": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.combo.list-in-blockquote": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><msup><mi>y</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.combo.nested-list-bold-subscripts": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><msub><mi>b</mi><mi>n</mi></msub></math>"
+      ]
+    },
+    "ctx.combo.strikethrough-in-table": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.combo.table-in-blockquote": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.combo.table-in-details": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.footnote.adjacent-to-math": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.footnote.display": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.footnote.inline": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.heading.h1": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi></math>"
+      ]
+    },
+    "ctx.heading.h2": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>H</mi></math>"
+      ]
+    },
+    "ctx.heading.h3": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi></math>"
+      ]
+    },
+    "ctx.heading.h3-subscripts": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><msub><mi>b</mi><mi>n</mi></msub></math>"
+      ]
+    },
+    "ctx.heading.h4": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi></math>"
+      ]
+    },
+    "ctx.heading.h5": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi></math>"
+      ]
+    },
+    "ctx.heading.h6": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi></math>"
+      ]
+    },
+    "ctx.heading.setext-h1": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.heading.setext-h2": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.html.details-body": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.html.details-display": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.html.div-block": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.html.span-inline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.html.sub-inline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>n</mi></math>"
+      ]
+    },
+    "ctx.html.summary-inline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.html.sup-inline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>"
+      ]
+    },
+    "ctx.html.table-raw": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.italic.math-only": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.italic.star": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.italic.subscript-inside-underscore": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.italic.underscore": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.link.inline-label": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.link.label-math-only": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.link.reference": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.link.url-with-dollars": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.list.display-indented": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.list.display-indented-4": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "ctx.list.display-same-line": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ],
+      "reasons": [
+        "math[0] expected display mode, got inline"
+      ]
+    },
+    "ctx.list.ordered": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.list.ordered-nested": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><msub><mi>ν</mi><mn>2</mn></msub><mo>(</mo><mi>p</mi><mo>)</mo></math>"
+      ]
+    },
+    "ctx.list.task": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>",
+        "<math><msub><mi>a</mi><mi>n</mi></msub></math>"
+      ]
+    },
+    "ctx.list.unordered-nested": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><msup><mi>y</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.strikethrough": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "ctx.table.aligned-columns": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 3,
+      "display": [
+        "inline",
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>a</mi><mn>1</mn></msub></math>",
+        "<math><msub><mi>b</mi><mn>2</mn></msub></math>",
+        "<math><msub><mi>c</mi><mn>3</mn></msub></math>"
+      ]
+    },
+    "ctx.table.display-in-cell": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ],
+      "reasons": [
+        "math[0] expected display mode, got inline"
+      ]
+    },
+    "ctx.table.header-and-cells": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 3,
+      "display": [
+        "inline",
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><mo>|</mo><mi>x</mi><mo>|</mo></math>",
+        "<math><mi>a</mi><mo>∣</mo><mi>b</mi></math>"
+      ]
+    },
+    "delim.alt.brackets-inline": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.alt.brackets-multiline": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.alt.fenced-math": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "delim.alt.fenced-math-four-backticks": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "delim.alt.fenced-math-tilde": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "delim.alt.github-backtick": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "delim.alt.github-backtick-spaces": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "delim.alt.parens": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.consecutive.adjacent": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>"
+      ],
+      "reasons": [
+        "expected 2 math element(s), got 1",
+        "expected math token \"y\" missing from \"x\""
+      ]
+    },
+    "delim.consecutive.comma": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>"
+      ],
+      "reasons": [
+        "expected 2 math element(s), got 1",
+        "expected math token \"y\" missing from \"x\""
+      ]
+    },
+    "delim.consecutive.comma-space": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 3,
+      "display": [
+        "inline",
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>",
+        "<math><mi>y</mi></math>",
+        "<math><mi>z</mi></math>"
+      ]
+    },
+    "delim.consecutive.inline-then-display-then-inline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 3,
+      "display": [
+        "inline",
+        "display",
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>></mo><mn>0</mn></math>",
+        "<math><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><mi>y</mi><mo>></mo><mn>0</mn></math>"
+      ]
+    },
+    "delim.consecutive.many-in-paragraph": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 5,
+      "display": [
+        "inline",
+        "inline",
+        "inline",
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>=</mo><mn>1</mn></math>",
+        "<math><mi>b</mi><mo>=</mo><mn>2</mn></math>",
+        "<math><mi>c</mi><mo>=</mo><mn>3</mn></math>",
+        "<math><mi>d</mi><mo>=</mo><mn>4</mn></math>",
+        "<math><mi>e</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>+</mo><mi>d</mi></math>"
+      ]
+    },
+    "delim.consecutive.spaced": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>",
+        "<math><mi>y</mi></math>"
+      ]
+    },
+    "delim.consecutive.two-displays": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "display",
+        "display"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>=</mo><mn>1</mn></math>",
+        "<math><mi>b</mi><mo>=</mo><mn>2</mn></math>"
+      ]
+    },
+    "delim.consecutive.two-displays-tight": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 2,
+      "display": [
+        "display",
+        "display"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>=</mo><mn>1</mn></math>",
+        "<math><mi>b</mi><mo>=</mo><mn>2</mn></math>"
+      ]
+    },
+    "delim.display.blank-line-inside": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.display.block-basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi></math>"
+      ]
+    },
+    "delim.display.block-sum": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>j</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac></math>"
+      ]
+    },
+    "delim.display.closing-same-line": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "delim.display.indented-2": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "delim.display.inline-in-prose": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ],
+      "reasons": [
+        "math[0] expected display mode, got inline"
+      ]
+    },
+    "delim.display.multiline-formula": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>c</mi><mo>+</mo><mi>d</mi></math>"
+      ]
+    },
+    "delim.display.opening-same-line": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "delim.display.same-line": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "delim.display.tight-prose-after": {
+      "status": "altered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>></mo><mn>0</mn></math>"
+      ],
+      "reasons": [
+        "expected 2 math element(s), got 1",
+        "expected math token \"τ\" missing from \"x > 0\""
+      ]
+    },
+    "delim.display.tight-prose-before": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.empty.display-block": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "delim.empty.double-dollar": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "delim.empty.single-space": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "delim.inline.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi></math>"
+      ]
+    },
+    "delim.inline.single-var": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>"
+      ]
+    },
+    "delim.inline.tau": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>τ</mi><mo>=</mo><mn>2</mn><mi>η</mi></math>"
+      ]
+    },
+    "delim.multiline.inline-basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>+</mo><mi>y</mi></math>"
+      ]
+    },
+    "delim.multiline.inline-prose": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.multiline.inline-three-lines": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.unclosed.display-open": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "delim.unclosed.inline-close": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "delim.unclosed.inline-open": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "delim.unclosed.inline-three-dollars": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi></math>"
+      ]
+    },
+    "delim.ws.en-space-both": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo></mo><mi>x</mi><mo></mo></math>"
+      ]
+    },
+    "delim.ws.internal-nbsp": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>+</mo><mi>y</mi></math>"
+      ]
+    },
+    "delim.ws.internal-tab": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>+</mo><mi>y</mi></math>"
+      ]
+    },
+    "delim.ws.nbsp-leading": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>"
+      ]
+    },
+    "delim.ws.nbsp-trailing": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>"
+      ]
+    },
+    "delim.ws.space-leading": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.ws.space-trailing": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>"
+      ]
+    },
+    "delim.ws.spaces-both": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.ws.spaces-expr": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.ws.tab-leading": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "delim.ws.tab-trailing": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>"
+      ]
+    },
+    "delim.ws.thin-space-leading": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo></mo><mi>x</mi></math>"
+      ]
+    },
+    "env.align-star.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>d</mi></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.align.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>d</mi></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.alignat.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            4,
+            4
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn></mstyle></mtd><mtd><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>3</mn></mstyle></mtd><mtd><mi>d</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>4</mn></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.aligned.multiline-cr": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd><mi>d</mi><mo>+</mo><mi>e</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>f</mi></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.aligned.multiline-double-bslash": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd><mi>d</mi><mo>+</mo><mi>e</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>f</mi></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.aligned.multiline-quad-bslash": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd><mtext></mtext><mi>d</mi><mo>+</mo><mi>e</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>f</mi></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.aligned.multiple-align-cols": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            4,
+            4
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn></mstyle></mtd><mtd><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>3</mn></mstyle></mtd><mtd><mi>d</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>4</mn></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.aligned.single-line": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\d"
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left right\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi><mtext mathcolor=\"red\">\\d</mtext><mo>+</mo><mi>e</mi></mstyle></mtd><mtd><mo>=</mo><mi>f</mi></mtd></mtr></mtable></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\d"
+      ]
+    },
+    "env.aligned.three-rows": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 3,
+          "colsPerRow": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>x</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mi>y</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mi>z</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>3</mn></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.array.2x2": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"center center\"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.array.with-hline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"center center\"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.bmatrix.2x2-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>[</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>]</mo></mrow></math>"
+      ]
+    },
+    "env.bmatrix.2x2-single": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\c"
+      ],
+      "mathml": [
+        "<math><mrow><mo>[</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>]</mo></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\c"
+      ]
+    },
+    "env.bmatrix.upper-2x2-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>{</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>}</mo></mrow></math>"
+      ]
+    },
+    "env.bmatrix.upper-2x2-single": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\c"
+      ],
+      "mathml": [
+        "<math><mrow><mo>{</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>}</mo></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\c"
+      ]
+    },
+    "env.cases.cr": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\"><mtr><mtd><mi>x</mi></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo><</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
+      ]
+    },
+    "env.cases.double-bslash": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\"><mtr><mtd><mi>x</mi></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo><</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
+      ]
+    },
+    "env.cases.quad-bslash": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\"><mtr><mtd><mi>x</mi></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mtext></mtext><mo>−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo><</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
+      ]
+    },
+    "env.cd.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 3,
+          "colsPerRow": [
+            3,
+            4,
+            3
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable displaystyle=\"true\"><mtr><mtd><mi>A</mi><mpadded></mpadded></mtd><mtd><mover><mo>→</mo><mpadded><mi>f</mi></mpadded></mover></mtd><mtd><mi>B</mi></mtd></mtr><mtr><mtd><mrow><mstyle displaystyle=\"false\"><mpadded><mpadded><mpadded><mi>g</mi></mpadded></mpadded></mpadded></mstyle><mo>↓</mo></mrow></mtd><mtd></mtd><mtd><mrow><mo>↓</mo><mstyle displaystyle=\"false\"><mpadded><mpadded><mpadded><mi>h</mi></mpadded></mpadded></mpadded></mstyle></mrow></mtd><mtd></mtd></mtr><mtr><mtd><mi>C</mi><mpadded></mpadded></mtd><mtd><munderover><mo>→</mo><mpadded><mi>k</mi></mpadded><mpadded></mpadded></munderover></mtd><mtd><mi>D</mi></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.dcases.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\" displaystyle=\"true\"><mtr><mtd><mfrac><mn>1</mn><mi>x</mi></mfrac></mtd><mtd><mi>x</mi><mo>≠</mo><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mi>x</mi><mo>=</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
+      ]
+    },
+    "env.equation-star.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></math>"
+      ]
+    },
+    "env.equation.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></math>"
+      ]
+    },
+    "env.gather-star.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi><mo>=</mo><mi>d</mi></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.gather.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi><mo>=</mo><mi>d</mi></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.gathered.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi><mo>=</mo><mi>d</mi></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.matrix.2x2-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.matrix.2x2-single": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\c"
+      ],
+      "mathml": [
+        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\c"
+      ]
+    },
+    "env.multline-star.basic": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "env.nested.block-pmatrix": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        },
+        {
+          "rows": 1,
+          "colsPerRow": [
+            3
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn><mtext></mtext><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.nested.cases-in-aligned": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        },
+        {
+          "rows": 1,
+          "colsPerRow": [
+            3
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mstyle><mi></mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\"><mtr><mtd><mn>1</mn></mtd><mtd><mi>x</mi><mo>></mo><mn>0</mn><mtext></mtext><mn>0</mn></mtd><mtd><mi>x</mi><mo>≤</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></mstyle></mtd></mtr><mtr><mtd><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.nested.pmatrix-in-aligned": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        },
+        {
+          "rows": 1,
+          "colsPerRow": [
+            3
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>A</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn><mtext></mtext><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mi>B</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.pmatrix.2x1-column": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\b"
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi><mtext mathcolor=\"red\">\\b</mtext></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\b"
+      ]
+    },
+    "env.pmatrix.2x2-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.pmatrix.2x2-single": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\c"
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\c"
+      ]
+    },
+    "env.pmatrix.3x3-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 3,
+          "colsPerRow": [
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.rcases.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            1,
+            1
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo></mo><mtable columnalign=\"left left\"><mtr><mtd><mi>x</mi><mo>=</mo><mn>1</mn></mtd></mtr><mtr><mtd><mi>y</mi><mo>=</mo><mn>2</mn></mtd></mtr></mtable><mo>}</mo></mrow><mo>⟹</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>3</mn></math>"
+      ]
+    },
+    "env.rowsep.pmatrix.bslash-spacing-opt": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\["
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\[</mtext><mn>4</mn><mi>p</mi><mi>t</mi><mo>]</mo><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\["
+      ]
+    },
+    "env.rowsep.pmatrix.cr-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.rowsep.pmatrix.cr-single": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.rowsep.pmatrix.double-bslash-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.rowsep.pmatrix.double-bslash-single": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\c"
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\c"
+      ]
+    },
+    "env.rowsep.pmatrix.newline-single": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.rowsep.pmatrix.quad-bslash-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mtext></mtext><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.rowsep.pmatrix.quad-bslash-single": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.rowsep.pmatrix.quad-bslash-spacing-opt": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.rowsep.pmatrix.trailing-bslash-space": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.single-row.aligned": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 1,
+          "colsPerRow": [
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.single-row.pmatrix": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 1,
+          "colsPerRow": [
+            3
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd><mtd><mi>c</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "env.smallmatrix.inline-2x2": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "env.split.in-equation-star": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>d</mi><mo>+</mo><mi>e</mi></mstyle></mtd></mtr></mtable></math>"
+      ]
+    },
+    "env.vmatrix.2x2-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>|</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>|</mo></mrow></math>"
+      ]
+    },
+    "env.vmatrix.2x2-single": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\c"
+      ],
+      "mathml": [
+        "<math><mrow><mo>|</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>|</mo></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\c"
+      ]
+    },
+    "env.vmatrix.upper-2x2-multiline": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>‖</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>‖</mo></mrow></math>"
+      ]
+    },
+    "env.vmatrix.upper-2x2-single": {
+      "status": "render-error",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "errors": [
+        "unexpanded command: \\c"
+      ],
+      "mathml": [
+        "<math><mrow><mo>‖</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>‖</mo></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\c"
+      ]
+    },
+    "fp.code.inline-display-dollars": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.code.inline-double-tick": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.code.inline-mixed-with-real-math": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "fp.code.inline-single-tick": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.code.inline-triple-tick": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.currency.commas": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.currency.decimals": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.currency.escaped-pair": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.currency.escaped-single": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.currency.escaped-then-math": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "fp.currency.parens": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.currency.prefix-code": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.currency.range-hyphen": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.currency.single": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.currency.two-same-line": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.escaped.double-backslash-before-dollar": {
+      "status": "literal",
+      "matchesExpectation": false,
+      "mathCount": 0,
+      "display": [],
+      "reasons": [
+        "expected 1 math element(s), got 0"
+      ]
+    },
+    "fp.escaped.double-dollar": {
+      "status": "rendered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ],
+      "reasons": [
+        "expected 0 math element(s), got 1"
+      ]
+    },
+    "fp.escaped.inline-both": {
+      "status": "rendered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ],
+      "reasons": [
+        "expected 0 math element(s), got 1"
+      ]
+    },
+    "fp.escaped.open-only": {
+      "status": "rendered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi></math>"
+      ],
+      "reasons": [
+        "expected 0 math element(s), got 1"
+      ]
+    },
+    "fp.fence.bash": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.fence.javascript": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.fence.latex": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.fence.markdown": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.fence.math-example": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.fence.plain": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.fence.python": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.fence.tex": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.fence.tilde-plain": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.html.code-tag": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.html.comment": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.html.comment-inline": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.html.pre-tag": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.indented-code": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.prose.currency-and-math-same-line": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>=</mo><mn>1</mn></math>"
+      ]
+    },
+    "fp.prose.currency-words-between": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.prose.dollar-at-line-ends": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.prose.regex-anchors": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.prose.url-query-dollars": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.shell.braced-vars": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.shell.cmd-sub": {
+      "status": "rendered",
+      "matchesExpectation": false,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>(</mo><mi>e</mi><mi>c</mi><mi>h</mi><mi>o</mi><mi>h</mi><mi>i</mi><mo>)</mo><mi>a</mi><mi>n</mi><mi>d</mi></math>"
+      ],
+      "reasons": [
+        "expected 0 math element(s), got 1"
+      ]
+    },
+    "fp.shell.positional": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.shell.prompt-two": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.shell.single-var": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "fp.shell.two-vars": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "uni.alnum.blackboard-sets": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ℕ</mi><mo>⊂</mo><mi>ℤ</mi><mo>⊂</mo><mi>ℚ</mi><mo>⊂</mo><mi>ℝ</mi><mo>⊂</mo><mi>ℂ</mi></math>"
+      ]
+    },
+    "uni.alnum.bold-math-v": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>𝐯</mi><mo>·</mo><mi>𝐰</mi></math>"
+      ]
+    },
+    "uni.alnum.italic-math-x": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>𝑥</mi><mo>+</mo><mi>𝑦</mi></math>"
+      ]
+    },
+    "uni.alnum.script-l": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>ℒ</mi><mo>(</mo><mi>f</mi><mo>)</mo></math>"
+      ]
+    },
+    "uni.combining.hat": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>̂</mo><mo>+</mo><mi>x</mi><mo>̄</mo></math>"
+      ]
+    },
+    "uni.combining.precomposed-latin": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>é</mi><mo>+</mo><mi>ñ</mi></math>"
+      ]
+    },
+    "uni.greek.alpha": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>α</mi><mo>+</mo><mi>β</mi></math>"
+      ]
+    },
+    "uni.greek.mixed-greek-tex": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>α</mi><mo>+</mo><mi>τ</mi></math>"
+      ]
+    },
+    "uni.greek.nu": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msub><mi>ν</mi><mn>2</mn></msub><mo>(</mo><mi>p</mi><mo>)</mo></math>"
+      ]
+    },
+    "uni.greek.tau": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>τ</mi><mo>=</mo><mn>2</mn><mi>η</mi></math>"
+      ]
+    },
+    "uni.greek.upper-omega": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi mathvariant=\"normal\">Ω</mi><mo>(</mo><mi>n</mi><mo>)</mo></math>"
+      ]
+    },
+    "uni.minus.ascii-hyphen": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>−</mo><mi>b</mi></math>"
+      ]
+    },
+    "uni.minus.unicode-minus": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>−</mo><mi>b</mi></math>"
+      ]
+    },
+    "uni.op.approx": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>≈</mo><mi>y</mi></math>"
+      ]
+    },
+    "uni.op.divides": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>∣</mo><mi>b</mi></math>"
+      ]
+    },
+    "uni.op.equiv": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>≡</mo><mi>b</mi></math>"
+      ]
+    },
+    "uni.op.in-notin": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>∈</mo><mi>A</mi><mo>,</mo><mi>y</mi><mo>∉</mo><mi>B</mi></math>"
+      ]
+    },
+    "uni.op.infty": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>→</mo><mo>∞</mo></math>"
+      ]
+    },
+    "uni.op.le-ge": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>≤</mo><mi>b</mi><mo>≥</mo><mi>c</mi></math>"
+      ]
+    },
+    "uni.op.logic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>P</mi><mo>∧</mo><mi>Q</mi><mo>∨</mo><mo>¬</mo><mi>R</mi></math>"
+      ]
+    },
+    "uni.op.ne": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>≠</mo><mi>b</mi></math>"
+      ]
+    },
+    "uni.op.partial-nabla": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>∂</mo><mi>f</mi><mo>/</mo><mo>∂</mo><mi>x</mi><mo>+</mo><mo>∇</mo><mi>g</mi></math>"
+      ]
+    },
+    "uni.op.pm-mp": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>±</mo><mi>b</mi><mo>∓</mo><mi>c</mi></math>"
+      ]
+    },
+    "uni.op.quantifiers": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>∀</mo><mi>x</mi><mo>∃</mo><mi>y</mi></math>"
+      ]
+    },
+    "uni.op.sets": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>A</mi><mo>∪</mo><mi>B</mi><mo>∩</mo><mi>C</mi><mo>⊆</mo><mi>D</mi></math>"
+      ]
+    },
+    "uni.op.sum-int": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mo>∫</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+      ]
+    },
+    "uni.op.times-cdot": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>×</mo><mi>b</mi><mo>·</mo><mi>c</mi></math>"
+      ]
+    },
+    "uni.prose.greek-control": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "uni.prose.heading-unicode": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "uni.script.prime": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+      ]
+    },
+    "uni.script.subscript-1": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>a</mi><mo>₁</mo><mo>+</mo><mi>a</mi><mo>₂</mo></math>"
+      ]
+    },
+    "uni.script.superscript-2": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mi>x</mi><mo>²</mo><mo>+</mo><mi>y</mi><mo>³</mo></math>"
+      ]
+    },
+    "uni.text.arabic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext>عدد</mtext><mo>=</mo><mi>n</mi></math>"
+      ]
+    },
+    "uni.text.cjk": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext>函数</mtext><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+      ]
+    },
+    "uni.text.cyrillic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext>сумма</mtext><mo>=</mo><mi>n</mi></math>"
+      ]
+    },
+    "uni.text.emoji-in-text": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext>✓</mtext><mo>+</mo><mi>x</mi></math>"
+      ]
+    },
+    "uni.text.greek-word": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext>λόγος</mtext><mo>+</mo><mi>x</mi></math>"
+      ]
+    },
+    "uni.text.latin-accents": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mtext>café</mtext><mo>+</mo><mi>x</mi></math>"
+      ]
+    }
+  }
+}
