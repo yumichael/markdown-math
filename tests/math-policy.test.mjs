@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { checkMath } from '../src/math-policy.mjs';
+import { checkMath, RULES } from '../src/math-policy.mjs';
 import { buildArtifacts } from '../probes/spec/index.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -44,13 +44,17 @@ test('generated probe manifest and Markdown files match probes/spec/', () => {
   }
 });
 
-test('probe manifest has unique stable ids and checkMath never throws on any probe case', () => {
+test('probe manifest has unique stable ids and checkMath emits only documented RULES', () => {
   const ids = new Set();
   for (const entry of probeManifest.cases) {
     assert.ok(!ids.has(entry.id), `Duplicate probe id: ${entry.id}`);
     ids.add(entry.id);
-    assert.doesNotThrow(() => checkMath(entry.source, { render: false }), `fast check threw on ${entry.id}`);
-    assert.doesNotThrow(() => checkMath(entry.source, { render: true }), `render check threw on ${entry.id}`);
+    for (const render of [false, true]) {
+      const issues = checkMath(entry.source, { render });
+      for (const issue of issues) {
+        assert.ok(Object.hasOwn(RULES, issue.rule), `Unknown rule ${issue.rule} on ${entry.id}`);
+      }
+    }
   }
   assert.ok(probeManifest.cases.length >= 300, `Expected at least 300 probe cases, got ${probeManifest.cases.length}`);
 });
@@ -77,8 +81,37 @@ for (const fixture of fixtures.checkerOnlyCases) {
 
 test('reports original source lines, including table cells', () => {
   const issues = checkMath('# Heading\n\n| A |\n| --- |\n| $a\\|b$ |\n\nword-$H$\n');
-  assert.equal(issues.find((issue) => issue.rule === 'MATH010').line, 5);
-  assert.equal(issues.find((issue) => issue.rule === 'MATH002').line, 7);
+  assert.equal(issues.find((issue) => issue.rule === 'table-pipe').line, 5);
+  assert.equal(issues.find((issue) => issue.rule === 'delimiter-adjacency').line, 7);
+});
+
+test('covers expanded compatibility rules cleanly without false positives on safe forms', () => {
+  // Safe forms
+  assert.deepEqual(checkMath('Set $\\lbrace 1, 2 \\rbrace$.', { render: true }), []);
+  assert.deepEqual(checkMath('**$x^2 + \\tau$** and ~~$y^2$~~.'), []);
+  assert.deepEqual(checkMath('See [docs](https://example.com/$a$/$b$) for $x^2$.'), []);
+  assert.deepEqual(checkMath('$$\n\\begin{aligned}\na + b &= c \\\\\nd + e &= f\n\\end{aligned}\n$$\n', { render: true }), []);
+  assert.deepEqual(checkMath('$$\n\\begin{align*}\na &= b \\\\\nc &= d\n\\end{align*}\n$$\n', { render: true }), []);
+  assert.deepEqual(checkMath('Costs \\$5 to \\$10.'), []);
+
+  // Newly caught compatibility failures
+  const ruleSet = (src) => [...new Set(checkMath(src, { render: false }).map((i) => i.rule))].sort();
+  assert.deepEqual(ruleSet('Pair: $x$$y$.'), ['delimiters']);
+  assert.deepEqual(ruleSet("word'$H$."), ['delimiter-adjacency']);
+  assert.deepEqual(ruleSet('See [formula $x^2$](https://example.com).'), ['unsupported-context']);
+  assert.deepEqual(ruleSet('Note[^f].\n\n[^f]: Math $x^2$.'), ['unsupported-context']);
+  assert.deepEqual(ruleSet('Note[^f].\n\n[^f]:\n    $$\n    x^2\n    $$'), ['unsupported-context']);
+  assert.deepEqual(ruleSet('Text <span>formula $x^2$</span> end.'), ['unsupported-context']);
+  assert.deepEqual(ruleSet('$$\na + b\n=\nc + d\n$$'), ['display-boundaries']);
+  assert.deepEqual(ruleSet('Set $\\{1, 2\\}$.'), ['markdown-collision']);
+  assert.deepEqual(ruleSet('Rate $50\\% + 25\\%$.'), ['markdown-collision']);
+  assert.deepEqual(ruleSet('Product $a*b*c$.'), ['markdown-collision']);
+  assert.deepEqual(ruleSet('Tie $a~b~c$.'), ['markdown-collision']);
+  assert.deepEqual(ruleSet('$\\bm{\\tau}$'), ['unsupported-command']);
+  assert.deepEqual(ruleSet('$\\phantom{b}$'), ['unsupported-command']);
+  assert.deepEqual(ruleSet('$\\newcommand{\\foo}{x}\\foo$'), ['unsupported-command']);
+  assert.deepEqual(ruleSet('$\\href{https://example.com}{x}$'), ['markdown-collision', 'unsupported-command']);
+  assert.deepEqual(ruleSet('Literal \\$x^2\\$ in prose.'), ['delimiters']);
 });
 
 test('the plugin and the checker resolve the same pinned KaTeX', () => {

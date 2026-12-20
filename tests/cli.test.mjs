@@ -19,7 +19,7 @@ test('CLI checks explicit paths in a single invocation', () => {
     assert.equal(run([clean]).status, 0);
     const result = run([clean, invalid]);
     assert.equal(result.status, 1, result.stderr);
-    assert.ok(result.stderr.includes(invalid + ':3: [MATH002]'));
+    assert.ok(result.stderr.includes(invalid + ':3: [delimiter-adjacency]'));
     assert.ok(!result.stderr.includes(clean));
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -31,7 +31,7 @@ test('CLI single stdin preserves fast and render modes', () => {
   assert.equal(run(['-'], source).status, 0);
   const result = run(['--render', '-'], source);
   assert.equal(result.status, 1, result.stderr);
-  assert.match(result.stderr, /<stdin>:1: \[MATH008\]/);
+  assert.match(result.stderr, /<stdin>:1: \[katex-render\]/);
 });
 
 test('CLI batch stdin preserves labels, order, and lines', () => {
@@ -44,8 +44,8 @@ test('CLI batch stdin preserves labels, order, and lines', () => {
   assert.equal(result.status, 1, result.stderr);
   const lines = result.stderr.trim().split('\n');
   assert.equal(lines.length, 2);
-  assert.match(lines[0], /^research\/first file\.md:3: \[MATH002\]/);
-  assert.match(lines[1], /^second\.md:1: \[MATH002\]/);
+  assert.match(lines[0], /^research\/first file\.md:3: \[delimiter-adjacency\]/);
+  assert.match(lines[1], /^second\.md:1: \[delimiter-adjacency\]/);
   assert.equal(run(['--stdin-batch'], '[]').status, 0);
 });
 

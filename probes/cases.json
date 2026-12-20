@@ -191,7 +191,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "delimiters.md"
@@ -218,7 +218,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "delimiters.md"
@@ -261,7 +261,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "delimiters.md"
@@ -285,7 +285,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "delimiters.md"
@@ -309,7 +309,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "delimiters.md"
@@ -333,7 +333,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "delimiters.md"
@@ -354,6 +354,12 @@
           "τ"
         ]
       },
+      "policy": {
+        "kind": "observed",
+        "rules": [
+          "display-boundaries"
+        ]
+      },
       "file": "delimiters.md"
     },
     {
@@ -370,6 +376,12 @@
         "textContains": [
           "τ",
           "x"
+        ]
+      },
+      "policy": {
+        "kind": "observed",
+        "rules": [
+          "display-boundaries"
         ]
       },
       "file": "delimiters.md"
@@ -389,9 +401,9 @@
         ]
       },
       "policy": {
-        "kind": "regression",
+        "kind": "convention",
         "rules": [
-          "MATH001"
+          "inline-style"
         ]
       },
       "file": "delimiters.md"
@@ -411,9 +423,9 @@
         ]
       },
       "policy": {
-        "kind": "regression",
+        "kind": "convention",
         "rules": [
-          "MATH001"
+          "inline-style"
         ]
       },
       "file": "delimiters.md"
@@ -433,9 +445,9 @@
         ]
       },
       "policy": {
-        "kind": "regression",
+        "kind": "convention",
         "rules": [
-          "MATH001"
+          "inline-style"
         ]
       },
       "file": "delimiters.md"
@@ -455,9 +467,9 @@
         ]
       },
       "policy": {
-        "kind": "regression",
+        "kind": "convention",
         "rules": [
-          "MATH001"
+          "inline-style"
         ]
       },
       "file": "delimiters.md"
@@ -598,6 +610,12 @@
       "expect": {
         "mathCount": 0
       },
+      "policy": {
+        "kind": "convention",
+        "rules": [
+          "inline-style"
+        ]
+      },
       "file": "delimiters.md"
     },
     {
@@ -609,9 +627,9 @@
         "mathCount": 0
       },
       "policy": {
-        "kind": "regression",
+        "kind": "convention",
         "rules": [
-          "MATH001"
+          "inline-style"
         ]
       },
       "file": "delimiters.md"
@@ -623,6 +641,12 @@
       "source": "$$\n\n$$",
       "expect": {
         "mathCount": 0
+      },
+      "policy": {
+        "kind": "convention",
+        "rules": [
+          "display-style"
+        ]
       },
       "file": "delimiters.md"
     },
@@ -648,9 +672,9 @@
         ]
       },
       "policy": {
-        "kind": "observed",
+        "kind": "convention",
         "rules": [
-          "MATH001"
+          "inline-style"
         ]
       },
       "file": "delimiters.md"
@@ -677,6 +701,12 @@
           "`"
         ]
       },
+      "policy": {
+        "kind": "convention",
+        "rules": [
+          "inline-style"
+        ]
+      },
       "file": "delimiters.md"
     },
     {
@@ -700,7 +730,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH001"
+          "delimiters"
         ]
       },
       "file": "delimiters.md"
@@ -726,7 +756,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH001"
+          "delimiters"
         ]
       },
       "file": "delimiters.md"
@@ -748,6 +778,12 @@
           "x",
           "2",
           "α"
+        ]
+      },
+      "policy": {
+        "kind": "observed",
+        "rules": [
+          "delimiters"
         ]
       },
       "file": "delimiters.md"
@@ -773,7 +809,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "delimiters.md"
@@ -799,7 +835,9 @@
       },
       "policy": {
         "kind": "convention",
-        "rules": []
+        "rules": [
+          "display-style"
+        ]
       },
       "file": "delimiters.md"
     },
@@ -824,7 +862,9 @@
       },
       "policy": {
         "kind": "convention",
-        "rules": []
+        "rules": [
+          "display-style"
+        ]
       },
       "file": "delimiters.md"
     },
@@ -844,9 +884,9 @@
         ]
       },
       "policy": {
-        "kind": "regression",
+        "kind": "convention",
         "rules": [
-          "MATH001"
+          "inline-style"
         ]
       },
       "file": "delimiters.md"
@@ -869,9 +909,9 @@
         ]
       },
       "policy": {
-        "kind": "regression",
+        "kind": "observed",
         "rules": [
-          "MATH001"
+          "delimiters"
         ]
       },
       "file": "delimiters.md"
@@ -1055,7 +1095,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH001"
+          "delimiters"
         ]
       },
       "isolatedFile": "unclosed-inline-open",
@@ -1118,7 +1158,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1163,7 +1203,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1220,7 +1260,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1261,7 +1301,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1318,7 +1358,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1359,7 +1399,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1416,7 +1456,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1457,7 +1497,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1514,7 +1554,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1555,7 +1595,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1612,7 +1652,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1653,7 +1693,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1791,7 +1831,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1813,7 +1853,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1835,7 +1875,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1857,7 +1897,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1879,7 +1919,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1901,7 +1941,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1923,7 +1963,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1945,7 +1985,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1967,7 +2007,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -1989,7 +2029,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -2011,7 +2051,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -2033,7 +2073,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -2055,7 +2095,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -2077,7 +2117,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -2099,7 +2139,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -2121,7 +2161,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -2143,7 +2183,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH002"
+          "delimiter-adjacency"
         ]
       },
       "file": "adjacency.md"
@@ -3100,7 +3140,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH009"
+          "plain-heading"
         ]
       },
       "file": "contexts.md"
@@ -3328,7 +3368,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH006"
+          "unsupported-context"
         ]
       },
       "file": "contexts.md"
@@ -3355,7 +3395,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH006"
+          "unsupported-context"
         ]
       },
       "file": "contexts.md"
@@ -3559,7 +3599,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH007"
+          "unsupported-context"
         ]
       },
       "file": "contexts.md"
@@ -3603,7 +3643,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "contexts.md"
@@ -3670,7 +3710,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "contexts.md"
@@ -3695,7 +3735,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "contexts.md"
@@ -3737,7 +3777,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "contexts.md"
@@ -3808,7 +3848,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH007"
+          "display-style"
         ]
       },
       "file": "contexts.md"
@@ -4494,7 +4534,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH001"
+          "delimiters"
         ]
       },
       "file": "collisions.md"
@@ -4520,7 +4560,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH010"
+          "table-pipe"
         ]
       },
       "file": "collisions.md"
@@ -4545,7 +4585,7 @@
       "policy": {
         "kind": "convention",
         "rules": [
-          "MATH010"
+          "table-pipe"
         ]
       },
       "file": "collisions.md"
@@ -5109,7 +5149,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH004"
+          "markdown-collision"
         ]
       },
       "file": "collisions.md"
@@ -5335,7 +5375,7 @@
       "policy": {
         "kind": "regression",
         "rules": [
-          "MATH005"
+          "markdown-collision"
         ]
       },
       "file": "collisions.md"
@@ -6247,7 +6287,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH003"
+          "unsupported-command"
         ]
       },
       "file": "commands.md"
@@ -6271,7 +6311,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH003"
+          "unsupported-command"
         ]
       },
       "file": "commands.md"
@@ -8643,7 +8683,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH004"
+          "markdown-collision"
         ]
       },
       "file": "environments.md"
@@ -8695,7 +8735,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH004"
+          "markdown-collision"
         ]
       },
       "file": "environments.md"
@@ -8747,7 +8787,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH004"
+          "markdown-collision"
         ]
       },
       "file": "environments.md"
@@ -8799,7 +8839,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH004"
+          "markdown-collision"
         ]
       },
       "file": "environments.md"
@@ -8851,7 +8891,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH004"
+          "markdown-collision"
         ]
       },
       "file": "environments.md"
@@ -8903,7 +8943,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH004"
+          "markdown-collision"
         ]
       },
       "file": "environments.md"
@@ -8953,7 +8993,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH004"
+          "markdown-collision"
         ]
       },
       "file": "environments.md"
@@ -9304,7 +9344,7 @@
       "policy": {
         "kind": "observed",
         "rules": [
-          "MATH004"
+          "markdown-collision"
         ]
       },
       "file": "environments.md"

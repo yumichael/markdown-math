@@ -52,10 +52,11 @@ Diagnostics use `path:line: [RULE] message` on stderr. Exit status is 0 for no v
 ### JavaScript API
 
 ```js
-import { checkMath } from 'markdown-math';
+import { checkMath, RULES } from 'markdown-math';
 
 const issues = checkMath('Take $x^2$.', { render: true });
 // Each issue has { line, rule, message }; line numbers are one-based.
+// RULES maps each rule ID to { kind: 'compat' | 'style' | 'render', summary }.
 ```
 
 The default `render` option is false. A caller can reuse the same parser and rendering cache across documents. The checker is read-only and does not select files or format Markdown.
@@ -66,18 +67,19 @@ Reference the [writing guide](https://github.com/yumichael/markdown-math/blob/ma
 
 ## Diagnostics
 
-| Rule | Meaning |
-| --- | --- |
-| MATH001 | Math delimiters |
-| MATH002 | Delimiter adjacency |
-| MATH003 | Operator-name command |
-| MATH004 | Row breaks |
-| MATH005 | Backticks in formulas |
-| MATH006 | Italic spans |
-| MATH007 | Display layout |
-| MATH008 | Local KaTeX rendering error |
-| MATH009 | Plain-text heading convention |
-| MATH010 | Table pipes |
+| Rule | Kind | Meaning |
+| --- | --- | --- |
+| `delimiters` | compat | Unsupported, unclosed, or directly adjacent math delimiters, or paired non-currency `\$...\$` |
+| `delimiter-adjacency` | compat | Invalid character touching an opening or closing math delimiter |
+| `unsupported-context` | compat | Math inside an incompatible Markdown or HTML context |
+| `display-boundaries` | compat | Missing blank lines around `$$` or Markdown block trigger inside display math |
+| `markdown-collision` | compat | Markdown syntax inside math that alters or breaks rendering |
+| `unsupported-command` | compat | LaTeX command or macro rejected by GitHub or VS Code |
+| `inline-style` | style | Inline math spacing, single-line, empty, or backtick-delimiter convention |
+| `display-style` | style | Display math layout and fenced `math` convention |
+| `plain-heading` | style | Plain text or Unicode in headings for stable anchors |
+| `table-pipe` | style | Avoid Markdown-escaped pipes inside table math |
+| `katex-render` | render | Local KaTeX rendering error (`--render`) |
 
 Markdown parsing can expose a broken table formula as a delimiter error. Successful validation does not establish mathematical correctness or guarantee identical rendering on GitHub and VS Code.
 

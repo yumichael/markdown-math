@@ -52,7 +52,7 @@ try {
     "assert.equal(packageRequire('katex').version, expected.katex);",
     "assert.equal(pluginRequire('katex').version, expected.katex);",
     "assert.deepEqual(checkMath('Take $x^2$.', {render: true}), []);",
-    "assert.equal(checkMath('word-$H$')[0].rule, 'MATH002');",
+    "assert.equal(checkMath('word-$H$')[0].rule, 'delimiter-adjacency');",
   ].join('\n');
   run(process.execPath, ['--input-type=module', '-e', apiTest], consumer);
   run(npm, ['exec', '--no', '--', 'markdown-math', '--render', '-'], consumer, { input: 'Take $x^2$.' });

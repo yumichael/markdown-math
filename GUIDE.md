@@ -4,33 +4,33 @@ Use this policy for mathematical Markdown intended to render in both supported v
 
 ## Writing rules
 
-Write inline mathematics with `$...$`, including in ordinary prose, list items, and table cells. Keep each expression on one source line, with no whitespace immediately inside the delimiters. Use LaTeX for mathematical notation in prose, such as $M=2^m$ and $\nu_2(q)$.
+Write inline mathematics with `$...$`, including in ordinary prose, list items, table cells, blockquotes, and bold or strikethrough text. Keep each expression on one source line, with no whitespace immediately inside the delimiters, and avoid empty delimiters. Use LaTeX for mathematical notation in prose, such as $M=2^m$ and $\nu_2(q)$.
 
-Put whitespace before an opening math delimiter when it follows a word or hyphen. Preserve a semantically meaningful hyphen and insert a space after it: write `pre- $k$`, rather than `pre-$k$`. Leave whitespace between a closing delimiter and a following letter or digit: write `values of $M$`, rather than `$M$s`. A hyphen after a closing delimiter, as in `$M$-selection`, worked in the tested renderers. Ordinary punctuation such as commas and parentheses can touch the delimiters. Escape literal dollar signs as `\$`.
+An opening `$` must follow start-of-line, whitespace, or `(`. Preserve a semantically meaningful hyphen and insert a space after it: write `pre- $k$` rather than `pre-$k$`. Leave whitespace or punctuation between a closing `$` and a following letter, digit, or underscore: write `values of $M$` rather than `$M$s`, and separate consecutive expressions as `$x$ $y$` rather than `$x$$y$`. A hyphen after a closing delimiter, as in `$M$-selection`, works in both renderers. Escape standalone currency dollar signs as `\$`, and wrap literal `$...$` math syntax in inline code spans because GitHub renders paired `\$x^2\$` as math.
 
-Use plain text or Unicode notation in headings. This is a writing convention for predictable anchors and navigation; the tested GitHub headings did render inline math.
+Use plain text or Unicode notation in headings for predictable anchors and navigation.
 
-Keep math outside italic spans. Bold spans containing math worked in the compatibility probe. In tables, use `\lvert`, `\rvert`, or `\mid` instead of a raw pipe, including a Markdown-escaped pipe, inside an equation. For example:
+Keep math outside italic spans, Markdown link labels, footnotes, inline HTML tags, and raw HTML blocks such as `<details>`. In tables, use `\lvert`, `\rvert`, or `\mid` instead of a raw or Markdown-escaped pipe inside an equation. For example:
 
 | Quantity         | Condition |
 | ---------------- | --------- |
 | $\lvert x\rvert$ | $a\mid b$ |
 
-Place display equations at the top level, separated from prose by blank lines. Put unindented `$$` delimiters on their own lines, without blank lines inside the formula. Keep the formula on one source line where practical; a standalone `=` can become a Markdown heading. Move displays outside lists and blockquotes.
+Place display equations at the top level, separated from surrounding prose by blank lines before and after. Put unindented `$$` delimiters on their own lines, without blank lines inside the formula, and avoid lines starting with `=`, `---`, `- `, `> `, or `# ` inside display math because Markdown parses them as block syntax. Move displays outside lists, blockquotes, footnotes, and HTML blocks.
 
 $$
 H(z)=\widetilde G\!\left((z-N)^2\right).
 $$
 
-Use `\mathrm{ord}` instead of `\operatorname{ord}`. Rewrite equations requiring `\\` row breaks as separate equations or conditions. For coordinate columns, `(x,y)^{\mathsf T}` avoids a matrix row break. Check that rewritten cases still cover exactly the original conditions.
+In multiline display environments inside `$$...$$`, place `\\` row breaks at the end of a source line. Avoid `\\` inside inline math, mid-line `\\` (including optional spacing such as `\\[4pt]`), and `\\\\`; rewrite inline cases or use `(x,y)^{\mathsf T}` for compact vectors. Avoid GitHub-stripped backslash escapes inside math (`\{`, `\}`, `\%`, `\$`, `\&`, `\#`, `\_`); use `\lbrace` and `\rbrace` for braces. Avoid backticks, raw `~`, tight `*` or `**`, unpaired `*` across multiple inline formulas in one paragraph, HTML tag lookalikes (`<...>`), Markdown links, and bare URLs inside math. Use `\mathrm{ord}` instead of `\operatorname{ord}`, and avoid commands or macros rejected by either renderer (such as `\bm`, `\phantom`, `\newcommand`, `\def`, `\DeclareMathOperator`, `\slashed`, `\htmlClass`, `\htmlStyle`, `\href`, `\url`, and `\includegraphics`).
 
-Use dollar delimiters, rather than `\(...\)`, `\[...\]`, or GitHub’s backtick-in-dollar alternative. Reserve code spans and code fences for source examples and actual code; write ordinary equations as visible math rather than fenced `math` blocks.
+Use dollar delimiters rather than `\(...\)`, `\[...\]`, or GitHub’s `` $`...`$ `` syntax. Reserve code spans and code fences for source examples and actual code; write ordinary equations as display math rather than fenced `math` blocks.
 
 ## What the compatibility evidence establishes
 
 The [probe catalog](probes/cases.json), generated Markdown probes under `probes/generated/`, and committed platform baselines under `probes/baselines/` record automated rendering observations against GitHub’s public rendered file view, latest stable VS Code (`markdown.api.render` and a live Preview Webview smoke test), and the repository’s pinned local reference.
 
-Inline math rendered in prose, headings, table headers and cells, unordered and ordered lists, nested lists, blockquotes, and bold text. These contexts are not blanket limitations. The tested italic span and list-indented display remained literal on GitHub. GitHub rejected `\operatorname`, altered single-line double-backslash row breaks, and failed to render math immediately preceded by a word and hyphen. Math followed by a hyphen and word rendered, and inserting a space after a prefix hyphen restores GitHub rendering even when the formula is followed immediately by a hyphen and word. Raw pipes broke table cells in both parsers.
+Inline math rendered in prose, headings, table headers and cells, lists, blockquotes, and bold or strikethrough text. Italic spans, Markdown link labels, footnotes, inline HTML, and displays nested inside lists or `<details>` failed or stayed literal on at least one platform. GitHub also rejected opening `$` attached to preceding characters other than whitespace or `(`, stripped GFM backslash escapes (`\{`, `\}`, `\%`, `\$`, `\&`, `\#`, `\_`) inside math, altered inline or mid-line `\\` row breaks while rendering end-of-line `\\` inside multiline `$$...$$` environments, rendered paired `\$...\$` as math, and rejected commands such as `\operatorname`, `\bm`, and `\phantom`. Raw pipes broke table cells in both parsers, and tight display blocks or block-trigger lines inside `$$...$$` broke parsing.
 
 These are bounded observations, not an exhaustive LaTeX support specification. Consult the official [GitHub math documentation](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions), [VS Code math documentation](https://code.visualstudio.com/docs/languages/markdown#_math-formula-rendering), and [VS Code math plugin](https://github.com/microsoft/vscode-markdown-it-katex) when extending the supported subset. A successful local KaTeX render does not establish GitHub compatibility.
 

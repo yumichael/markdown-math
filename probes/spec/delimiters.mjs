@@ -45,14 +45,14 @@ export function buildDelimitersCases() {
     title: 'Single-line display delimiters',
     source: '$$x^2$$',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'delim.display.inline-in-prose',
     title: 'Double dollar embedded inside a paragraph',
     source: 'Before $$x^2+\\tau$$ after.',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'delim.display.multiline-formula',
@@ -65,48 +65,50 @@ export function buildDelimitersCases() {
     title: 'Display block with blank line inside formula',
     source: '$$\nx^2\n\n+\\tau\n$$',
     expect: displayMathExpect({ textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'delim.display.indented-2',
     title: 'Display block indented by two spaces',
     source: '  $$\n  x^2+\\tau\n  $$',
     expect: displayMathExpect({ textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'delim.display.opening-same-line',
     title: 'Display block with formula on opening delimiter line',
     source: '$$x^2 + \\tau\n$$',
     expect: displayMathExpect({ textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'delim.display.closing-same-line',
     title: 'Display block with formula on closing delimiter line',
     source: '$$\nx^2 + \\tau$$',
     expect: displayMathExpect({ textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'delim.display.tight-prose-before',
     title: 'Display block immediately after prose without blank line',
     source: 'Consider the value:\n$$\nx^2 + \\tau\n$$',
     expect: displayMathExpect({ textContains: ['x', '2', 'τ'] }),
+    policy: { kind: 'observed', rules: ['display-boundaries'] },
   });
   add({
     id: 'delim.display.tight-prose-after',
     title: 'Display block immediately followed by prose without blank line',
     source: '$$\nx^2 + \\tau\n$$\nwhere $x > 0$.',
     expect: { mathCount: 2, display: ['display', 'inline'], textContains: ['τ', 'x'] },
+    policy: { kind: 'observed', rules: ['display-boundaries'] },
   });
 
   // Interior whitespace inside inline delimiters
   const wsVariants = [
-    ['spaces-both', '$ x $', 'Both leading and trailing ASCII space', { kind: 'regression', rules: ['MATH001'] }],
-    ['space-leading', '$ x$', 'Leading ASCII space inside inline delimiters', { kind: 'regression', rules: ['MATH001'] }],
-    ['space-trailing', '$x $', 'Trailing ASCII space inside inline delimiters', { kind: 'regression', rules: ['MATH001'] }],
-    ['spaces-expr', '$ x^2 + \\tau $', 'Spaces around multi-token inline expression', { kind: 'regression', rules: ['MATH001'] }],
+    ['spaces-both', '$ x $', 'Both leading and trailing ASCII space', { kind: 'convention', rules: ['inline-style'] }],
+    ['space-leading', '$ x$', 'Leading ASCII space inside inline delimiters', { kind: 'convention', rules: ['inline-style'] }],
+    ['space-trailing', '$x $', 'Trailing ASCII space inside inline delimiters', { kind: 'convention', rules: ['inline-style'] }],
+    ['spaces-expr', '$ x^2 + \\tau $', 'Spaces around multi-token inline expression', { kind: 'convention', rules: ['inline-style'] }],
     ['tab-leading', '$\tx$', 'Leading tab inside inline delimiters'],
     ['tab-trailing', '$x\t$', 'Trailing tab inside inline delimiters'],
     ['nbsp-leading', '$\u00A0x$', 'Leading nonbreaking space inside inline delimiters'],
@@ -132,19 +134,21 @@ export function buildDelimitersCases() {
     title: 'Empty double-dollar token in prose',
     source: 'Empty: $$ here.',
     expect: nonMathExpect(),
+    policy: { kind: 'convention', rules: ['inline-style'] },
   });
   add({
     id: 'delim.empty.single-space',
     title: 'Single space between dollar signs',
     source: 'Empty: $ $ here.',
     expect: nonMathExpect(),
-    policy: { kind: 'regression', rules: ['MATH001'] },
+    policy: { kind: 'convention', rules: ['inline-style'] },
   });
   add({
     id: 'delim.empty.display-block',
     title: 'Empty display block delimiters',
     source: '$$\n\n$$',
     expect: nonMathExpect(),
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
 
   // Alternative delimiters
@@ -153,54 +157,56 @@ export function buildDelimitersCases() {
     title: 'GitHub backtick-in-dollar inline syntax',
     source: '$`x^2`$',
     expect: inlineMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2'], textNotContains: ['`'] }),
-    policy: { kind: 'observed', rules: ['MATH001'] },
+    policy: { kind: 'convention', rules: ['inline-style'] },
   });
   add({
     id: 'delim.alt.github-backtick-spaces',
     title: 'GitHub backtick-in-dollar with interior spaces',
     source: 'Value: $` x^2 + \\tau `$.',
     expect: inlineMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'τ'], textNotContains: ['`'] }),
+    policy: { kind: 'convention', rules: ['inline-style'] },
   });
   add({
     id: 'delim.alt.parens',
     title: 'LaTeX parenthesis inline delimiters',
     source: '\\(x^2\\)',
     expect: inlineMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2'] }),
-    policy: { kind: 'observed', rules: ['MATH001'] },
+    policy: { kind: 'observed', rules: ['delimiters'] },
   });
   add({
     id: 'delim.alt.brackets-inline',
     title: 'LaTeX bracket display delimiters on one line',
     source: '\\[x^2\\]',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2'] }),
-    policy: { kind: 'observed', rules: ['MATH001'] },
+    policy: { kind: 'observed', rules: ['delimiters'] },
   });
   add({
     id: 'delim.alt.brackets-multiline',
     title: 'LaTeX bracket display delimiters across lines',
     source: '\\[\nx^2+\\alpha\n\\]',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'α'] }),
+    policy: { kind: 'observed', rules: ['delimiters'] },
   });
   add({
     id: 'delim.alt.fenced-math',
     title: 'Backtick fenced math block',
     source: '```math\nx^2\n```',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'delim.alt.fenced-math-tilde',
     title: 'Tilde fenced math block',
     source: '~~~math\nx^2 + \\tau\n~~~',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: [] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'delim.alt.fenced-math-four-backticks',
     title: 'Four-backtick fenced math block',
     source: '````math\nx^2 + \\tau\n````',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: [] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
 
   // Multiline inline math
@@ -209,14 +215,14 @@ export function buildDelimitersCases() {
     title: 'Multiline inline math expression',
     source: '$x\n+y$',
     expect: inlineMathExpect({ textContains: ['x', 'y'] }),
-    policy: { kind: 'regression', rules: ['MATH001'] },
+    policy: { kind: 'convention', rules: ['inline-style'] },
   });
   add({
     id: 'delim.multiline.inline-prose',
     title: 'Multiline inline math wrapped mid-sentence',
     source: 'Consider the sum $a + b\n+ c + d$ in prose.',
     expect: inlineMathExpect({ textContains: ['a', 'b', 'c', 'd'] }),
-    policy: { kind: 'regression', rules: ['MATH001'] },
+    policy: { kind: 'observed', rules: ['delimiters'] },
   });
   add({
     id: 'delim.multiline.inline-three-lines',
@@ -281,7 +287,7 @@ export function buildDelimitersCases() {
     title: 'Unclosed opening inline dollar delimiter',
     source: '$x',
     expect: nonMathExpect(),
-    policy: { kind: 'regression', rules: ['MATH001'] },
+    policy: { kind: 'regression', rules: ['delimiters'] },
     isolatedFile: 'unclosed-inline-open',
   });
   add({
