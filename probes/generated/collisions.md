@@ -256,12 +256,6 @@ Bracket $<x> + <y>$.
 
 PROBE_END col.html.tag-inside-math
 
-PROBE_BEGIN col.html.em-tag-inside-math
-
-Variables $a<em>b$.
-
-PROBE_END col.html.em-tag-inside-math
-
 PROBE_BEGIN col.html.lt-gt-commands
 
 Order $a \lt b \gt c$.
@@ -273,12 +267,6 @@ PROBE_BEGIN col.html.langle-rangle
 Inner product $\langle x, y \rangle$.
 
 PROBE_END col.html.langle-rangle
-
-PROBE_BEGIN col.html.comment-lookalike
-
-Bound $a<!--b-->c$.
-
-PROBE_END col.html.comment-lookalike
 
 PROBE_BEGIN col.entity.amp-literal
 

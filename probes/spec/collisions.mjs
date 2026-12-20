@@ -251,6 +251,7 @@ export function buildCollisionsCases() {
     title: 'Valid HTML tag name <em> inside inline math',
     source: 'Variables $a<em>b$.',
     expect: inlineMathExpect({ textContains: ['a', 'e', 'm', 'b'] }),
+    isolatedFile: 'collisions-html-em',
   });
   add({
     id: 'col.html.lt-gt-commands',
@@ -269,6 +270,7 @@ export function buildCollisionsCases() {
     title: 'HTML comment-like sequence inside inline math',
     source: 'Bound $a<!--b-->c$.',
     expect: inlineMathExpect({ textContains: ['a', 'b', 'c'] }),
+    isolatedFile: 'collisions-html-comment',
   });
 
   // 6. Ampersands & HTML entities

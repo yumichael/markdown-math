@@ -8,8 +8,16 @@
       "caseCount": 107
     },
     {
+      "file": "collisions-html-comment.md",
+      "caseCount": 1
+    },
+    {
+      "file": "collisions-html-em.md",
+      "caseCount": 1
+    },
+    {
       "file": "collisions.md",
-      "caseCount": 58
+      "caseCount": 56
     },
     {
       "file": "commands.md",
@@ -5236,7 +5244,8 @@
           "b"
         ]
       },
-      "file": "collisions.md"
+      "isolatedFile": "collisions-html-em",
+      "file": "collisions-html-em.md"
     },
     {
       "id": "col.html.lt-gt-commands",
@@ -5291,7 +5300,8 @@
           "c"
         ]
       },
-      "file": "collisions.md"
+      "isolatedFile": "collisions-html-comment",
+      "file": "collisions-html-comment.md"
     },
     {
       "id": "col.entity.amp-literal",
