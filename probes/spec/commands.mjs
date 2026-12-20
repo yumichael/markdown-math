@@ -73,7 +73,6 @@ export function buildCommandsCases() {
     source: '$\\operatorname{ord}(x)$',
     expect: inlineMathExpect({ textContains: ['ord', 'x'] }),
     policy: { kind: 'observed', rules: ['MATH003'] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'cmd.op.operatorname-star',
@@ -88,7 +87,6 @@ export function buildCommandsCases() {
     source: '$\\mathrm{ord}_{2^m}(z)$',
     expect: inlineMathExpect({ mathmlTags: ['msub'], textContains: ['ord', '2', 'm', 'z'] }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'cmd.op.declare-math-operator',
@@ -247,7 +245,6 @@ export function buildCommandsCases() {
       title: `Relation ${slug}`,
       source: `$${tex}$`,
       expect: inlineMathExpect({ textContains: tokens }),
-      historicalRef: slug === 'pmod' ? 'probes/README.md' : undefined,
     });
   }
 

@@ -17,7 +17,6 @@ export function buildContextsCases() {
         textContains: level === 2 ? ['H'] : ['x', '2', 'α'],
       }),
       policy: level === 2 ? { kind: 'convention', rules: ['MATH009'] } : undefined,
-      historicalRef: level === 2 || level === 3 ? 'probes/README.md' : undefined,
     });
   }
   add({
@@ -25,7 +24,6 @@ export function buildContextsCases() {
     title: 'Level-three heading with subscripts',
     source: '### Heading with subscripts $a_n+b_n$',
     expect: inlineMathExpect({ container: 'h3', mathmlTags: ['msub'], textContains: ['a', 'n', 'b'] }),
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'ctx.heading.setext-h1',
@@ -47,7 +45,6 @@ export function buildContextsCases() {
     source: '**Take $x^2$.**',
     expect: inlineMathExpect({ container: 'strong', mathmlTags: ['msup'], textContains: ['x', '2'] }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'ctx.bold.underscore',
@@ -67,7 +64,6 @@ export function buildContextsCases() {
     source: '*Take $x^2$.*',
     expect: inlineMathExpect({ container: 'em', mathmlTags: ['msup'], textContains: ['x', '2'] }),
     policy: { kind: 'observed', rules: ['MATH006'] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'ctx.italic.underscore',
@@ -114,7 +110,6 @@ export function buildContextsCases() {
     source: '- Take $x^2$.\n  - Take $y^2$.',
     expect: { mathCount: 2, display: ['inline', 'inline'], container: 'li', textContains: ['x', 'y'] },
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'ctx.list.ordered',
@@ -122,7 +117,6 @@ export function buildContextsCases() {
     source: '1. Take $x^2$.',
     expect: inlineMathExpect({ container: 'li', textContains: ['x', '2'] }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'ctx.list.ordered-nested',
@@ -142,7 +136,6 @@ export function buildContextsCases() {
     source: '- Item\n\n  $$\n  x^2\n  $$',
     expect: displayMathExpect({ container: 'li', mathmlTags: ['msup'], textContains: ['x', '2'] }),
     policy: { kind: 'observed', rules: ['MATH007'] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'ctx.list.display-indented-4',
@@ -165,7 +158,6 @@ export function buildContextsCases() {
     source: '> Take $x^2$.',
     expect: inlineMathExpect({ container: 'blockquote', textContains: ['x', '2'] }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'ctx.blockquote.nested-inline',
@@ -215,7 +207,6 @@ export function buildContextsCases() {
       textContains: ['x', 'a', 'b'],
     },
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'ctx.table.aligned-columns',

@@ -13,7 +13,6 @@ export function buildDelimitersCases() {
     source: 'Take $x^2+\\alpha$.',
     expect: inlineMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'α'] }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'delim.inline.single-var',
@@ -34,14 +33,12 @@ export function buildDelimitersCases() {
     source: '$$\nx^2+\\alpha\n$$',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'α'] }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'delim.display.block-sum',
     title: 'Top-level display math with sum and fraction',
     source: '$$\n\\sum_{j=1}^{n}j=\\frac{n(n+1)}{2}\n$$',
     expect: displayMathExpect({ mathmlTags: ['mfrac'], textContains: ['∑', 'n', '2'] }),
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'delim.display.same-line',
@@ -157,7 +154,6 @@ export function buildDelimitersCases() {
     source: '$`x^2`$',
     expect: inlineMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2'], textNotContains: ['`'] }),
     policy: { kind: 'observed', rules: ['MATH001'] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'delim.alt.github-backtick-spaces',
@@ -171,7 +167,6 @@ export function buildDelimitersCases() {
     source: '\\(x^2\\)',
     expect: inlineMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2'] }),
     policy: { kind: 'observed', rules: ['MATH001'] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'delim.alt.brackets-inline',
@@ -179,14 +174,12 @@ export function buildDelimitersCases() {
     source: '\\[x^2\\]',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2'] }),
     policy: { kind: 'observed', rules: ['MATH001'] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'delim.alt.brackets-multiline',
     title: 'LaTeX bracket display delimiters across lines',
     source: '\\[\nx^2+\\alpha\n\\]',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'α'] }),
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'delim.alt.fenced-math',

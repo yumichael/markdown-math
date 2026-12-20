@@ -82,7 +82,6 @@ export function buildFalsePositivesCases() {
     title: 'Inline code span containing dollar math',
     source: 'Code span: `$x^2+\\alpha$`.',
     expect: nonMathExpect({ container: 'code' }),
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'fp.code.inline-display-dollars',

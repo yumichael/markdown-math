@@ -3,8 +3,7 @@
 Writing mathematical expressions in Markdown that work in both GitHub’s rendered file view and VS Code’s built-in Markdown preview.
 
 - [Writing guide](GUIDE.md): use these rules when writing or reviewing mathematical Markdown.
-- [Automated compatibility monitor](probes/MONITORING.md) and [probe catalog](probes/cases.json): machine-readable rendering probe suite, generated public Markdown probes under `probes/generated/`, platform baselines, and monthly GitHub/VS Code monitoring.
-- [Historical manual probes](probes/README.md), [hyphens](probes/HYPHENS.md), [spaced hyphen prefixes](probes/SPACED_HYPHENS.md), [apostrophes](probes/APOSTROPHES.md), and [results](probes/RESULTS.md): fixed-commit historical compatibility evidence, including deliberately failing examples.
+- [Rendering compatibility probes](probes/README.md) and [probe catalog](probes/cases.json): machine-readable rendering probe suite, generated public Markdown probes under `probes/generated/`, platform baselines under `probes/baselines/`, and monthly GitHub/VS Code monitoring.
 - [Checker tests](tests/math-policy.test.mjs) and [checker-only fixtures](tests/fixtures/math-cases.json): executable policy tests combining probe-backed policy cases with checker-only syntax and regression cases.
 
 ## Installation
@@ -82,7 +81,7 @@ Reference the [writing guide](https://github.com/yumichael/markdown-math/blob/ma
 
 Markdown parsing can expose a broken table formula as a delimiter error. Successful validation does not establish mathematical correctness or guarantee identical rendering on GitHub and VS Code.
 
-The local reference uses the exact dependency versions recorded in [package.json](package.json) and the [fixtures](tests/fixtures/math-cases.json). The npm override keeps the plugin and the checker on the same patched KaTeX version. This reference does not reproduce either platform exactly. Historical evidence records the renderer versions used in the actual experiments.
+The local reference uses the exact dependency versions recorded in [package.json](package.json) and the [fixtures](tests/fixtures/math-cases.json). The npm override keeps the plugin and the checker on the same patched KaTeX version. This reference does not reproduce either platform exactly. Platform baselines in `probes/baselines/` record the renderer versions observed on GitHub and VS Code.
 
 ## Development
 
@@ -93,6 +92,6 @@ npm run check:docs
 npm run test:package
 ```
 
-The package smoke test installs a temporary Git snapshot in an isolated consumer with only the documented renderer override and verifies both the initial installation and a locked npm ci. The CI workflow runs the same test. Manual probes intentionally violate the policy and are outside automated document checks. Follow the [guide](GUIDE.md#tracking-the-boundary) when extending the supported subset.
+The package smoke test installs a temporary Git snapshot in an isolated consumer with only the documented renderer override and verifies both the initial installation and a locked npm ci. The CI workflow runs the same test. Probes under `probes/` intentionally violate the policy and are outside automated document checks. Follow the [guide](GUIDE.md#tracking-the-boundary) when extending the supported subset.
 
-The initial checker and executable fixtures were extracted from [rug](https://github.com/yumichael/rug/tree/1a207caed508b0cebe56a9d9ec98f0c1cfe58ba4); the rendering probes retain their historical source and results.
+The initial checker and executable fixtures were extracted from [rug](https://github.com/yumichael/rug/tree/1a207caed508b0cebe56a9d9ec98f0c1cfe58ba4).
