@@ -56,49 +56,73 @@ function maskSameLength(str) {
   return str.replace(/[^\n]/g, ' ');
 }
 
+function scanLinkDestinationEnd(text, openParenIndex) {
+  let i = openParenIndex + 1;
+  let depth = 1;
+  let quote = null;
+  while (i < text.length && depth > 0) {
+    if (text[i] === '\\' && i + 1 < text.length) {
+      i += 2;
+      continue;
+    }
+    if (text[i] === '\n' && text[i + 1] === '\n') return -1;
+    if (quote) {
+      if (text[i] === quote) quote = null;
+      i++;
+      continue;
+    }
+    if (depth === 1 && (text[i] === '"' || text[i] === "'") && /\s/.test(text[i - 1] ?? '')) {
+      quote = text[i];
+      i++;
+      continue;
+    }
+    if (depth === 1 && text[i] === '<' && (i === openParenIndex + 1 || /\s/.test(text[i - 1]))) {
+      let gt = i + 1;
+      while (gt < text.length && text[gt] !== '\n' && text[gt] !== '>') {
+        if (text[gt] === '\\' && gt + 1 < text.length) { gt += 2; continue; }
+        gt++;
+      }
+      if (text[gt] === '>') {
+        i = gt + 1;
+        continue;
+      }
+    }
+    if (text[i] === '(') depth++;
+    else if (text[i] === ')') {
+      depth--;
+      if (depth === 0) return i;
+    }
+    i++;
+  }
+  return -1;
+}
+
 function maskLinkDestinations(text) {
   let out = '';
   let i = 0;
   while (i < text.length) {
     if (text[i] === ']' && text[i + 1] === '(') {
-      out += '](';
-      i += 2;
-      let depth = 1;
-      const start = i;
-      while (i < text.length && depth > 0) {
-        if (text[i] === '\\' && i + 1 < text.length) {
-          i += 2;
-          continue;
-        }
-        if (text[i] === '\n' && text[i + 1] === '\n') break;
-        if (text[i] === '(') depth++;
-        else if (text[i] === ')') {
-          depth--;
-          if (depth === 0) break;
-        }
-        i++;
+      const close = scanLinkDestinationEnd(text, i + 1);
+      if (close >= 0) {
+        out += `](${maskSameLength(text.slice(i + 2, close))})`;
+        i = close + 1;
+        continue;
       }
-      if (depth === 0) {
-        out += `${maskSameLength(text.slice(start, i))})`;
-        i++;
-      } else {
-        out += text.slice(start, i);
-      }
-    } else {
-      out += text[i];
-      i++;
     }
+    out += text[i];
+    i++;
   }
   return out;
 }
 
 function maskInlineRegions(text) {
-  // Preserve exact length and newlines while masking inline code spans, HTML comments, HTML code/pre, and link URLs.
+  // Preserve exact length and newlines while masking inline code spans, HTML comments, HTML code/pre, autolinks, and link URLs.
   const noCode = text.replace(/(`+)([\s\S]*?)\1(?!`)/g, maskSameLength);
-  const noHtmlLiteral = noCode
+  const noHtmlOrAutolink = noCode
     .replace(/<!--[\s\S]*?-->/g, maskSameLength)
-    .replace(/<(code|pre)\b[^>]*>[\s\S]*?<\/\1>/gi, maskSameLength);
-  return maskLinkDestinations(noHtmlLiteral);
+    .replace(/<(code|pre)\b[^>]*>[\s\S]*?<\/\1>/gi, maskSameLength)
+    .replace(/<[A-Za-z][A-Za-z0-9+.-]{1,31}:[^\s<>]*>/g, maskSameLength);
+  return maskLinkDestinations(noHtmlOrAutolink);
 }
 
 function stripNonMathHtmlRegions(html) {
@@ -111,6 +135,10 @@ function isEscaped(str, index) {
   let backslashes = 0;
   for (let k = index - 1; k >= 0 && str[k] === '\\'; k--) backslashes++;
   return backslashes % 2 === 1;
+}
+
+function looksLikeCurrency(inner, nextChar) {
+  return /^\d/.test(inner) && (/\s$/.test(inner) || /^\d/.test(nextChar));
 }
 
 function containsRawMath(text) {
@@ -128,8 +156,7 @@ function containsRawMath(text) {
     if (clean[end] !== '$') continue;
     const inner = clean.slice(i + 1, end);
     const nextChar = clean[end + 1] ?? '';
-    const looksLikeCurrency = /^\d/.test(inner) && (/\s$/.test(inner) || /^\d/.test(nextChar));
-    if (inner.trim().length > 0 && !looksLikeCurrency) return true;
+    if (inner.trim().length > 0 && !looksLikeCurrency(inner, nextChar)) return true;
     i = end;
   }
   return false;
@@ -179,19 +206,22 @@ function advanceCursorOverCodeSpan(raw, cursor) {
   return cursor;
 }
 
-function advanceCursorOverLinkDestination(raw, cursor) {
-  const start = raw.indexOf('](', cursor);
-  if (start < 0) return cursor;
-  let i = start + 2;
-  let depth = 1;
-  while (i < raw.length && depth > 0) {
-    if (raw[i] === '\\' && i + 1 < raw.length) { i += 2; continue; }
-    if (raw[i] === '\n' && raw[i + 1] === '\n') return cursor;
-    if (raw[i] === '(') depth++;
-    else if (raw[i] === ')') depth--;
-    i++;
+function advanceCursorOverLinkClose(raw, cursor, isAutolink) {
+  if (isAutolink) {
+    return raw[cursor] === '>' ? cursor + 1 : cursor;
   }
-  return depth === 0 ? i : cursor;
+  const closeBracket = raw.indexOf(']', cursor);
+  if (closeBracket < 0) return cursor;
+  const nextChar = raw[closeBracket + 1];
+  if (nextChar === '(') {
+    const closeParen = scanLinkDestinationEnd(raw, closeBracket + 1);
+    return closeParen >= 0 ? closeParen + 1 : closeBracket + 1;
+  }
+  if (nextChar === '[') {
+    const refEnd = raw.indexOf(']', closeBracket + 2);
+    return refEnd >= 0 ? refEnd + 1 : closeBracket + 1;
+  }
+  return closeBracket + 1;
 }
 
 function findFormulaRange(raw, masked, delim, content, cursor) {
@@ -392,6 +422,7 @@ export function checkMath(source, { render = false } = {}) {
       const children = token.children ?? [];
       let emDepth = 0;
       let linkDepth = 0;
+      const linkStack = [];
       let htmlDepth = 0;
       let codeHtmlDepth = 0;
       let cursor = 0;
@@ -409,12 +440,32 @@ export function checkMath(source, { render = false } = {}) {
           cursor = advanceCursorOverCodeSpan(raw, cursor);
           continue;
         }
-        if (child.type === 'em_open') { emDepth++; continue; }
-        if (child.type === 'em_close') { emDepth = Math.max(0, emDepth - 1); continue; }
-        if (child.type === 'link_open') { linkDepth++; continue; }
+        if (child.type === 'strong_open' || child.type === 'strong_close' || child.type === 's_open' || child.type === 's_close') {
+          if (child.markup && raw.startsWith(child.markup, cursor)) cursor += child.markup.length;
+          continue;
+        }
+        if (child.type === 'em_open') {
+          emDepth++;
+          if (child.markup && raw.startsWith(child.markup, cursor)) cursor += child.markup.length;
+          continue;
+        }
+        if (child.type === 'em_close') {
+          emDepth = Math.max(0, emDepth - 1);
+          if (child.markup && raw.startsWith(child.markup, cursor)) cursor += child.markup.length;
+          continue;
+        }
+        if (child.type === 'link_open') {
+          const isAutolink = child.markup === 'autolink';
+          linkDepth++;
+          linkStack.push(isAutolink);
+          if (isAutolink && raw[cursor] === '<') cursor++;
+          else if (!isAutolink && raw[cursor] === '[') cursor++;
+          continue;
+        }
         if (child.type === 'link_close') {
+          const isAutolink = linkStack.pop() ?? false;
           linkDepth = Math.max(0, linkDepth - 1);
-          cursor = advanceCursorOverLinkDestination(raw, cursor);
+          cursor = advanceCursorOverLinkClose(raw, cursor, isAutolink);
           continue;
         }
         if (child.type === 'html_inline') {
@@ -533,12 +584,16 @@ export function checkMath(source, { render = false } = {}) {
       // directly adjacent $x$$y$, empty $$, word$H$word, split table pipes, paired \$...\$, or \\$x$).
       const rangeByStart = new Map(parsedRanges);
 
-      if (/\\[([]/.test(masked)) {
-        add(startLine, 'delimiters', 'Use $...$ or $$...$$ instead of \\(...\\) or \\[...\\] delimiters.');
+      for (const m of masked.matchAll(/\\[([]/g)) {
+        add(atLine(m.index), 'delimiters', 'Use $...$ or $$...$$ instead of \\(...\\) or \\[...\\] delimiters.');
       }
 
-      if (/(?<!\\)\\\$(?!\d)[^$\n]+\\\$|(?<!\\)\\\$\\\$(?!\d)[^$\n]+\\\$\\\$/.test(masked)) {
-        add(startLine, 'delimiters', 'GitHub renders paired \\$...\\$ as math; wrap literal math syntax in backtick code spans instead.');
+      for (const m of masked.matchAll(/(?<!\\)\\\$\\\$([^$\n]+)\\\$\\\$|(?<!\\)\\\$([^$\n]+)\\\$/g)) {
+        const isDouble = m[1] !== undefined;
+        const inner = isDouble ? m[1] : m[2];
+        const nextChar = masked[m.index + m[0].length] ?? '';
+        if (!isDouble && looksLikeCurrency(inner, nextChar)) continue;
+        add(atLine(m.index), 'delimiters', 'GitHub renders paired \\$...\\$ as math; wrap literal math syntax in backtick code spans instead.');
       }
 
       for (let i = 0; i < masked.length; i++) {
@@ -597,7 +652,7 @@ export function checkMath(source, { render = false } = {}) {
 
         const inner = raw.slice(i + 1, end);
         const nextChar = masked[end + 1] ?? '';
-        if (/^\d/.test(inner) && (/\s$/.test(inner) || /^\d/.test(nextChar))) {
+        if (looksLikeCurrency(inner, nextChar)) {
           i = end;
           continue;
         }

@@ -95,6 +95,8 @@ test('covers expanded compatibility rules cleanly without false positives on saf
   assert.deepEqual(checkMath('Costs \\$5 to \\$10.'), []);
   assert.deepEqual(checkMath('Literal <code>$x^2$</code> tag.'), []);
   assert.deepEqual(checkMath('See [docs](https://example.com/(section)/$a$).'), []);
+  assert.deepEqual(checkMath('See [docs](https://example.com/$a$ "title (").'), []);
+  assert.deepEqual(checkMath('Visit <https://example.com/$a$>.'), []);
   assert.deepEqual(checkMath('```markdown\n[^f]:\n    $$\n    x^2\n    $$\n```\n'), []);
   assert.deepEqual(checkMath('<!-- <details> -->\n\n$$\nx^2\n$$\n'), []);
   assert.deepEqual(checkMath('<span>Costs $5 to $10.</span>'), []);
@@ -129,10 +131,16 @@ test('covers expanded compatibility rules cleanly without false positives on saf
   assert.deepEqual(ruleSet('$\\newcommand{\\foo}{x}\\foo$'), ['unsupported-command']);
   assert.deepEqual(ruleSet('$\\href{https://example.com}{x}$'), ['markdown-collision', 'unsupported-command']);
   assert.deepEqual(ruleSet('Literal \\$x^2\\$ in prose.'), ['delimiters']);
+  assert.deepEqual(ruleSet('Literal \\$2^n\\$ in prose.'), ['delimiters']);
+  assert.deepEqual(ruleSet('\\$\\$2^n\\$\\$'), ['delimiters']);
 
-  // Multiline inline tokens preserve accurate line numbers
+  // Multiline inline tokens, reference links, and escaped delimiters preserve accurate line numbers
   const multilineIssues = checkMath('Run `npm\ntest` then word-$H$.');
   assert.deepEqual(multilineIssues.map((i) => ({ line: i.line, rule: i.rule })), [{ line: 2, rule: 'delimiter-adjacency' }]);
+  const refLinkIssues = checkMath('[doc][r]\nword-$x$\n[other](https://example.com)\n\n[r]: https://example.com');
+  assert.deepEqual(refLinkIssues.map((i) => ({ line: i.line, rule: i.rule })), [{ line: 2, rule: 'delimiter-adjacency' }]);
+  const escapedLineIssues = checkMath('Intro\nLiteral \\$x^2\\$ in prose.');
+  assert.deepEqual(escapedLineIssues.map((i) => ({ line: i.line, rule: i.rule })), [{ line: 2, rule: 'delimiters' }]);
 });
 
 test('the plugin and the checker resolve the same pinned KaTeX', () => {
