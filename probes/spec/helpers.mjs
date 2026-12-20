@@ -8,7 +8,6 @@ export function makeCase({
   expect,
   policy,
   notes,
-  historicalRef,
   isolatedFile,
 }) {
   if (!id || !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(id)) {
@@ -17,7 +16,6 @@ export function makeCase({
   const entry = { id, suite, title, source, expect };
   if (policy) entry.policy = policy;
   if (notes) entry.notes = notes;
-  if (historicalRef) entry.historicalRef = historicalRef;
   if (isolatedFile) entry.isolatedFile = isolatedFile;
   return entry;
 }

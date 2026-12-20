@@ -12,7 +12,6 @@ export function buildCollisionsCases() {
     title: 'Unescaped raw pipes for absolute value in table cell',
     source: '| Quantity |\n| --- |\n| $|x|$ |',
     expect: inlineMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['x'] }),
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'col.pipe.table-raw-mid',
@@ -41,7 +40,6 @@ export function buildCollisionsCases() {
     source: '| Abs |\n| --- |\n| $\\lvert x\\rvert$ |',
     expect: inlineMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['x'] }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'col.pipe.table-mid',
@@ -49,7 +47,6 @@ export function buildCollisionsCases() {
     source: '| Div |\n| --- |\n| $a\\mid b$ |',
     expect: inlineMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['a', 'b'] }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'col.pipe.table-double-vert',
@@ -82,7 +79,6 @@ export function buildCollisionsCases() {
     title: 'Two subscripts in one inline expression',
     source: 'Sum $a_n + b_n$.',
     expect: inlineMathExpect({ mathmlTags: ['msub'], textContains: ['a', 'n', 'b'] }),
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'col.underscore.two-subscripts-no-spaces',

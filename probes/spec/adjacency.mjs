@@ -23,7 +23,6 @@ export function buildAdjacencyCases() {
       source: `word${ch}$H$`,
       expect: inlineMathExpect({ textContains: ['H'], prefixText: `word${ch}` }),
       policy: { kind: 'observed', rules: ['MATH002'] },
-      historicalRef: 'probes/HYPHENS.md',
     });
     add({
       id: `adj.hyphen.suffix.${slug}`,
@@ -31,7 +30,6 @@ export function buildAdjacencyCases() {
       source: `$H$${ch}word`,
       expect: inlineMathExpect({ textContains: ['H'], suffixText: `${ch}word` }),
       policy: slug === 'ascii' ? { kind: 'observed', rules: [] } : undefined,
-      historicalRef: 'probes/HYPHENS.md',
     });
     add({
       id: `adj.hyphen.both.${slug}`,
@@ -39,32 +37,28 @@ export function buildAdjacencyCases() {
       source: `pre${ch}$H$${ch}post`,
       expect: inlineMathExpect({ textContains: ['H'], prefixText: `pre${ch}`, suffixText: `${ch}post` }),
       policy: slug === 'ascii' ? { kind: 'observed', rules: ['MATH002'] } : { kind: 'observed', rules: ['MATH002'] },
-      historicalRef: 'probes/HYPHENS.md',
     });
     add({
       id: `adj.hyphen.heading-prefix.${slug}`,
       title: `${label} prefix in heading`,
       source: `## word${ch}$H$`,
       expect: inlineMathExpect({ container: 'h2', textContains: ['H'] }),
-      historicalRef: 'probes/HYPHENS.md',
     });
     add({
       id: `adj.hyphen.heading-suffix.${slug}`,
       title: `${label} suffix in heading`,
       source: `## $H$${ch}word`,
       expect: inlineMathExpect({ container: 'h2', textContains: ['H'] }),
-      historicalRef: 'probes/HYPHENS.md',
     });
   }
 
-  // Spaced-hyphen controls (from SPACED_HYPHENS.md and HYPHENS.md)
+  // Spaced-hyphen controls
   add({
     id: 'adj.hyphen.spaced-prefix',
     title: 'Spaced ASCII hyphen prefix',
     source: 'pre- $k$.',
     expect: inlineMathExpect({ textContains: ['k'], prefixText: 'pre-' }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/SPACED_HYPHENS.md',
   });
   add({
     id: 'adj.hyphen.spaced-prefix-unspaced-suffix',
@@ -72,7 +66,6 @@ export function buildAdjacencyCases() {
     source: 'pre- $k$-post.',
     expect: inlineMathExpect({ textContains: ['k'], prefixText: 'pre-', suffixText: '-post.' }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/SPACED_HYPHENS.md',
   });
   add({
     id: 'adj.hyphen.spaced-both',
@@ -80,14 +73,12 @@ export function buildAdjacencyCases() {
     source: 'word- $H$ -word.',
     expect: inlineMathExpect({ textContains: ['H'], prefixText: 'word-', suffixText: '-word.' }),
     policy: { kind: 'observed', rules: [] },
-    historicalRef: 'probes/HYPHENS.md',
   });
   add({
     id: 'adj.hyphen.inside-math-control',
     title: 'Control with subtraction inside math',
     source: 'Value $H-1$.',
     expect: inlineMathExpect({ textContains: ['H', '1'] }),
-    historicalRef: 'probes/HYPHENS.md',
   });
 
   // 2. Letters, digits, underscores, non-Latin & CJK
@@ -134,65 +125,56 @@ export function buildAdjacencyCases() {
     source: 'word$H$word',
     expect: inlineMathExpect({ textContains: ['H'] }),
     policy: { kind: 'regression', rules: ['MATH002'] },
-    historicalRef: 'probes/HYPHENS.md',
   });
 
-  // 3. Apostrophes & quotation marks (covering APOSTROPHES.md + double quotes)
+  // 3. Apostrophes & quotation marks
   add({
     id: 'adj.quote.ascii-apos-possessive',
     title: 'ASCII apostrophe possessive suffix',
     source: "$H$'s symmetry.",
     expect: inlineMathExpect({ textContains: ['H'], suffixText: "'s symmetry." }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.quote.ascii-apos-prefix',
     title: 'ASCII apostrophe prefix',
     source: "word'$H$.",
     expect: inlineMathExpect({ textContains: ['H'], prefixText: "word'" }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.quote.ascii-apos-suffix-word',
     title: 'ASCII apostrophe suffix with full word',
     source: "$H$'word.",
     expect: inlineMathExpect({ textContains: ['H'], suffixText: "'word." }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.quote.ascii-apos-prefix-word-suffix',
     title: 'ASCII apostrophe prefix with following word',
     source: "'$H$word.",
     expect: inlineMathExpect({ textContains: ['H'] }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.quote.curly-apos-possessive',
     title: 'Curly apostrophe possessive suffix',
     source: '$H$’s symmetry.',
     expect: inlineMathExpect({ textContains: ['H'], suffixText: '’s symmetry.' }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.quote.curly-apos-prefix',
     title: 'Curly apostrophe prefix',
     source: 'word’$H$.',
     expect: inlineMathExpect({ textContains: ['H'], prefixText: 'word’' }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.quote.curly-apos-suffix-word',
     title: 'Curly apostrophe suffix with full word',
     source: '$H$’word.',
     expect: inlineMathExpect({ textContains: ['H'], suffixText: '’word.' }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.quote.curly-apos-prefix-word-suffix',
     title: 'Curly apostrophe prefix with following word',
     source: '’$H$word.',
     expect: inlineMathExpect({ textContains: ['H'] }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.quote.single-wrapped-ascii',
@@ -229,7 +211,6 @@ export function buildAdjacencyCases() {
     title: 'Control with prime inside math',
     source: "Derivative $H'(x)$.",
     expect: inlineMathExpect({ mathmlTags: ['msup'], textContains: ['H', 'x'] }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
 
   // 4. Brackets & enclosures
@@ -327,14 +308,12 @@ export function buildAdjacencyCases() {
     title: 'Heading with ASCII apostrophe suffix',
     source: "## $H$'s symmetry",
     expect: inlineMathExpect({ container: 'h2', textContains: ['H'] }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.heading.apos-prefix',
     title: 'Heading with ASCII apostrophe prefix',
     source: "## word'$H$",
     expect: inlineMathExpect({ container: 'h2', textContains: ['H'] }),
-    historicalRef: 'probes/APOSTROPHES.md',
   });
   add({
     id: 'adj.heading.cjk-both',

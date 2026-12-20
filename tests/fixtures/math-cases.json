@@ -1,17 +1,5 @@
 {
-  "evidence": {
-    "date": "2026-11-12",
-    "github": "public rendered files, visual inspection",
-    "vscode": "1.142.0 bundled parser/plugin generated HTML with KaTeX 0.16.21",
-    "source": "https://github.com/yumichael/markdown-math/tree/d4987cdb795ca743fd60dc50eac41bd40aa019ed",
-    "scope": "Probe-backed policy cases live in probes/cases.json (generated from probes/spec/). This file retains historical evidence metadata, the pinned localReference versions, and checker-only tests that do not belong in rendering probes.",
-    "spacedHyphenFollowup": {
-      "date": "2026-12-19",
-      "source": "https://github.com/yumichael/markdown-math/blob/cb9b277a46a70fec21c002154529c4a1d6e5d148/probes/SPACED_HYPHENS.md",
-      "github": "public rendered file preview, Chrome visual and accessible math element inspection",
-      "localReference": "Generated HTML with markdown-it 14.3.3, @vscode/markdown-it-katex 1.1.2, KaTeX 0.19.1; VS Code preview UI not inspected."
-    }
-  },
+  "scope": "Probe-backed policy cases live in probes/cases.json (generated from probes/spec/), and platform rendering observations live in probes/baselines/. This file records the pinned localReference versions and checker-only tests that do not belong in rendering probes.",
   "checkerOnlyCases": [
     {
       "name": "local syntax error",

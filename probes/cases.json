@@ -84,7 +84,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "delimiters.md"
     },
     {
@@ -148,7 +147,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "delimiters.md"
     },
     {
@@ -170,7 +168,6 @@
           "2"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "delimiters.md"
     },
     {
@@ -656,7 +653,6 @@
           "MATH001"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "delimiters.md"
     },
     {
@@ -707,7 +703,6 @@
           "MATH001"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "delimiters.md"
     },
     {
@@ -734,7 +729,6 @@
           "MATH001"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "delimiters.md"
     },
     {
@@ -756,7 +750,6 @@
           "α"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "delimiters.md"
     },
     {
@@ -1128,7 +1121,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1150,7 +1142,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1175,7 +1166,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1193,7 +1183,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1211,7 +1200,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1235,7 +1223,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1253,7 +1240,6 @@
         ],
         "suffixText": "‐word"
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1278,7 +1264,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1296,7 +1281,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1314,7 +1298,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1338,7 +1321,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1356,7 +1338,6 @@
         ],
         "suffixText": "‑word"
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1381,7 +1362,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1399,7 +1379,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1417,7 +1396,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1441,7 +1419,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1459,7 +1436,6 @@
         ],
         "suffixText": "–word"
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1484,7 +1460,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1502,7 +1477,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1520,7 +1494,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1544,7 +1517,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1562,7 +1534,6 @@
         ],
         "suffixText": "—word"
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1587,7 +1558,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1605,7 +1575,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1623,7 +1592,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1647,7 +1615,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1665,7 +1632,6 @@
         ],
         "suffixText": "−word"
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1690,7 +1656,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1708,7 +1673,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1726,7 +1690,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1748,7 +1711,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/SPACED_HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1771,7 +1733,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/SPACED_HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1794,7 +1755,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -1812,7 +1772,6 @@
           "1"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -2187,7 +2146,6 @@
           "MATH002"
         ]
       },
-      "historicalRef": "probes/HYPHENS.md",
       "file": "adjacency.md"
     },
     {
@@ -2205,7 +2163,6 @@
         ],
         "suffixText": "'s symmetry."
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -2223,7 +2180,6 @@
         ],
         "prefixText": "word'"
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -2241,7 +2197,6 @@
         ],
         "suffixText": "'word."
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -2258,7 +2213,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -2276,7 +2230,6 @@
         ],
         "suffixText": "’s symmetry."
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -2294,7 +2247,6 @@
         ],
         "prefixText": "word’"
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -2312,7 +2264,6 @@
         ],
         "suffixText": "’word."
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -2329,7 +2280,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -2430,7 +2380,6 @@
           "x"
         ]
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -3078,7 +3027,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -3096,7 +3044,6 @@
           "H"
         ]
       },
-      "historicalRef": "probes/APOSTROPHES.md",
       "file": "adjacency.md"
     },
     {
@@ -3156,7 +3103,6 @@
           "MATH009"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -3176,7 +3122,6 @@
           "α"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -3256,7 +3201,6 @@
           "b"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -3320,7 +3264,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -3388,7 +3331,6 @@
           "MATH006"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -3533,7 +3475,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -3556,7 +3497,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -3622,7 +3562,6 @@
           "MATH007"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -3689,7 +3628,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -3829,7 +3767,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "contexts.md"
     },
     {
@@ -4534,7 +4471,6 @@
           "x"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "collisions.md"
     },
     {
@@ -4635,7 +4571,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "collisions.md"
     },
     {
@@ -4660,7 +4595,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "collisions.md"
     },
     {
@@ -4758,7 +4692,6 @@
           "b"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "collisions.md"
     },
     {
@@ -6317,7 +6250,6 @@
           "MATH003"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "commands.md"
     },
     {
@@ -6368,7 +6300,6 @@
         "kind": "observed",
         "rules": []
       },
-      "historicalRef": "probes/README.md",
       "file": "commands.md"
     },
     {
@@ -7713,7 +7644,6 @@
           "M"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "commands.md"
     },
     {
@@ -8768,7 +8698,6 @@
           "MATH004"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "environments.md"
     },
     {
@@ -9378,7 +9307,6 @@
           "MATH004"
         ]
       },
-      "historicalRef": "probes/README.md",
       "file": "environments.md"
     },
     {
@@ -10833,7 +10761,6 @@
         "mathCount": 0,
         "container": "code"
       },
-      "historicalRef": "probes/README.md",
       "file": "false-positives.md"
     },
     {

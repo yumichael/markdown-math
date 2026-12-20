@@ -15,7 +15,6 @@ export function buildEnvironmentsCases() {
       source: `$$\n\\begin{${env}}a&b\\\\c&d\\end{${env}}\n$$`,
       expect: displayMathExpect({ mtable: { rows: 2, cols: 2 }, textContains: ['a', 'b', 'c', 'd'] }),
       policy: env === 'pmatrix' ? { kind: 'observed', rules: ['MATH004'] } : { kind: 'observed', rules: ['MATH004'] },
-      historicalRef: env === 'pmatrix' ? 'probes/README.md' : undefined,
     });
     add({
       id: `env.${env.toLowerCase()}.${env === 'Bmatrix' ? 'upper-' : env === 'Vmatrix' ? 'upper-' : ''}2x2-multiline`,
@@ -93,7 +92,6 @@ export function buildEnvironmentsCases() {
     source: '$$\n\\begin{aligned}a+b&=c\\\\d+e&=f\\end{aligned}\n$$',
     expect: displayMathExpect({ mtable: { rows: 2, cols: 2 }, textContains: ['a', 'b', 'c', 'd', 'e', 'f'] }),
     policy: { kind: 'observed', rules: ['MATH004'] },
-    historicalRef: 'probes/README.md',
   });
   add({
     id: 'env.aligned.multiline-double-bslash',
