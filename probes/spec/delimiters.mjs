@@ -52,7 +52,7 @@ export function buildDelimitersCases() {
     title: 'Double dollar embedded inside a paragraph',
     source: 'Before $$x^2+\\tau$$ after.',
     expect: displayMathExpect({ mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['display-style'] },
+    policy: { kind: 'observed', rules: ['display-boundaries'] },
   });
   add({
     id: 'delim.display.multiline-formula',
@@ -65,7 +65,7 @@ export function buildDelimitersCases() {
     title: 'Display block with blank line inside formula',
     source: '$$\nx^2\n\n+\\tau\n$$',
     expect: displayMathExpect({ textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['display-style'] },
+    policy: { kind: 'observed', rules: ['display-boundaries'] },
   });
   add({
     id: 'delim.display.indented-2',
@@ -105,11 +105,11 @@ export function buildDelimitersCases() {
 
   // Interior whitespace inside inline delimiters
   const wsVariants = [
-    ['spaces-both', '$ x $', 'Both leading and trailing ASCII space', { kind: 'convention', rules: ['inline-style'] }],
-    ['space-leading', '$ x$', 'Leading ASCII space inside inline delimiters', { kind: 'convention', rules: ['inline-style'] }],
+    ['spaces-both', '$ x $', 'Both leading and trailing ASCII space', { kind: 'observed', rules: ['delimiters'] }],
+    ['space-leading', '$ x$', 'Leading ASCII space inside inline delimiters', { kind: 'observed', rules: ['delimiters'] }],
     ['space-trailing', '$x $', 'Trailing ASCII space inside inline delimiters', { kind: 'convention', rules: ['inline-style'] }],
-    ['spaces-expr', '$ x^2 + \\tau $', 'Spaces around multi-token inline expression', { kind: 'convention', rules: ['inline-style'] }],
-    ['tab-leading', '$\tx$', 'Leading tab inside inline delimiters'],
+    ['spaces-expr', '$ x^2 + \\tau $', 'Spaces around multi-token inline expression', { kind: 'observed', rules: ['delimiters'] }],
+    ['tab-leading', '$\tx$', 'Leading tab inside inline delimiters', { kind: 'observed', rules: ['delimiters'] }],
     ['tab-trailing', '$x\t$', 'Trailing tab inside inline delimiters'],
     ['nbsp-leading', '$\u00A0x$', 'Leading nonbreaking space inside inline delimiters'],
     ['nbsp-trailing', '$x\u00A0$', 'Trailing nonbreaking space inside inline delimiters'],
@@ -309,6 +309,7 @@ export function buildDelimitersCases() {
     title: 'Unclosed opening display delimiter',
     source: '$$\nx^2 + \\tau',
     expect: nonMathExpect(),
+    policy: { kind: 'observed', rules: ['delimiters'] },
     isolatedFile: 'unclosed-display-open',
   });
 

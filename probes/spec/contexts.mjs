@@ -148,7 +148,7 @@ export function buildContextsCases() {
     title: 'Single-line display math inside list item',
     source: '- Item $$x^2 + \\tau$$',
     expect: displayMathExpect({ container: 'li', textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['display-style'] },
+    policy: { kind: 'observed', rules: ['display-boundaries'] },
   });
 
   // Blockquotes & GitHub admonitions
@@ -219,7 +219,7 @@ export function buildContextsCases() {
     title: 'Double-dollar math inside table cell',
     source: '| Cell |\n| --- |\n| $$x^2$$ |',
     expect: displayMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['x', '2'] }),
-    policy: { kind: 'convention', rules: ['display-style'] },
+    policy: { kind: 'observed', rules: ['display-boundaries'] },
   });
 
   // Links & images

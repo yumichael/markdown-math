@@ -54,7 +54,6 @@ export async function runPolicyAudit({ repoRoot }) {
     if (
       !isExplicitConvention &&
       compatRules.length > 0 &&
-      (c.expect?.mathCount ?? 0) > 0 &&
       gh?.matchesExpectation === true &&
       vs?.matchesExpectation === true
     ) {

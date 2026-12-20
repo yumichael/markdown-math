@@ -216,9 +216,9 @@
         ]
       },
       "policy": {
-        "kind": "convention",
+        "kind": "observed",
         "rules": [
-          "display-style"
+          "display-boundaries"
         ]
       },
       "file": "delimiters.md"
@@ -259,9 +259,9 @@
         ]
       },
       "policy": {
-        "kind": "convention",
+        "kind": "observed",
         "rules": [
-          "display-style"
+          "display-boundaries"
         ]
       },
       "file": "delimiters.md"
@@ -401,9 +401,9 @@
         ]
       },
       "policy": {
-        "kind": "convention",
+        "kind": "observed",
         "rules": [
-          "inline-style"
+          "delimiters"
         ]
       },
       "file": "delimiters.md"
@@ -423,9 +423,9 @@
         ]
       },
       "policy": {
-        "kind": "convention",
+        "kind": "observed",
         "rules": [
-          "inline-style"
+          "delimiters"
         ]
       },
       "file": "delimiters.md"
@@ -467,9 +467,9 @@
         ]
       },
       "policy": {
-        "kind": "convention",
+        "kind": "observed",
         "rules": [
-          "inline-style"
+          "delimiters"
         ]
       },
       "file": "delimiters.md"
@@ -486,6 +486,12 @@
         ],
         "textContains": [
           "x"
+        ]
+      },
+      "policy": {
+        "kind": "observed",
+        "rules": [
+          "delimiters"
         ]
       },
       "file": "delimiters.md"
@@ -1136,6 +1142,12 @@
       "source": "$$\nx^2 + \\tau",
       "expect": {
         "mathCount": 0
+      },
+      "policy": {
+        "kind": "observed",
+        "rules": [
+          "delimiters"
+        ]
       },
       "isolatedFile": "unclosed-display-open",
       "file": "unclosed-display-open.md"
@@ -3641,9 +3653,9 @@
         ]
       },
       "policy": {
-        "kind": "convention",
+        "kind": "observed",
         "rules": [
-          "display-style"
+          "display-boundaries"
         ]
       },
       "file": "contexts.md"
@@ -3846,9 +3858,9 @@
         ]
       },
       "policy": {
-        "kind": "convention",
+        "kind": "observed",
         "rules": [
-          "display-style"
+          "display-boundaries"
         ]
       },
       "file": "contexts.md"
@@ -10983,6 +10995,10 @@
         "mathCount": 0,
         "container": "code"
       },
+      "policy": {
+        "kind": "regression",
+        "rules": []
+      },
       "file": "false-positives.md"
     },
     {
@@ -11014,6 +11030,10 @@
       "source": "Visible <!-- $x^2$ --> text.",
       "expect": {
         "mathCount": 0
+      },
+      "policy": {
+        "kind": "regression",
+        "rules": []
       },
       "file": "false-positives.md"
     },

@@ -93,25 +93,46 @@ test('covers expanded compatibility rules cleanly without false positives on saf
   assert.deepEqual(checkMath('$$\n\\begin{aligned}\na + b &= c \\\\\nd + e &= f\n\\end{aligned}\n$$\n', { render: true }), []);
   assert.deepEqual(checkMath('$$\n\\begin{align*}\na &= b \\\\\nc &= d\n\\end{align*}\n$$\n', { render: true }), []);
   assert.deepEqual(checkMath('Costs \\$5 to \\$10.'), []);
+  assert.deepEqual(checkMath('Literal <code>$x^2$</code> tag.'), []);
+  assert.deepEqual(checkMath('See [docs](https://example.com/(section)/$a$).'), []);
+  assert.deepEqual(checkMath('```markdown\n[^f]:\n    $$\n    x^2\n    $$\n```\n'), []);
+  assert.deepEqual(checkMath('<!-- <details> -->\n\n$$\nx^2\n$$\n'), []);
+  assert.deepEqual(checkMath('<span>Costs $5 to $10.</span>'), []);
+  assert.deepEqual(checkMath('Compare $a * b$ and $c * d$.'), []);
 
   // Newly caught compatibility failures
   const ruleSet = (src) => [...new Set(checkMath(src, { render: false }).map((i) => i.rule))].sort();
   assert.deepEqual(ruleSet('Pair: $x$$y$.'), ['delimiters']);
   assert.deepEqual(ruleSet("word'$H$."), ['delimiter-adjacency']);
+  assert.deepEqual(ruleSet('[word](https://example.com)$x$'), ['delimiter-adjacency']);
+  assert.deepEqual(ruleSet('Take $H$ and $H$1post.'), ['delimiter-adjacency']);
+  assert.deepEqual(ruleSet('Take $H$1post and $H$.'), ['delimiter-adjacency']);
   assert.deepEqual(ruleSet('See [formula $x^2$](https://example.com).'), ['unsupported-context']);
   assert.deepEqual(ruleSet('Note[^f].\n\n[^f]: Math $x^2$.'), ['unsupported-context']);
+  assert.deepEqual(ruleSet('Note[^1].\n\n[^1]: $x^2$'), ['unsupported-context']);
   assert.deepEqual(ruleSet('Note[^f].\n\n[^f]:\n    $$\n    x^2\n    $$'), ['unsupported-context']);
   assert.deepEqual(ruleSet('Text <span>formula $x^2$</span> end.'), ['unsupported-context']);
+  assert.deepEqual(ruleSet('<table><tr><td>$2^n$</td></tr></table>'), ['unsupported-context']);
+  assert.deepEqual(ruleSet('<div>\n$$\nx^2\n$$\n</div>'), ['unsupported-context']);
   assert.deepEqual(ruleSet('$$\na + b\n=\nc + d\n$$'), ['display-boundaries']);
+  assert.deepEqual(ruleSet('Before $$x^2 after.'), ['delimiters']);
+  assert.deepEqual(ruleSet('$$\nx^2 + \\tau'), ['delimiters']);
   assert.deepEqual(ruleSet('Set $\\{1, 2\\}$.'), ['markdown-collision']);
   assert.deepEqual(ruleSet('Rate $50\\% + 25\\%$.'), ['markdown-collision']);
   assert.deepEqual(ruleSet('Product $a*b*c$.'), ['markdown-collision']);
+  assert.deepEqual(ruleSet('Stars $a^*$ and $b^*$.'), ['markdown-collision']);
   assert.deepEqual(ruleSet('Tie $a~b~c$.'), ['markdown-collision']);
+  assert.deepEqual(ruleSet('$x + `y`$'), ['markdown-collision']);
+  assert.deepEqual(ruleSet('$`x^2`$'), ['inline-style']);
   assert.deepEqual(ruleSet('$\\bm{\\tau}$'), ['unsupported-command']);
   assert.deepEqual(ruleSet('$\\phantom{b}$'), ['unsupported-command']);
   assert.deepEqual(ruleSet('$\\newcommand{\\foo}{x}\\foo$'), ['unsupported-command']);
   assert.deepEqual(ruleSet('$\\href{https://example.com}{x}$'), ['markdown-collision', 'unsupported-command']);
   assert.deepEqual(ruleSet('Literal \\$x^2\\$ in prose.'), ['delimiters']);
+
+  // Multiline inline tokens preserve accurate line numbers
+  const multilineIssues = checkMath('Run `npm\ntest` then word-$H$.');
+  assert.deepEqual(multilineIssues.map((i) => ({ line: i.line, rule: i.rule })), [{ line: 2, rule: 'delimiter-adjacency' }]);
 });
 
 test('the plugin and the checker resolve the same pinned KaTeX', () => {

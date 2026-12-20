@@ -3,15 +3,15 @@ import { createRequire } from 'node:module';
 
 export const RULES = Object.freeze({
   // Compatibility rules (observed rendering failures on GitHub or VS Code)
-  delimiters: { kind: 'compat', summary: 'Unsupported, unclosed, or directly adjacent math delimiters' },
+  delimiters: { kind: 'compat', summary: 'Unsupported, unclosed, directly adjacent, or leading-whitespace math delimiters' },
   'delimiter-adjacency': { kind: 'compat', summary: 'Invalid character touching an opening or closing math delimiter' },
   'unsupported-context': { kind: 'compat', summary: 'Math inside an incompatible Markdown or HTML context' },
-  'display-boundaries': { kind: 'compat', summary: 'Missing blank lines around $$ or Markdown block trigger inside display math' },
+  'display-boundaries': { kind: 'compat', summary: 'Missing blank lines around $$, blank lines or block triggers inside $$, or inline-embedded $$' },
   'markdown-collision': { kind: 'compat', summary: 'Markdown syntax inside math that alters or breaks rendering' },
   'unsupported-command': { kind: 'compat', summary: 'LaTeX command or macro rejected by GitHub or VS Code' },
 
   // Writing convention rules (render on both, enforced for predictable style and navigation)
-  'inline-style': { kind: 'style', summary: 'Inline math spacing, single-line, empty, or backtick-delimiter convention' },
+  'inline-style': { kind: 'style', summary: 'Trailing or Unicode interior whitespace, multiline inline, empty, or backtick-delimiter convention' },
   'display-style': { kind: 'style', summary: 'Display math layout and fenced math convention' },
   'plain-heading': { kind: 'style', summary: 'Plain text or Unicode in headings for stable anchors' },
   'table-pipe': { kind: 'style', summary: 'Avoid Markdown-escaped pipes inside table math' },
@@ -29,6 +29,8 @@ const LINK_IN_MATH_RE = /\[[^\]]+\]\([^)]+\)/;
 const AUTOLINK_IN_MATH_RE = /https?:\/\//;
 const DISPLAY_BLOCK_TRIGGER_RE = /^\s*(?:=+\s*$|---+\s*$|[-*+]\s|>\s?|#\s)/;
 const VOID_HTML_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+const CODE_HTML_TAGS = new Set(['code', 'pre']);
+const ASCII_PUNCT_RE = /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/;
 
 let parser;
 let katex;
@@ -54,10 +56,49 @@ function maskSameLength(str) {
   return str.replace(/[^\n]/g, ' ');
 }
 
-function maskCodeAndLinkUrls(text) {
-  // Mask inline code spans first, then Markdown link destinations ](...) so URLs containing $ are ignored.
+function maskLinkDestinations(text) {
+  let out = '';
+  let i = 0;
+  while (i < text.length) {
+    if (text[i] === ']' && text[i + 1] === '(') {
+      out += '](';
+      i += 2;
+      let depth = 1;
+      const start = i;
+      while (i < text.length && depth > 0) {
+        if (text[i] === '\\' && i + 1 < text.length) {
+          i += 2;
+          continue;
+        }
+        if (text[i] === '\n' && text[i + 1] === '\n') break;
+        if (text[i] === '(') depth++;
+        else if (text[i] === ')') {
+          depth--;
+          if (depth === 0) break;
+        }
+        i++;
+      }
+      if (depth === 0) {
+        out += `${maskSameLength(text.slice(start, i))})`;
+        i++;
+      } else {
+        out += text.slice(start, i);
+      }
+    } else {
+      out += text[i];
+      i++;
+    }
+  }
+  return out;
+}
+
+function maskInlineRegions(text) {
+  // Preserve exact length and newlines while masking inline code spans, HTML comments, HTML code/pre, and link URLs.
   const noCode = text.replace(/(`+)([\s\S]*?)\1(?!`)/g, maskSameLength);
-  return noCode.replace(/\]\(([^)\n]*)\)/g, (m, url) => `](${maskSameLength(url)})`);
+  const noHtmlLiteral = noCode
+    .replace(/<!--[\s\S]*?-->/g, maskSameLength)
+    .replace(/<(code|pre)\b[^>]*>[\s\S]*?<\/\1>/gi, maskSameLength);
+  return maskLinkDestinations(noHtmlLiteral);
 }
 
 function stripNonMathHtmlRegions(html) {
@@ -66,9 +107,113 @@ function stripNonMathHtmlRegions(html) {
     .replace(/<(code|pre)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
 }
 
-function countRawUnescapedStars(math) {
-  const cleaned = math.replace(/\\\*/g, '');
-  return (cleaned.match(/\*/g) || []).length;
+function isEscaped(str, index) {
+  let backslashes = 0;
+  for (let k = index - 1; k >= 0 && str[k] === '\\'; k--) backslashes++;
+  return backslashes % 2 === 1;
+}
+
+function containsRawMath(text) {
+  const clean = maskInlineRegions(text);
+  if (/(?<!\\)\$\$[\s\S]*?(?<!\\)\$\$/.test(clean)) return true;
+  for (let i = 0; i < clean.length; i++) {
+    if (clean[i] === '\\') { i++; continue; }
+    if (clean[i] !== '$' || clean[i + 1] === '$') continue;
+    let end = i + 1;
+    while (end < clean.length && clean[end] !== '\n') {
+      if (clean[end] === '\\') { end += 2; continue; }
+      if (clean[end] === '$') break;
+      end++;
+    }
+    if (clean[end] !== '$') continue;
+    const inner = clean.slice(i + 1, end);
+    const nextChar = clean[end + 1] ?? '';
+    const looksLikeCurrency = /^\d/.test(inner) && (/\s$/.test(inner) || /^\d/.test(nextChar));
+    if (inner.trim().length > 0 && !looksLikeCurrency) return true;
+    i = end;
+  }
+  return false;
+}
+
+function advanceCursorOverText(raw, cursor, text) {
+  if (!text) return cursor;
+  if (raw.startsWith(text, cursor)) return cursor + text.length;
+  let r = cursor;
+  let t = 0;
+  while (t < text.length && r < raw.length) {
+    if (raw[r] === '\\' && r + 1 < raw.length && ASCII_PUNCT_RE.test(raw[r + 1]) && raw[r + 1] === text[t]) {
+      r += 2;
+      t++;
+    } else if (raw[r] === text[t]) {
+      r++;
+      t++;
+    } else if (raw[r] === '&') {
+      const semi = raw.indexOf(';', r + 1);
+      if (semi > r && semi - r <= 12) {
+        r = semi + 1;
+        t++;
+      } else {
+        break;
+      }
+    } else {
+      break;
+    }
+  }
+  return t === text.length ? r : cursor;
+}
+
+function advanceCursorOverCodeSpan(raw, cursor) {
+  const open = raw.indexOf('`', cursor);
+  if (open < 0) return cursor;
+  let ticks = 0;
+  while (raw[open + ticks] === '`') ticks++;
+  const fence = '`'.repeat(ticks);
+  let pos = open + ticks;
+  while (pos < raw.length) {
+    const next = raw.indexOf(fence, pos);
+    if (next < 0) return cursor;
+    const after = next + ticks;
+    if (raw[next - 1] !== '`' && raw[after] !== '`') return after;
+    pos = next + 1;
+  }
+  return cursor;
+}
+
+function advanceCursorOverLinkDestination(raw, cursor) {
+  const start = raw.indexOf('](', cursor);
+  if (start < 0) return cursor;
+  let i = start + 2;
+  let depth = 1;
+  while (i < raw.length && depth > 0) {
+    if (raw[i] === '\\' && i + 1 < raw.length) { i += 2; continue; }
+    if (raw[i] === '\n' && raw[i + 1] === '\n') return cursor;
+    if (raw[i] === '(') depth++;
+    else if (raw[i] === ')') depth--;
+    i++;
+  }
+  return depth === 0 ? i : cursor;
+}
+
+function findFormulaRange(raw, masked, delim, content, cursor) {
+  const full = `${delim}${content}${delim}`;
+  let pos = cursor;
+  while (pos <= raw.length - full.length) {
+    const idx = raw.indexOf(full, pos);
+    if (idx < 0) return null;
+    if (masked[idx] === '$' && !isEscaped(raw, idx)) {
+      return [idx, idx + full.length];
+    }
+    pos = idx + 1;
+  }
+  return null;
+}
+
+function formulaStarFlanking(math) {
+  const cleaned = `$${math.replace(/\\(?:begin|end)\{[^}]*\}/g, '').replace(/\\\*/g, '')}$`;
+  return {
+    canOpen: /\*(?!\s)/.test(cleaned),
+    canClose: /(?<!\s)\*/.test(cleaned),
+  };
 }
 
 export function checkMath(source, { render = false } = {}) {
@@ -122,14 +267,33 @@ export function checkMath(source, { render = false } = {}) {
   };
 
   const tokens = parser.parse(source, {});
-  // Detect indented display math inside footnote definitions (which CommonMark may consume as a link reference definition).
+
+  // Collect atomic literal line ranges and parsed inline token line ranges for footnote-definition scanning.
+  const literalLines = new Set();
+  const inlineTokenLines = new Set();
+  for (const token of tokens) {
+    if (!token.map) continue;
+    if (token.type === 'fence' || token.type === 'html_block') {
+      for (let l = token.map[0]; l < token.map[1]; l++) literalLines.add(l);
+    } else if (token.type === 'inline') {
+      for (let l = token.map[0]; l < token.map[1]; l++) inlineTokenLines.add(l);
+    }
+  }
+
+  // Detect footnote definitions consumed by CommonMark as link-reference definitions (math-only or indented display).
   for (let l = 0; l < lines.length; l++) {
-    if (/^\[\^[^\]]+\]:\s*$/.test(lines[l])) {
+    if (literalLines.has(l)) continue;
+    const defMatch = lines[l].match(/^ {0,3}\[\^[^\]]+\]:(.*)$/);
+    if (!defMatch) continue;
+    const body = defMatch[1].trim();
+    if (!body) {
       let next = l + 1;
       while (next < lines.length && lines[next].trim() === '') next++;
-      if (next < lines.length && /^(?: {2,}|\t)\$\$/.test(lines[next])) {
+      if (next < lines.length && !literalLines.has(next) && /^(?: {2,}|\t)\$\$/.test(lines[next])) {
         add(next, 'unsupported-context', 'Move display math outside footnote definitions.');
       }
+    } else if (!inlineTokenLines.has(l) && containsRawMath(body)) {
+      add(l, 'unsupported-context', 'Move math outside footnote definitions; GitHub leaves it literal.');
     }
   }
 
@@ -156,18 +320,27 @@ export function checkMath(source, { render = false } = {}) {
     }
 
     if (token.type === 'html_block') {
-      const opens = (token.content.match(/<details\b/gi) || []).length;
-      const closes = (token.content.match(/<\/details>/gi) || []).length;
+      const stripped = stripNonMathHtmlRegions(token.content);
+      const opens = (stripped.match(/<details\b/gi) || []).length;
+      const closes = (stripped.match(/<\/details>/gi) || []).length;
       detailsDepth = Math.max(0, detailsDepth + opens - closes);
 
-      const stripped = stripNonMathHtmlRegions(token.content);
-      if (/<[A-Za-z][^>]*>[^<]*\$(?!\d)[^$\n]+\$/.test(stripped)) {
+      if (containsRawMath(stripped)) {
         add(token.map?.[0] ?? mappedLine, 'unsupported-context', 'Move math outside raw HTML tags; VS Code leaves math literal inside HTML blocks.');
       }
     }
 
     if (token.type === 'math_block') {
       const [start, end] = token.map;
+      const openIdx = lines[start].indexOf('$$');
+      const isClosed = end - start === 1
+        ? openIdx >= 0 && lines[start].indexOf('$$', openIdx + 2) >= 0
+        : /\$\$\s*$/.test(lines[end - 1]);
+
+      if (!isClosed) {
+        add(start, 'delimiters', 'Unclosed $$ display math delimiter.');
+      }
+
       if (stack.includes('list_item_open') || detailsDepth > 0) {
         add(start, 'unsupported-context', 'Move display math outside lists and <details> blocks; GitHub leaves it literal.');
       } else if (stack.includes('blockquote_open')) {
@@ -190,12 +363,16 @@ export function checkMath(source, { render = false } = {}) {
         }
       }
 
+      if (/\n\s*\n/.test(token.content)) {
+        add(start, 'display-boundaries', 'Avoid blank lines inside $$ display math; GitHub leaves the block literal.');
+      }
+
       const trimmed = token.content.trim();
       if (!trimmed) {
         add(start, 'display-style', 'Avoid empty display math blocks.');
       } else {
-        if ((!stack.length && detailsDepth === 0 && (lines[start] !== '$$' || lines[end - 1] !== '$$')) || /\n\s*\n/.test(token.content)) {
-          add(start, 'display-style', 'Use unindented $$ delimiters on their own lines without blank formula lines.');
+        if (isClosed && !stack.length && detailsDepth === 0 && (lines[start] !== '$$' || lines[end - 1] !== '$$')) {
+          add(start, 'display-style', 'Use unindented $$ delimiters on their own lines.');
         }
         checkFormula(trimmed, start, true);
       }
@@ -208,100 +385,153 @@ export function checkMath(source, { render = false } = {}) {
         lastFootnoteLine = token.map ? token.map[1] - 1 : startLine;
       }
 
+      const raw = token.content;
+      const masked = maskInlineRegions(raw);
+      const atLine = (offset) => startLine + raw.slice(0, offset).split('\n').length - 1;
+
       const children = token.children ?? [];
       let emDepth = 0;
       let linkDepth = 0;
       let htmlDepth = 0;
-      let currentLine = startLine;
-      let starFormulasInBlock = 0;
-      const parsedMathValues = new Set();
+      let codeHtmlDepth = 0;
+      let cursor = 0;
+      let sawLeftFlankingStar = false;
+      const parsedRanges = [];
 
       for (let idx = 0; idx < children.length; idx++) {
         const child = children[idx];
         if (child.type === 'softbreak' || child.type === 'hardbreak') {
-          currentLine++;
+          const nl = raw.indexOf('\n', cursor);
+          if (nl >= 0) cursor = nl + 1;
+          continue;
+        }
+        if (child.type === 'code_inline') {
+          cursor = advanceCursorOverCodeSpan(raw, cursor);
           continue;
         }
         if (child.type === 'em_open') { emDepth++; continue; }
         if (child.type === 'em_close') { emDepth = Math.max(0, emDepth - 1); continue; }
         if (child.type === 'link_open') { linkDepth++; continue; }
-        if (child.type === 'link_close') { linkDepth = Math.max(0, linkDepth - 1); continue; }
+        if (child.type === 'link_close') {
+          linkDepth = Math.max(0, linkDepth - 1);
+          cursor = advanceCursorOverLinkDestination(raw, cursor);
+          continue;
+        }
         if (child.type === 'html_inline') {
+          const htmlPos = raw.indexOf(child.content, cursor);
+          if (htmlPos >= 0) cursor = htmlPos + child.content.length;
           const openMatch = child.content.match(/^<([A-Za-z][A-Za-z0-9-]*)(?:\s[^>]*)?>$/);
-          if (openMatch && !child.content.endsWith('/>') && !VOID_HTML_TAGS.has(openMatch[1].toLowerCase())) {
-            htmlDepth++;
-          } else if (/^<\/[A-Za-z][A-Za-z0-9-]*>$/.test(child.content)) {
-            htmlDepth = Math.max(0, htmlDepth - 1);
+          const closeMatch = child.content.match(/^<\/([A-Za-z][A-Za-z0-9-]*)>$/);
+          if (openMatch && !child.content.endsWith('/>')) {
+            const tag = openMatch[1].toLowerCase();
+            if (CODE_HTML_TAGS.has(tag)) codeHtmlDepth++;
+            else if (!VOID_HTML_TAGS.has(tag)) htmlDepth++;
+          } else if (closeMatch) {
+            const tag = closeMatch[1].toLowerCase();
+            if (CODE_HTML_TAGS.has(tag)) codeHtmlDepth = Math.max(0, codeHtmlDepth - 1);
+            else if (!VOID_HTML_TAGS.has(tag)) htmlDepth = Math.max(0, htmlDepth - 1);
           }
           continue;
         }
 
         if (child.type === 'text') {
-          if (htmlDepth > 0 && /\$(?!\d)[^$\n]+\$/.test(child.content)) {
-            add(currentLine, 'unsupported-context', 'Move math outside inline HTML tags; VS Code leaves it literal.');
+          const textStart = cursor;
+          cursor = advanceCursorOverText(raw, cursor, child.content);
+          if (codeHtmlDepth === 0 && htmlDepth > 0 && containsRawMath(child.content)) {
+            add(atLine(textStart), 'unsupported-context', 'Move math outside inline HTML tags; VS Code leaves it literal.');
           }
           continue;
         }
 
         if (child.type === 'math_block') {
-          parsedMathValues.add(`$$${child.content}$$`);
-          add(currentLine, 'display-style', 'Use $$ display delimiters on separate top-level lines.');
-          if (inFootnoteDef) add(currentLine, 'unsupported-context', 'Move math outside footnote definitions.');
-          checkFormula(child.content.trim(), currentLine, true);
+          const range = findFormulaRange(raw, masked, '$$', child.content, cursor);
+          const pos = range ? range[0] : cursor;
+          if (range) {
+            parsedRanges.push(range);
+            cursor = range[1];
+          }
+          if (codeHtmlDepth > 0) continue;
+          const line = atLine(pos);
+          if (inFootnoteDef) {
+            add(line, 'unsupported-context', 'Move display math outside footnote definitions.');
+          } else {
+            add(line, 'display-boundaries', 'Move inline-embedded $$...$$ to a top-level display block; GitHub renders embedded $$ as inline math.');
+          }
+          checkFormula(child.content.trim(), line, true);
           continue;
         }
 
         if (child.type === 'math_inline') {
           const rawMath = child.content;
-          parsedMathValues.add(`$${rawMath}$`);
+          const range = findFormulaRange(raw, masked, '$', rawMath, cursor);
+          const pos = range ? range[0] : cursor;
+          if (range) {
+            parsedRanges.push(range);
+            cursor = range[1];
+          }
+          if (codeHtmlDepth > 0) continue;
+          const line = atLine(pos);
 
           const isBacktickDollar = /^`[\s\S]*`$/.test(rawMath);
           const math = isBacktickDollar ? rawMath.slice(1, -1) : rawMath;
 
           if (isBacktickDollar) {
-            add(currentLine, 'inline-style', 'Use plain $...$ delimiters instead of $`...`$.');
+            add(line, 'inline-style', 'Use plain $...$ delimiters instead of $`...`$.');
           }
-          if (!math.trim() || math !== math.trim() || math.includes('\n')) {
-            add(currentLine, 'inline-style', 'Keep nonempty inline math on one line without whitespace inside the delimiters.');
+          if (!math.trim()) {
+            add(line, 'inline-style', 'Keep nonempty inline math on one line without whitespace inside the delimiters.');
+          } else {
+            if (!isBacktickDollar && /^[ \t]/.test(math)) {
+              add(line, 'delimiters', 'Avoid leading whitespace immediately after an opening $; GitHub leaves it literal.');
+            } else if (math !== math.trim()) {
+              add(line, 'inline-style', 'Keep inline math without whitespace inside the delimiters.');
+            }
+            if (math.includes('\n')) {
+              add(line, 'inline-style', 'Keep inline math on one source line.');
+            }
           }
 
-          if (emDepth > 0) add(currentLine, 'unsupported-context', 'Move math outside italic spans; GitHub leaves it literal.');
-          if (linkDepth > 0) add(currentLine, 'unsupported-context', 'Move math outside Markdown link labels; GitHub leaves it literal.');
-          if (htmlDepth > 0) add(currentLine, 'unsupported-context', 'Move math outside inline HTML tags; VS Code leaves it literal.');
-          if (inFootnoteDef) add(currentLine, 'unsupported-context', 'Move math outside footnote definitions; GitHub leaves it literal.');
-          if (stack.includes('heading_open')) add(currentLine, 'plain-heading', 'Use plain text or Unicode in headings for stable navigation.');
-          if (stack.includes('table_open') && math.includes('|')) add(currentLine, 'table-pipe', 'Use \\lvert, \\rvert, or \\mid instead of table pipes.');
+          if (emDepth > 0) add(line, 'unsupported-context', 'Move math outside italic spans; GitHub leaves it literal.');
+          if (linkDepth > 0) add(line, 'unsupported-context', 'Move math outside Markdown link labels; GitHub leaves it literal.');
+          if (htmlDepth > 0) add(line, 'unsupported-context', 'Move math outside inline HTML tags; VS Code leaves it literal.');
+          if (inFootnoteDef) add(line, 'unsupported-context', 'Move math outside footnote definitions; GitHub leaves it literal.');
+          if (stack.includes('heading_open')) add(line, 'plain-heading', 'Use plain text or Unicode in headings for stable navigation.');
+          if (stack.includes('table_open') && math.includes('|')) add(line, 'table-pipe', 'Use \\lvert, \\rvert, or \\mid instead of table pipes.');
 
-          // Adjacency checks against neighboring text tokens (bold ** / strikethrough ~~ are separate tokens, not text).
+          // Adjacency checks against neighboring tokens (bold ** / strikethrough ~~ are allowed wrappers).
           const prev = children[idx - 1];
           const next = children[idx + 1];
           if (prev?.type === 'math_inline') {
-            add(currentLine, 'delimiters', 'Separate consecutive inline math expressions with whitespace.');
-          } else if (prev?.type === 'text' && prev.content.length > 0 && !/[\s(]/.test(prev.content.at(-1))) {
-            add(currentLine, 'delimiter-adjacency', 'Separate the opening $ from preceding non-whitespace characters (other than "(").');
+            add(line, 'delimiters', 'Separate consecutive inline math expressions with whitespace.');
+          } else if (
+            (prev?.type === 'text' && prev.content.length > 0 && !/[\s(]/.test(prev.content.at(-1))) ||
+            prev?.type === 'link_close' ||
+            prev?.type === 'code_inline' ||
+            prev?.type === 'image'
+          ) {
+            add(line, 'delimiter-adjacency', 'Separate the opening $ from preceding non-whitespace characters (other than "(").');
           }
           if (next?.type === 'text' && next.content.length > 0 && /[\p{L}\p{N}_]/u.test(next.content[0])) {
-            add(currentLine, 'delimiter-adjacency', 'Separate the closing $ from following letters or digits.');
+            add(line, 'delimiter-adjacency', 'Separate the closing $ from following letters or digits.');
           }
 
-          if (countRawUnescapedStars(math) > 0) {
-            starFormulasInBlock++;
+          const stars = formulaStarFlanking(math);
+          if (sawLeftFlankingStar && stars.canClose) {
+            add(line, 'markdown-collision', 'Avoid raw * across multiple inline formulas in one paragraph; GitHub can pair them as emphasis.');
+          }
+          if (stars.canOpen) {
+            sawLeftFlankingStar = true;
           }
 
           if (math.trim()) {
-            checkFormula(math.trim(), currentLine, false);
+            checkFormula(math.trim(), line, false);
           }
         }
       }
 
-      if (starFormulasInBlock >= 2) {
-        add(startLine, 'markdown-collision', 'Avoid raw * across multiple inline formulas in one paragraph; GitHub can pair them as emphasis.');
-      }
-
       // Scan masked raw text for constructs not parsed as math_inline / math_block (such as \(...\), unclosed $,
       // directly adjacent $x$$y$, empty $$, word$H$word, split table pipes, paired \$...\$, or \\$x$).
-      const masked = maskCodeAndLinkUrls(token.content);
-      const atLine = (offset) => startLine + masked.slice(0, offset).split('\n').length - 1;
+      const rangeByStart = new Map(parsedRanges);
 
       if (/\\[([]/.test(masked)) {
         add(startLine, 'delimiters', 'Use $...$ or $$...$$ instead of \\(...\\) or \\[...\\] delimiters.');
@@ -312,6 +542,11 @@ export function checkMath(source, { render = false } = {}) {
       }
 
       for (let i = 0; i < masked.length; i++) {
+        const parsedEnd = rangeByStart.get(i);
+        if (parsedEnd !== undefined) {
+          i = parsedEnd - 1;
+          continue;
+        }
         if (masked[i] === '\\') {
           i++;
           continue;
@@ -325,8 +560,8 @@ export function checkMath(source, { render = false } = {}) {
             if (inFootnoteDef) {
               add(line, 'unsupported-context', 'Move display math outside footnote definitions.');
             } else {
-              const rest = masked.slice(i + 2);
-              if (/^\s*(?:$|[^\n]*$)/.test(rest) && i === 0 && rest.trim().length > 0) {
+              const after = masked.slice(i + 2);
+              if (/^[^\s]/.test(after) || (i === 0 && after.trim().length > 0)) {
                 add(line, 'delimiters', 'Unclosed $$ display math delimiter.');
               } else {
                 add(line, 'inline-style', 'Avoid empty $$ tokens in prose; escape literal dollar signs.');
@@ -335,66 +570,61 @@ export function checkMath(source, { render = false } = {}) {
             i++;
             continue;
           }
-          const span = masked.slice(i, close + 2);
           if (inFootnoteDef) {
             add(line, 'unsupported-context', 'Move display math outside footnote definitions.');
-          } else if (!parsedMathValues.has(span)) {
-            add(line, 'display-style', 'Use $$ display delimiters on separate top-level lines.');
+          } else {
+            add(line, 'display-boundaries', 'Move inline-embedded $$...$$ to a top-level display block; GitHub renders embedded $$ as inline math.');
           }
           i = close + 1;
           continue;
         }
 
-        // Check if this $ starts a multiline math_inline already parsed by markdown-it-katex.
-        let matchedMultilineEnd = -1;
-        for (const p of parsedMathValues) {
-          if (p.includes('\n') && masked.startsWith(p, i)) {
-            matchedMultilineEnd = i + p.length - 1;
-            break;
-          }
-        }
-        if (matchedMultilineEnd >= 0) {
-          i = matchedMultilineEnd;
-          continue;
-        }
-
         let end = i + 1;
         while (end < masked.length && masked[end] !== '\n') {
+          if (rangeByStart.has(end)) break;
           if (masked[end] === '\\') { end += 2; continue; }
           if (masked[end] === '$') break;
           end++;
         }
 
-        if (masked[end] !== '$') {
+        if (masked[end] !== '$' || rangeByStart.has(end)) {
           if (!/\d/.test(masked[i + 1] ?? '')) {
             add(line, 'delimiters', 'Unclosed inline math delimiter; escape a literal dollar sign.');
+            break;
           }
-          break;
+          continue;
         }
 
-        const inner = masked.slice(i + 1, end);
-        const span = `$${inner}$`;
-        const followedByDollar = masked[end + 1] === '$';
+        const inner = raw.slice(i + 1, end);
+        const nextChar = masked[end + 1] ?? '';
+        if (/^\d/.test(inner) && (/\s$/.test(inner) || /^\d/.test(nextChar))) {
+          i = end;
+          continue;
+        }
+        const followedByDollar = nextChar === '$';
 
         if (followedByDollar) {
           add(line, 'delimiters', 'Separate consecutive inline math expressions with whitespace.');
         }
 
-        if (!parsedMathValues.has(span)) {
-          if (!inner.trim() || inner !== inner.trim()) {
-            add(line, 'inline-style', 'Keep nonempty inline math on one line without whitespace inside the delimiters.');
-          }
-          if (i > 0 && !/[\s(*~_$]/.test(masked[i - 1])) {
-            add(line, 'delimiter-adjacency', 'Separate the opening $ from preceding non-whitespace characters (other than "(").');
-          } else if (i > 0 && /[_]/.test(masked[i - 1]) && !/(?:^|\s)__$/.test(masked.slice(0, i))) {
-            add(line, 'delimiter-adjacency', 'Separate the opening $ from preceding non-whitespace characters (other than "(").');
-          }
-          if (/[\p{L}\p{N}_]/u.test(masked[end + 1] ?? '')) {
-            add(line, 'delimiter-adjacency', 'Separate the closing $ from following letters or digits.');
-          }
-          if (inner.trim()) {
-            checkFormula(inner.trim(), line, false);
-          }
+        if (!inner.trim()) {
+          add(line, 'inline-style', 'Keep nonempty inline math on one line without whitespace inside the delimiters.');
+        } else if (/^[ \t]/.test(inner)) {
+          add(line, 'delimiters', 'Avoid leading whitespace immediately after an opening $; GitHub leaves it literal.');
+        } else if (inner !== inner.trim()) {
+          add(line, 'inline-style', 'Keep inline math without whitespace inside the delimiters.');
+        }
+
+        if (i > 0 && !/[\s(*~_$]/.test(masked[i - 1])) {
+          add(line, 'delimiter-adjacency', 'Separate the opening $ from preceding non-whitespace characters (other than "(").');
+        } else if (i > 0 && /[_]/.test(masked[i - 1]) && !/(?:^|\s)__$/.test(masked.slice(0, i))) {
+          add(line, 'delimiter-adjacency', 'Separate the opening $ from preceding non-whitespace characters (other than "(").');
+        }
+        if (/[\p{L}\p{N}_]/u.test(masked[end + 1] ?? '')) {
+          add(line, 'delimiter-adjacency', 'Separate the closing $ from following letters or digits.');
+        }
+        if (inner.trim()) {
+          checkFormula(inner.trim(), line, false);
         }
         i = end;
       }

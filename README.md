@@ -69,13 +69,13 @@ Reference the [writing guide](https://github.com/yumichael/markdown-math/blob/ma
 
 | Rule | Kind | Meaning |
 | --- | --- | --- |
-| `delimiters` | compat | Unsupported, unclosed, or directly adjacent math delimiters, or paired non-currency `\$...\$` |
+| `delimiters` | compat | Unsupported, unclosed, directly adjacent, or leading-whitespace math delimiters, or paired non-currency `\$...\$` |
 | `delimiter-adjacency` | compat | Invalid character touching an opening or closing math delimiter |
 | `unsupported-context` | compat | Math inside an incompatible Markdown or HTML context |
-| `display-boundaries` | compat | Missing blank lines around `$$` or Markdown block trigger inside display math |
+| `display-boundaries` | compat | Missing blank lines around `$$`, blank lines or block triggers inside `$$`, or inline-embedded `$$` |
 | `markdown-collision` | compat | Markdown syntax inside math that alters or breaks rendering |
 | `unsupported-command` | compat | LaTeX command or macro rejected by GitHub or VS Code |
-| `inline-style` | style | Inline math spacing, single-line, empty, or backtick-delimiter convention |
+| `inline-style` | style | Trailing or Unicode interior whitespace, multiline inline, empty, or backtick-delimiter convention |
 | `display-style` | style | Display math layout and fenced `math` convention |
 | `plain-heading` | style | Plain text or Unicode in headings for stable anchors |
 | `table-pipe` | style | Avoid Markdown-escaped pipes inside table math |
