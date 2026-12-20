@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "platform": "vscode-webview",
+  "meta": {
+    "date": "2026-12-20",
+    "sourceRevision": "237b35dc8268d2216eb76fa8a164560120e941dc",
+    "method": "live Markdown Preview Webview via Playwright Electron",
+    "katexStyleLoaded": true,
+    "allBoxesNonZero": true,
+    "screenshotPath": null
+  },
+  "results": {
+    "cmd.op.operatorname": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><mi>ord</mi><mo>⁡</mo><mo>(</mo><mi>x</mi><mo>)</mo></mrow></math>"
+      ]
+    },
+    "ctx.bold.star": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>"
+      ]
+    },
+    "ctx.table.header-and-cells": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 3,
+      "display": [
+        "inline",
+        "inline",
+        "inline"
+      ],
+      "mathml": [
+        "<math><msup><mi>x</mi><mn>2</mn></msup></math>",
+        "<math><mrow><mo>∣</mo><mi>x</mi><mo>∣</mo></mrow></math>",
+        "<math><mrow><mi>a</mi><mo>∣</mo><mi>b</mi></mrow></math>"
+      ]
+    },
+    "delim.display.block-basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mathml": [
+        "<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi></mrow></math>"
+      ]
+    },
+    "delim.inline.basic": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "mathml": [
+        "<math><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi></mrow></math>"
+      ]
+    },
+    "env.pmatrix.2x2-single": {
+      "status": "rendered",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "display"
+      ],
+      "mtables": [
+        {
+          "rows": 2,
+          "colsPerRow": [
+            2,
+            2
+          ]
+        }
+      ],
+      "mathml": [
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ]
+    },
+    "fp.code.inline-single-tick": {
+      "status": "literal",
+      "matchesExpectation": true,
+      "mathCount": 0,
+      "display": []
+    },
+    "webview.smoke.katex-error": {
+      "status": "render-error",
+      "matchesExpectation": true,
+      "mathCount": 1,
+      "display": [
+        "inline"
+      ],
+      "errors": [
+        "ParseError: KaTeX parse error: Undefined control sequence: \\unknownMathCommand at position 1: \\̲u̲n̲k̲n̲o̲w̲n̲M̲a̲t̲h̲C̲o̲m̲m̲a̲n̲d̲{x}"
+      ],
+      "reasons": [
+        "render error: ParseError: KaTeX parse error: Undefined control sequence: \\unknownMathCommand at position 1: \\̲u̲n̲k̲n̲o̲w̲n̲M̲a̲t̲h̲C̲o̲m̲m̲a̲n̲d̲{x}"
+      ]
+    }
+  }
+}

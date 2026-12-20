@@ -1,0 +1,166 @@
+name: Rendering compatibility monitor
+
+on:
+  schedule:
+    # Off-peak monthly schedule (3rd of each month, 07:17 UTC)
+    - cron: '17 7 3 * *'
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: 'Platforms to run (all, github, vscode, vscode-webview, local-reference)'
+        required: false
+        default: 'all'
+      ref:
+        description: 'GitHub commit SHA or branch for public probe files (defaults to current SHA)'
+        required: false
+        default: ''
+      notify:
+        description: 'Create or update rolling GitHub tracking issues'
+        type: boolean
+        required: false
+        default: false
+      record_history:
+        description: 'Commit compact run summary to orphan probe-history branch'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probe-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '26'
+          check-latest: true
+
+      - name: Install root checker dependencies (for local-reference)
+        run: npm ci --no-audit --no-fund
+
+      - name: Install isolated monitor dependencies
+        run: npm --prefix monitor ci --no-audit --no-fund
+
+      - name: Install Playwright Chromium and system libraries
+        run: ./monitor/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Run monitor unit tests
+        run: npm --prefix monitor test
+
+      - name: Run rendering compatibility probes
+        id: probes
+        env:
+          PROBE_PLATFORM: ${{ inputs.platform || 'all' }}
+          PROBE_REF: ${{ inputs.ref || github.sha }}
+        run: |
+          xvfb-run -a ./monitor/bin/run-probes.mjs \
+            --platform "$PROBE_PLATFORM" \
+            --repo "${{ github.repository }}" \
+            --ref "$PROBE_REF" \
+            --out-dir monitor/out
+          cat monitor/out/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run policy-vs-reality audit
+        run: |
+          ./monitor/bin/audit-policy.mjs --md monitor/out/audit.md --json monitor/out/audit.json > /dev/null
+          printf '\n---\n\n' >> "$GITHUB_STEP_SUMMARY"
+          cat monitor/out/audit.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload diagnostic artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: probe-monitor-diagnostics
+          path: monitor/out
+          retention-days: 90
+
+      - name: Notify via rolling GitHub issue
+        if: github.event_name == 'schedule' || inputs.notify == true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          ./monitor/bin/notify-issue.mjs \
+            --report monitor/out/report.json \
+            --markdown monitor/out/report.md
+
+      - name: Fail job on infrastructure errors
+        run: |
+          node -e '
+            const r = JSON.parse(require("node:fs").readFileSync("monitor/out/report.json", "utf8"));
+            if (r.infraErrorCount > 0) {
+              console.error(`Probe monitor recorded ${r.infraErrorCount} infrastructure error(s).`);
+              process.exit(1);
+            }
+          '
+
+  record-history:
+    needs: monitor
+    if: always() && (github.event_name == 'schedule' || inputs.record_history == true)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: probe-monitor-diagnostics
+          path: monitor-out
+
+      - name: Commit compact summary to orphan probe-history branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          mkdir -p history-repo
+          cd history-repo
+          git init -q
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+
+          if git ls-remote --exit-code --heads origin probe-history >/dev/null 2>&1; then
+            git fetch -q origin probe-history
+            git checkout -q -b probe-history origin/probe-history
+          else
+            git checkout -q --orphan probe-history
+          fi
+
+          mkdir -p runs
+          MONTH="$(date -u +%Y-%m)"
+          node -e '
+            const fs = require("node:fs");
+            const r = JSON.parse(fs.readFileSync("../monitor-out/report.json", "utf8"));
+            const compact = {
+              generatedAt: r.generatedAt,
+              sourceRevision: r.sourceRevision,
+              githubRef: r.githubRef,
+              fingerprint: r.fingerprint,
+              meaningfulCount: r.meaningfulCount,
+              infraErrorCount: r.infraErrorCount,
+              platforms: r.diffs.map((d) => ({
+                platform: d.platform,
+                versions: d.observedMeta?.versions ?? null,
+                summary: d.summary,
+              })),
+            };
+            const json = JSON.stringify(compact, null, 2) + "\n";
+            fs.writeFileSync("latest.json", json);
+            fs.writeFileSync(`runs/${process.argv[1]}.json`, json);
+          ' "$MONTH"
+
+          git add latest.json "runs/${MONTH}.json"
+          if ! git diff --cached --quiet; then
+            git commit -qm "Record probe monitor summary (${MONTH})"
+            git push -q origin probe-history
+          fi
