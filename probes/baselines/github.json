@@ -4,7 +4,7 @@
   "meta": {
     "date": "2026-12-20",
     "repo": "yumichael/markdown-math",
-    "sourceRevision": "c34f6e5908822a7e6000f83ba2a902378e988968",
+    "sourceRevision": "34b7f4f75b2255d65ae9d197eca009f5129e4e5f",
     "method": "Playwright Chromium against public GitHub blob pages",
     "versions": {
       "chromium": "161.0.8219.4",
@@ -14,20 +14,20 @@
       "node": "v26.13.0"
     },
     "fileUrls": {
-      "delimiters.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/delimiters.md",
-      "unclosed-inline-open.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/unclosed-inline-open.md",
-      "unclosed-inline-close.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/unclosed-inline-close.md",
-      "unclosed-inline-three.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/unclosed-inline-three.md",
-      "unclosed-display-open.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/unclosed-display-open.md",
-      "adjacency.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/adjacency.md",
-      "contexts.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/contexts.md",
-      "collisions.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/collisions.md",
-      "collisions-html-em.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/collisions-html-em.md",
-      "collisions-html-comment.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/collisions-html-comment.md",
-      "commands.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/commands.md",
-      "environments.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/environments.md",
-      "unicode.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/unicode.md",
-      "false-positives.md": "https://github.com/yumichael/markdown-math/blob/c34f6e5908822a7e6000f83ba2a902378e988968/probes/generated/false-positives.md"
+      "delimiters.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/delimiters.md",
+      "unclosed-inline-open.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unclosed-inline-open.md",
+      "unclosed-inline-close.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unclosed-inline-close.md",
+      "unclosed-inline-three.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unclosed-inline-three.md",
+      "unclosed-display-open.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unclosed-display-open.md",
+      "adjacency.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/adjacency.md",
+      "contexts.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/contexts.md",
+      "collisions.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/collisions.md",
+      "collisions-html-em.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/collisions-html-em.md",
+      "collisions-html-comment.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/collisions-html-comment.md",
+      "commands.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/commands.md",
+      "environments.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/environments.md",
+      "unicode.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/unicode.md",
+      "false-positives.md": "https://github.com/yumichael/markdown-math/blob/34b7f4f75b2255d65ae9d197eca009f5129e4e5f/probes/generated/false-positives.md"
     }
   },
   "results": {
@@ -1104,7 +1104,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><menclose><mi>x</mi></menclose></math>"
+        "<math><menclose notation=\"downdiagonalstrike\"><mi>x</mi></menclose></math>"
       ]
     },
     "cmd.accent.boxed": {
@@ -1115,7 +1115,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><menclose><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></menclose></math>"
+        "<math><menclose notation=\"box\"><mstyle displaystyle=\"true\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow></mstyle></menclose></math>"
       ]
     },
     "cmd.accent.breve": {
@@ -1137,7 +1137,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><menclose><mi>x</mi></menclose></math>"
+        "<math><menclose notation=\"updiagonalstrike\"><mi>x</mi></menclose></math>"
       ]
     },
     "cmd.accent.check": {
@@ -1280,7 +1280,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><menclose><mi>x</mi></menclose></math>"
+        "<math><menclose notation=\"updiagonalstrike downdiagonalstrike\"><mi>x</mi></menclose></math>"
       ]
     },
     "cmd.annot.color": {
@@ -1291,7 +1291,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>x</mi><mo>+</mo><mi>y</mi></math>"
+        "<math><mstyle mathcolor=\"red\"><mi>x</mi></mstyle><mo>+</mo><mi>y</mi></math>"
       ]
     },
     "cmd.annot.colorbox": {
@@ -1320,7 +1320,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mover><mover><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mo>⏞</mo></mover><mn>2</mn></mover></math>"
+        "<math><mover><mstyle displaystyle=\"true\"><mover><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mo>⏞</mo></mover></mstyle><mn>2</mn></mover></math>"
       ]
     },
     "cmd.annot.overset": {
@@ -1353,7 +1353,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>x</mi><mo>+</mo><mi>y</mi></math>"
+        "<math><mstyle mathcolor=\"blue\"><mi>x</mi></mstyle><mo>+</mo><mi>y</mi></math>"
       ]
     },
     "cmd.annot.underbrace": {
@@ -1364,7 +1364,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><munder><munder><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mo>⏟</mo></munder><mtext>sum</mtext></munder></math>"
+        "<math><munder><mstyle displaystyle=\"true\"><munder><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mo>⏟</mo></munder></mstyle><mtext>sum</mtext></munder></math>"
       ]
     },
     "cmd.annot.underset": {
@@ -1652,7 +1652,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mlabeledtr><mtd><mtext>(</mtext><mtext>42</mtext><mtext>)</mtext></mtd><mtd><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mtd></mlabeledtr></mtable></math>",
+        "<math><mtable displaystyle=\"true\"><mlabeledtr><mtd><mtext>(</mtext><mtext>42</mtext><mtext>)</mtext></mtd><mtd><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mtd></mlabeledtr></mtable></math>",
         "<math><mtext>(42)</mtext></math>"
       ]
     },
@@ -1673,7 +1673,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mlabeledtr><mtd><mtext>(</mtext><mtext>43</mtext><mtext>)</mtext></mtd><mtd><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mtd></mlabeledtr></mtable></math>",
+        "<math><mtable displaystyle=\"true\"><mlabeledtr><mtd><mtext>(</mtext><mtext>43</mtext><mtext>)</mtext></mtd><mtd><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mtd></mlabeledtr></mtable></math>",
         "<math><mtext>43</mtext></math>"
       ]
     },
@@ -1693,7 +1693,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mlabeledtr><mtd><mtext>(</mtext><mtext>1</mtext><mtext>)</mtext></mtd><mtd><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mtd></mlabeledtr></mtable></math>"
+        "<math><mtable displaystyle=\"true\"><mlabeledtr><mtd><mtext>(</mtext><mtext>1</mtext><mtext>)</mtext></mtd><mtd><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mtd></mlabeledtr></mtable></math>"
       ]
     },
     "cmd.eqnum.tag-star": {
@@ -1712,40 +1712,58 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mlabeledtr><mtd><mtext>[</mtext><mtext>A</mtext><mtext>]</mtext></mtd><mtd><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mtd></mlabeledtr></mtable></math>"
+        "<math><mtable displaystyle=\"true\"><mlabeledtr><mtd><mtext>[</mtext><mtext>A</mtext><mtext>]</mtext></mtd><mtd><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mtd></mlabeledtr></mtable></math>"
       ]
     },
     "cmd.extra.htmlclass": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\htmlClass"
+      ],
       "mathml": [
-        "<math><mtext>\\htmlClass</mtext><mrow><mi>f</mi><mi>o</mi><mi>o</mi></mrow><mi>x</mi></math>"
+        "<math><mtext mathcolor=\"red\">\\htmlClass</mtext><mrow><mi>f</mi><mi>o</mi><mi>o</mi></mrow><mi>x</mi></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\htmlClass"
       ]
     },
     "cmd.extra.htmlstyle": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\htmlStyle"
+      ],
       "mathml": [
-        "<math><mtext>\\htmlStyle</mtext><mrow><mi>c</mi><mi>o</mi><mi>l</mi><mi>o</mi><mi>r</mi><mo>:</mo><mi>r</mi><mi>e</mi><mi>d</mi></mrow><mi>x</mi></math>"
+        "<math><mtext mathcolor=\"red\">\\htmlStyle</mtext><mrow><mi>c</mi><mi>o</mi><mi>l</mi><mi>o</mi><mi>r</mi><mo>:</mo><mi>r</mi><mi>e</mi><mi>d</mi></mrow><mi>x</mi></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\htmlStyle"
       ]
     },
     "cmd.extra.includegraphics": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\includegraphics"
+      ],
       "mathml": [
-        "<math><mtext>\\includegraphics</mtext><mrow><mi>x</mi><mo>.</mo><mi>p</mi><mi>n</mi><mi>g</mi></mrow></math>"
+        "<math><mtext mathcolor=\"red\">\\includegraphics</mtext><mrow><mi>x</mi><mo>.</mo><mi>p</mi><mi>n</mi><mi>g</mi></mrow></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\includegraphics"
       ]
     },
     "cmd.extra.mathclap": {
@@ -1767,7 +1785,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mrow><mi>H</mi><msub><mpadded><mphantom><mi>A</mi></mphantom></mpadded><mpadded><mn>2</mn></mpadded></msub><mi>O</mi></mrow></math>"
+        "<math><mrow><mi mathvariant=\"normal\">H</mi><msub><mpadded><mphantom><mi>A</mi></mphantom></mpadded><mpadded><mn>2</mn></mpadded></msub><mi mathvariant=\"normal\">O</mi></mrow></math>"
       ]
     },
     "cmd.extra.operatorname-custom-limits": {
@@ -1782,14 +1800,20 @@
       ]
     },
     "cmd.extra.slashed": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\slashed"
+      ],
       "mathml": [
-        "<math><mtext>\\slashed</mtext><mi>∂</mi></math>"
+        "<math><mtext mathcolor=\"red\">\\slashed</mtext><mi>∂</mi></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\slashed"
       ]
     },
     "cmd.font.bf-legacy": {
@@ -1800,18 +1824,24 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>x</mi></math>"
+        "<math><mi mathvariant=\"bold\">x</mi></math>"
       ]
     },
     "cmd.font.bm": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\bm"
+      ],
       "mathml": [
-        "<math><mtext>\\bm</mtext><mi>τ</mi></math>"
+        "<math><mtext mathcolor=\"red\">\\bm</mtext><mi>τ</mi></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\bm"
       ]
     },
     "cmd.font.boldsymbol": {
@@ -1822,7 +1852,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>τ</mi></math>"
+        "<math><mi mathvariant=\"bold-italic\">τ</mi></math>"
       ]
     },
     "cmd.font.cal-legacy": {
@@ -1833,7 +1863,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>C</mi></math>"
+        "<math><mi mathvariant=\"script\">C</mi></math>"
       ]
     },
     "cmd.font.mathbb": {
@@ -1844,7 +1874,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>R</mi></math>"
+        "<math><mi mathvariant=\"double-struck\">R</mi></math>"
       ]
     },
     "cmd.font.mathbf": {
@@ -1855,7 +1885,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>v</mi></math>"
+        "<math><mi mathvariant=\"bold\">v</mi></math>"
       ]
     },
     "cmd.font.mathcal": {
@@ -1866,7 +1896,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>F</mi></math>"
+        "<math><mi mathvariant=\"script\">F</mi></math>"
       ]
     },
     "cmd.font.mathfrak": {
@@ -1877,7 +1907,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>g</mi></math>"
+        "<math><mi mathvariant=\"fraktur\">g</mi></math>"
       ]
     },
     "cmd.font.mathit": {
@@ -1888,7 +1918,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>xy</mi></math>"
+        "<math><mi mathvariant=\"italic\">xy</mi></math>"
       ]
     },
     "cmd.font.mathrm": {
@@ -1910,7 +1940,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>F</mi></math>"
+        "<math><mi mathvariant=\"script\">F</mi></math>"
       ]
     },
     "cmd.font.mathsf": {
@@ -1921,7 +1951,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>T</mi></math>"
+        "<math><mi mathvariant=\"sans-serif\">T</mi></math>"
       ]
     },
     "cmd.font.mathtt": {
@@ -1932,7 +1962,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>id</mi></math>"
+        "<math><mi mathvariant=\"monospace\">id</mi></math>"
       ]
     },
     "cmd.font.pmb": {
@@ -1954,7 +1984,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>d</mi><mi>x</mi></math>"
+        "<math><mi mathvariant=\"normal\">d</mi><mi>x</mi></math>"
       ]
     },
     "cmd.frac.binom": {
@@ -1965,7 +1995,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mrow><mo>(</mo><mfrac><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
+        "<math><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
       ]
     },
     "cmd.frac.cfrac": {
@@ -1987,7 +2017,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mrow><mo>(</mo><mfrac><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
+        "<math><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
       ]
     },
     "cmd.frac.dbinom": {
@@ -1998,7 +2028,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mrow><mo>(</mo><mfrac><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
+        "<math><mstyle displaystyle=\"true\"><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></mstyle></math>"
       ]
     },
     "cmd.frac.dfrac": {
@@ -2009,7 +2039,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>"
+        "<math><mstyle displaystyle=\"true\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></math>"
       ]
     },
     "cmd.frac.frac": {
@@ -2053,7 +2083,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mrow><mo>(</mo><mfrac><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
+        "<math><mrow><mo>(</mo><mfrac linethickness=\"0\"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo></mrow></math>"
       ]
     },
     "cmd.frac.tfrac": {
@@ -2174,7 +2204,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>Δ</mi></math>"
+        "<math><mi mathvariant=\"normal\">Δ</mi></math>"
       ]
     },
     "cmd.greek.upper-gamma": {
@@ -2185,7 +2215,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>Γ</mi></math>"
+        "<math><mi mathvariant=\"normal\">Γ</mi></math>"
       ]
     },
     "cmd.greek.upper-lambda": {
@@ -2196,7 +2226,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>Λ</mi></math>"
+        "<math><mi mathvariant=\"normal\">Λ</mi></math>"
       ]
     },
     "cmd.greek.upper-omega": {
@@ -2207,7 +2237,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>Ω</mi></math>"
+        "<math><mi mathvariant=\"normal\">Ω</mi></math>"
       ]
     },
     "cmd.greek.upper-sigma": {
@@ -2218,7 +2248,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>Σ</mi></math>"
+        "<math><mi mathvariant=\"normal\">Σ</mi></math>"
       ]
     },
     "cmd.greek.varepsilon": {
@@ -2406,40 +2436,68 @@
       ]
     },
     "cmd.macro.def": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\def",
+        "unexpanded command: \\probeDef"
+      ],
       "mathml": [
-        "<math><mtext>\\def</mtext><mtext>\\probeDef</mtext><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mtext>\\probeDef</mtext></math>"
+        "<math><mtext mathcolor=\"red\">\\def</mtext><mtext mathcolor=\"red\">\\probeDef</mtext><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mtext mathcolor=\"red\">\\probeDef</mtext></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\def",
+        "render error: unexpanded command: \\probeDef"
       ]
     },
     "cmd.macro.gdef-scope": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 2,
       "display": [
         "inline",
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\gdef",
+        "unexpanded command: \\probeGlobal",
+        "unexpanded command: \\probeGlobal"
+      ],
       "mathml": [
-        "<math><mtext>\\gdef</mtext><mtext>\\probeGlobal</mtext><msup><mi>z</mi><mn>2</mn></msup><mtext>\\probeGlobal</mtext></math>",
-        "<math><mtext>\\probeGlobal</mtext></math>"
+        "<math><mtext mathcolor=\"red\">\\gdef</mtext><mtext mathcolor=\"red\">\\probeGlobal</mtext><msup><mi>z</mi><mn>2</mn></msup><mtext mathcolor=\"red\">\\probeGlobal</mtext></math>",
+        "<math><mtext mathcolor=\"red\">\\probeGlobal</mtext></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\gdef",
+        "render error: unexpanded command: \\probeGlobal",
+        "render error: unexpanded command: \\probeGlobal"
       ]
     },
     "cmd.macro.newcommand-cross-expr-scope": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 2,
       "display": [
         "inline",
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\newcommand",
+        "unexpanded command: \\probeLocal",
+        "unexpanded command: \\probeLocal"
+      ],
       "mathml": [
-        "<math><mtext>\\newcommand</mtext><mtext>\\probeLocal</mtext><msup><mi>w</mi><mn>2</mn></msup><mtext>\\probeLocal</mtext></math>",
-        "<math><mtext>\\probeLocal</mtext></math>"
+        "<math><mtext mathcolor=\"red\">\\newcommand</mtext><mtext mathcolor=\"red\">\\probeLocal</mtext><msup><mi>w</mi><mn>2</mn></msup><mtext mathcolor=\"red\">\\probeLocal</mtext></math>",
+        "<math><mtext mathcolor=\"red\">\\probeLocal</mtext></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\newcommand",
+        "render error: unexpanded command: \\probeLocal",
+        "render error: unexpanded command: \\probeLocal"
       ]
     },
     "cmd.macro.newcommand-one-arg": {
@@ -2471,25 +2529,43 @@
       ]
     },
     "cmd.macro.newcommand-zero-arg": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\newcommand",
+        "unexpanded command: \\probeTau"
+      ],
       "mathml": [
-        "<math><mtext>\\newcommand</mtext><mtext>\\probeTau</mtext><mi>τ</mi><msup><mtext>\\probeTau</mtext><mn>2</mn></msup></math>"
+        "<math><mtext mathcolor=\"red\">\\newcommand</mtext><mtext mathcolor=\"red\">\\probeTau</mtext><mi>τ</mi><msup><mtext mathcolor=\"red\">\\probeTau</mtext><mn>2</mn></msup></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\newcommand",
+        "render error: unexpanded command: \\probeTau"
       ]
     },
     "cmd.macro.renewcommand": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "render-error",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
+      "errors": [
+        "unexpanded command: \\newcommand",
+        "unexpanded command: \\probeRe",
+        "unexpanded command: \\renewcommand"
+      ],
       "mathml": [
-        "<math><mtext>\\newcommand</mtext><mtext>\\probeRe</mtext><mi>a</mi><mtext>\\renewcommand</mtext><mtext>\\probeRe</mtext><mi>b</mi><mtext>\\probeRe</mtext></math>"
+        "<math><mtext mathcolor=\"red\">\\newcommand</mtext><mtext mathcolor=\"red\">\\probeRe</mtext><mi>a</mi><mtext mathcolor=\"red\">\\renewcommand</mtext><mtext mathcolor=\"red\">\\probeRe</mtext><mi>b</mi><mtext mathcolor=\"red\">\\probeRe</mtext></math>"
+      ],
+      "reasons": [
+        "render error: unexpanded command: \\newcommand",
+        "render error: unexpanded command: \\probeRe",
+        "render error: unexpanded command: \\renewcommand"
       ]
     },
     "cmd.op.arg": {
@@ -2624,7 +2700,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><munder><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>"
+        "<math><munder><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>"
       ]
     },
     "cmd.op.limsup": {
@@ -2635,7 +2711,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><munder><mo>lim sup</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>"
+        "<math><munder><mo>lim sup</mo><mrow><mi>n</mi><mo>→</mo><mi mathvariant=\"normal\">∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub></math>"
       ]
     },
     "cmd.op.ln": {
@@ -2988,7 +3064,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mtext>bold</mtext></math>"
+        "<math><mtext mathvariant=\"bold\">bold</mtext></math>"
       ]
     },
     "cmd.text.textit": {
@@ -2999,7 +3075,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mtext>italic</mtext></math>"
+        "<math><mtext mathvariant=\"italic\">italic</mtext></math>"
       ]
     },
     "cmd.text.textrm": {
@@ -3021,7 +3097,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mtext>sans</mtext></math>"
+        "<math><mtext mathvariant=\"sans-serif\">sans</mtext></math>"
       ]
     },
     "cmd.text.texttt": {
@@ -3032,7 +3108,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mtext>code</mtext></math>"
+        "<math><mtext mathvariant=\"monospace\">code</mtext></math>"
       ]
     },
     "cmd.text.vphantom": {
@@ -3168,7 +3244,7 @@
       ],
       "mathml": [
         "<math><mi>A</mi><mo>∖</mo><mi>B</mi></math>",
-        "<math><mi>A</mi><mi>\\</mi><mi>B</mi></math>"
+        "<math><mi>A</mi><mi mathvariant=\"normal\">\\</mi><mi>B</mi></math>"
       ]
     },
     "col.bslash.braces": {
@@ -3194,7 +3270,7 @@
         "display"
       ],
       "mathml": [
-        "<math><mi>S</mi><mo>=</mo><mrow><mi>x</mi><mo>∈</mo><mi>Z</mi><mo>:</mo><msup><mi>x</mi><mn>2</mn></msup><mo><</mo><mn>9</mn></mrow></math>"
+        "<math><mi>S</mi><mo>=</mo><mrow><mi>x</mi><mo>∈</mo><mi mathvariant=\"double-struck\">Z</mi><mo>:</mo><msup><mi>x</mi><mn>2</mn></msup><mo><</mo><mn>9</mn></mrow></math>"
       ],
       "reasons": [
         "expected math token \"{\" missing from \"S = x ∈ Z : x 2 < 9\"",
@@ -3528,7 +3604,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mrow><mi>x</mi><mo>∈</mo><mi>Z</mi><mo>∣</mo><mi>x</mi><mo>></mo><mn>0</mn></mrow></math>"
+        "<math><mrow><mi>x</mi><mo>∈</mo><mi mathvariant=\"double-struck\">Z</mi><mo>∣</mo><mi>x</mi><mo>></mo><mn>0</mn></mrow></math>"
       ]
     },
     "col.star.across-two-formulas": {
@@ -5006,7 +5082,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>d</mi></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>d</mi></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.align.basic": {
@@ -5026,7 +5102,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>d</mi></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>d</mi></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.alignat.basic": {
@@ -5046,7 +5122,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn></mstyle></mtd><mtd><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>3</mn></mstyle></mtd><mtd><mi>d</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>4</mn></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn></mstyle></mtd><mtd><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>3</mn></mstyle></mtd><mtd><mi>d</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>4</mn></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.aligned.multiline-cr": {
@@ -5066,7 +5142,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd><mi>d</mi><mo>+</mo><mi>e</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>f</mi></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd><mi>d</mi><mo>+</mo><mi>e</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>f</mi></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.aligned.multiline-double-bslash": {
@@ -5086,7 +5162,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd><mi>d</mi><mo>+</mo><mi>e</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>f</mi></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd><mi>d</mi><mo>+</mo><mi>e</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>f</mi></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.aligned.multiline-quad-bslash": {
@@ -5106,7 +5182,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd><mtext></mtext><mi>d</mi><mo>+</mo><mi>e</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>f</mi></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd><mtext></mtext><mi>d</mi><mo>+</mo><mi>e</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>f</mi></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.aligned.multiple-align-cols": {
@@ -5126,29 +5202,24 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn></mstyle></mtd><mtd><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>3</mn></mstyle></mtd><mtd><mi>d</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>4</mn></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn></mstyle></mtd><mtd><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>3</mn></mstyle></mtd><mtd><mi>d</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>4</mn></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.aligned.single-line": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            3
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\d"
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi><mtext>\\d</mtext><mo>+</mo><mi>e</mi></mstyle></mtd><mtd><mo>=</mo><mi>f</mi></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left right\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi><mtext mathcolor=\"red\">\\d</mtext><mo>+</mo><mi>e</mi></mstyle></mtd><mtd><mo>=</mo><mi>f</mi></mtd></mtr></mtable></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":2}, observed [{\"rows\":1,\"colsPerRow\":[3]}]"
+        "render error: unexpanded command: \\d"
       ]
     },
     "env.aligned.three-rows": {
@@ -5169,7 +5240,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>x</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mi>y</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mi>z</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>3</mn></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>x</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mi>y</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>2</mn></mstyle></mtd></mtr><mtr><mtd><mi>z</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>3</mn></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.array.2x2": {
@@ -5189,7 +5260,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"center center\"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
       ]
     },
     "env.array.with-hline": {
@@ -5209,7 +5280,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"center center\"><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
       ]
     },
     "env.bmatrix.2x2-multiline": {
@@ -5233,25 +5304,20 @@
       ]
     },
     "env.bmatrix.2x2-single": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            3
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\c"
       ],
       "mathml": [
-        "<math><mrow><mo>[</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext>\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>]</mo></mrow></math>"
+        "<math><mrow><mo>[</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>]</mo></mrow></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":2}, observed [{\"rows\":1,\"colsPerRow\":[3]}]"
+        "render error: unexpanded command: \\c"
       ]
     },
     "env.bmatrix.upper-2x2-multiline": {
@@ -5275,25 +5341,20 @@
       ]
     },
     "env.bmatrix.upper-2x2-single": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            3
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\c"
       ],
       "mathml": [
-        "<math><mrow><mo>{</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext>\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>}</mo></mrow></math>"
+        "<math><mrow><mo>{</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>}</mo></mrow></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":2}, observed [{\"rows\":1,\"colsPerRow\":[3]}]"
+        "render error: unexpanded command: \\c"
       ]
     },
     "env.cases.cr": {
@@ -5313,7 +5374,7 @@
         }
       ],
       "mathml": [
-        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mi>x</mi></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo><</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\"><mtr><mtd><mi>x</mi></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo><</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
       ]
     },
     "env.cases.double-bslash": {
@@ -5333,7 +5394,7 @@
         }
       ],
       "mathml": [
-        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mi>x</mi></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo><</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\"><mtr><mtd><mi>x</mi></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo><</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
       ]
     },
     "env.cases.quad-bslash": {
@@ -5353,7 +5414,7 @@
         }
       ],
       "mathml": [
-        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mi>x</mi></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mtext></mtext><mo>−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo><</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\"><mtr><mtd><mi>x</mi></mtd><mtd><mi>x</mi><mo>≥</mo><mn>0</mn></mtd></mtr><mtr><mtd><mtext></mtext><mo>−</mo><mi>x</mi></mtd><mtd><mi>x</mi><mo><</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
       ]
     },
     "env.cd.basic": {
@@ -5374,7 +5435,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>A</mi><mpadded></mpadded></mtd><mtd><mover><mo>→</mo><mpadded><mi>f</mi></mpadded></mover></mtd><mtd><mi>B</mi></mtd></mtr><mtr><mtd><mrow><mpadded><mpadded><mpadded><mi>g</mi></mpadded></mpadded></mpadded><mo>↓</mo></mrow></mtd><mtd></mtd><mtd><mrow><mo>↓</mo><mpadded><mpadded><mpadded><mi>h</mi></mpadded></mpadded></mpadded></mrow></mtd><mtd></mtd></mtr><mtr><mtd><mi>C</mi><mpadded></mpadded></mtd><mtd><munderover><mo>→</mo><mpadded><mi>k</mi></mpadded><mpadded></mpadded></munderover></mtd><mtd><mi>D</mi></mtd></mtr></mtable></math>"
+        "<math><mtable displaystyle=\"true\"><mtr><mtd><mi>A</mi><mpadded></mpadded></mtd><mtd><mover><mo>→</mo><mpadded><mi>f</mi></mpadded></mover></mtd><mtd><mi>B</mi></mtd></mtr><mtr><mtd><mrow><mstyle displaystyle=\"false\"><mpadded><mpadded><mpadded><mi>g</mi></mpadded></mpadded></mpadded></mstyle><mo>↓</mo></mrow></mtd><mtd></mtd><mtd><mrow><mo>↓</mo><mstyle displaystyle=\"false\"><mpadded><mpadded><mpadded><mi>h</mi></mpadded></mpadded></mpadded></mstyle></mrow></mtd><mtd></mtd></mtr><mtr><mtd><mi>C</mi><mpadded></mpadded></mtd><mtd><munderover><mo>→</mo><mpadded><mi>k</mi></mpadded><mpadded></mpadded></munderover></mtd><mtd><mi>D</mi></mtd></mtr></mtable></math>"
       ]
     },
     "env.dcases.basic": {
@@ -5394,7 +5455,7 @@
         }
       ],
       "mathml": [
-        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mfrac><mn>1</mn><mi>x</mi></mfrac></mtd><mtd><mi>x</mi><mo>≠</mo><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mi>x</mi><mo>=</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
+        "<math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\" displaystyle=\"true\"><mtr><mtd><mfrac><mn>1</mn><mi>x</mi></mfrac></mtd><mtd><mi>x</mi><mo>≠</mo><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mi>x</mi><mo>=</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></math>"
       ]
     },
     "env.equation-star.basic": {
@@ -5436,7 +5497,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi><mo>=</mo><mi>d</mi></mtd></mtr></mtable></math>"
+        "<math><mtable displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi><mo>=</mo><mi>d</mi></mtd></mtr></mtable></math>"
       ]
     },
     "env.gather.basic": {
@@ -5456,7 +5517,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi><mo>=</mo><mi>d</mi></mtd></mtr></mtable></math>"
+        "<math><mtable displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi><mo>=</mo><mi>d</mi></mtd></mtr></mtable></math>"
       ]
     },
     "env.gathered.basic": {
@@ -5476,7 +5537,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi><mo>=</mo><mi>d</mi></mtd></mtr></mtable></math>"
+        "<math><mtable displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi><mo>=</mo><mi>d</mi></mtd></mtr></mtable></math>"
       ]
     },
     "env.matrix.2x2-multiline": {
@@ -5500,25 +5561,20 @@
       ]
     },
     "env.matrix.2x2-single": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            3
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\c"
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext>\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
+        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":2}, observed [{\"rows\":1,\"colsPerRow\":[3]}]"
+        "render error: unexpanded command: \\c"
       ]
     },
     "env.multline-star.basic": {
@@ -5579,7 +5635,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mstyle><mi></mi><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mi>x</mi><mo>></mo><mn>0</mn><mtext></mtext><mn>0</mn></mtd><mtd><mi>x</mi><mo>≤</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></mstyle></mtd></mtr><mtr><mtd><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mstyle><mi></mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\"><mtr><mtd><mn>1</mn></mtd><mtd><mi>x</mi><mo>></mo><mn>0</mn><mtext></mtext><mn>0</mn></mtd><mtd><mi>x</mi><mo>≤</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></mstyle></mtd></mtr><mtr><mtd><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.nested.pmatrix-in-aligned": {
@@ -5605,29 +5661,24 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>A</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn><mtext></mtext><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mi>B</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>A</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn><mtext></mtext><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mi>B</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.pmatrix.2x1-column": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            1
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\b"
       ],
       "mathml": [
-        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi><mtext>\\b</mtext></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi><mtext mathcolor=\"red\">\\b</mtext></mtd></mtr></mtable><mo>)</mo></mrow></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":1}, observed [{\"rows\":1,\"colsPerRow\":[1]}]"
+        "render error: unexpanded command: \\b"
       ]
     },
     "env.pmatrix.2x2-multiline": {
@@ -5651,25 +5702,20 @@
       ]
     },
     "env.pmatrix.2x2-single": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            3
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\c"
       ],
       "mathml": [
-        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext>\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":2}, observed [{\"rows\":1,\"colsPerRow\":[3]}]"
+        "render error: unexpanded command: \\c"
       ]
     },
     "env.pmatrix.3x3-multiline": {
@@ -5710,29 +5756,24 @@
         }
       ],
       "mathml": [
-        "<math><mrow><mo></mo><mtable><mtr><mtd><mi>x</mi><mo>=</mo><mn>1</mn></mtd></mtr><mtr><mtd><mi>y</mi><mo>=</mo><mn>2</mn></mtd></mtr></mtable><mo>}</mo></mrow><mo>⟹</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>3</mn></math>"
+        "<math><mrow><mo></mo><mtable columnalign=\"left left\"><mtr><mtd><mi>x</mi><mo>=</mo><mn>1</mn></mtd></mtr><mtr><mtd><mi>y</mi><mo>=</mo><mn>2</mn></mtd></mtr></mtable><mo>}</mo></mrow><mo>⟹</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>=</mo><mn>3</mn></math>"
       ]
     },
     "env.rowsep.pmatrix.bslash-spacing-opt": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            3
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\["
       ],
       "mathml": [
-        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext>\\[</mtext><mn>4</mn><mi>p</mi><mi>t</mi><mo>]</mo><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\[</mtext><mn>4</mn><mi>p</mi><mi>t</mi><mo>]</mo><mi>c</mi></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":2}, observed [{\"rows\":1,\"colsPerRow\":[3]}]"
+        "render error: unexpanded command: \\["
       ]
     },
     "env.rowsep.pmatrix.cr-multiline": {
@@ -5796,25 +5837,20 @@
       ]
     },
     "env.rowsep.pmatrix.double-bslash-single": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            3
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\c"
       ],
       "mathml": [
-        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext>\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+        "<math><mrow><mo>(</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":2}, observed [{\"rows\":1,\"colsPerRow\":[3]}]"
+        "render error: unexpanded command: \\c"
       ]
     },
     "env.rowsep.pmatrix.newline-single": {
@@ -5933,7 +5969,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi><mo>+</mo><mi>b</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>c</mi></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.single-row.pmatrix": {
@@ -5981,7 +6017,7 @@
         }
       ],
       "mathml": [
-        "<math><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>d</mi><mo>+</mo><mi>e</mi></mstyle></mtd></mtr></mtable></math>"
+        "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>a</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>b</mi><mo>+</mo><mi>c</mi></mstyle></mtd></mtr><mtr><mtd></mtd><mtd><mstyle><mi></mi><mo>=</mo><mi>d</mi><mo>+</mo><mi>e</mi></mstyle></mtd></mtr></mtable></math>"
       ]
     },
     "env.vmatrix.2x2-multiline": {
@@ -6005,25 +6041,20 @@
       ]
     },
     "env.vmatrix.2x2-single": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            3
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\c"
       ],
       "mathml": [
-        "<math><mrow><mo>|</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext>\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>|</mo></mrow></math>"
+        "<math><mrow><mo>|</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>|</mo></mrow></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":2}, observed [{\"rows\":1,\"colsPerRow\":[3]}]"
+        "render error: unexpanded command: \\c"
       ]
     },
     "env.vmatrix.upper-2x2-multiline": {
@@ -6047,25 +6078,20 @@
       ]
     },
     "env.vmatrix.upper-2x2-single": {
-      "status": "altered",
+      "status": "render-error",
       "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
       ],
-      "mtables": [
-        {
-          "rows": 1,
-          "colsPerRow": [
-            3
-          ]
-        }
+      "errors": [
+        "unexpanded command: \\c"
       ],
       "mathml": [
-        "<math><mrow><mo>‖</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext>\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>‖</mo></mrow></math>"
+        "<math><mrow><mo>‖</mo><mtable><mtr><mtd><mi>a</mi></mtd><mtd><mi>b</mi><mtext mathcolor=\"red\">\\c</mtext></mtd><mtd><mi>d</mi></mtd></mtr></mtable><mo>‖</mo></mrow></math>"
       ],
       "reasons": [
-        "mtable mismatch: expected {\"rows\":2,\"cols\":2}, observed [{\"rows\":1,\"colsPerRow\":[3]}]"
+        "render error: unexpanded command: \\c"
       ]
     },
     "fp.code.inline-display-dollars": {
@@ -6500,7 +6526,7 @@
         "inline"
       ],
       "mathml": [
-        "<math><mi>Ω</mi><mo>(</mo><mi>n</mi><mo>)</mo></math>"
+        "<math><mi mathvariant=\"normal\">Ω</mi><mo>(</mo><mi>n</mi><mo>)</mo></math>"
       ]
     },
     "uni.minus.ascii-hyphen": {

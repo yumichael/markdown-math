@@ -1,5 +1,6 @@
 // Tiered baseline serialization, diffing, deterministic fingerprinting, and Markdown reporting.
 import { createHash } from 'node:crypto';
+import { stripMrowGrouping } from './analyze.mjs';
 
 function sortKeys(obj) {
   return Object.fromEntries(Object.keys(obj).sort().map((k) => [k, obj[k]]));
@@ -17,6 +18,15 @@ export function toBaseline(run) {
 
 function sameJson(a, b) {
   return JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+}
+
+function semanticMathml(list) {
+  if (!Array.isArray(list)) return null;
+  return list.map(stripMrowGrouping);
+}
+
+function hashValue(val) {
+  return createHash('sha256').update(JSON.stringify(val ?? null)).digest('hex').slice(0, 12);
 }
 
 export function diffRunAgainstBaseline(run, baseline) {
@@ -52,10 +62,33 @@ export function diffRunAgainstBaseline(run, baseline) {
 
     const baseOk = Boolean(base.matchesExpectation);
     const obsOk = Boolean(obs.matchesExpectation);
+    const baseSemantic = semanticMathml(base.mathml);
+    const obsSemantic = semanticMathml(obs.mathml);
+    const semanticMathmlChanged = !sameJson(baseSemantic, obsSemantic);
+    const rawMathmlChanged = !sameJson(base.mathml, obs.mathml);
+
     const entry = {
       id,
-      baseline: { status: base.status, matchesExpectation: baseOk, mathCount: base.mathCount, errors: base.errors, reasons: base.reasons },
-      observed: { status: obs.status, matchesExpectation: obsOk, mathCount: obs.mathCount, errors: obs.errors, reasons: obs.reasons },
+      baseline: {
+        status: base.status,
+        matchesExpectation: baseOk,
+        mathCount: base.mathCount,
+        display: base.display ?? [],
+        mtables: base.mtables,
+        errors: base.errors,
+        reasons: base.reasons,
+        semanticMathmlHash: hashValue(baseSemantic),
+      },
+      observed: {
+        status: obs.status,
+        matchesExpectation: obsOk,
+        mathCount: obs.mathCount,
+        display: obs.display ?? [],
+        mtables: obs.mtables,
+        errors: obs.errors,
+        reasons: obs.reasons,
+        semanticMathmlHash: hashValue(obsSemantic),
+      },
     };
 
     if (baseOk && !obsOk) {
@@ -65,12 +98,17 @@ export function diffRunAgainstBaseline(run, baseline) {
     } else if (
       base.status !== obs.status ||
       base.mathCount !== obs.mathCount ||
+      !sameJson(base.display, obs.display) ||
       !sameJson(base.errors, obs.errors) ||
-      !sameJson(base.mtables, obs.mtables)
+      !sameJson(base.mtables, obs.mtables) ||
+      semanticMathmlChanged
     ) {
+      if (semanticMathmlChanged && (!entry.observed.reasons || entry.observed.reasons.length === 0)) {
+        entry.observed.reasons = ['semantic Presentation MathML changed'];
+      }
       behaviorChanges.push(entry);
-    } else if (!sameJson(base.mathml, obs.mathml)) {
-      informational.push({ id, reason: 'normalized MathML changed without status or semantic change' });
+    } else if (rawMathmlChanged) {
+      informational.push({ id, reason: 'attribute-free <mrow> grouping changed without semantic change' });
     }
   }
 
@@ -110,20 +148,39 @@ export function diffRunAgainstBaseline(run, baseline) {
 
 export function computeFingerprint(diffs) {
   const tuples = [];
+  const tupleOf = (platform, kind, item) => [
+    platform,
+    kind,
+    item.id,
+    item.baseline.status,
+    item.observed.status,
+    item.observed.mathCount,
+    item.observed.display ?? [],
+    item.observed.mtables ?? null,
+    item.observed.errors ?? [],
+    item.observed.semanticMathmlHash ?? null,
+  ];
+
   for (const d of diffs) {
-    for (const r of d.regressions) {
-      tuples.push([d.platform, 'regression', r.id, r.baseline.status, r.observed.status, r.observed.errors ?? []]);
-    }
-    for (const imp of d.improvements) {
-      tuples.push([d.platform, 'improvement', imp.id, imp.baseline.status, imp.observed.status]);
-    }
-    for (const bc of d.behaviorChanges) {
-      tuples.push([d.platform, 'behavior', bc.id, bc.baseline.status, bc.observed.status, bc.observed.errors ?? []]);
-    }
+    for (const r of d.regressions) tuples.push(tupleOf(d.platform, 'regression', r));
+    for (const imp of d.improvements) tuples.push(tupleOf(d.platform, 'improvement', imp));
+    for (const bc of d.behaviorChanges) tuples.push(tupleOf(d.platform, 'behavior', bc));
   }
   tuples.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
   if (tuples.length === 0) return null;
   return createHash('sha256').update(JSON.stringify(tuples)).digest('hex').slice(0, 16);
+}
+
+export function computeInfraFingerprint(diffs) {
+  const entries = [];
+  for (const d of diffs) {
+    for (const err of d.infraErrors ?? []) {
+      entries.push(`${d.platform}:${err}`);
+    }
+  }
+  entries.sort();
+  if (entries.length === 0) return null;
+  return `infra-${createHash('sha256').update(JSON.stringify(entries)).digest('hex').slice(0, 16)}`;
 }
 
 export function formatDiffMarkdown(diffs, { fingerprint = null, runUrl = null } = {}) {
@@ -173,7 +230,7 @@ export function formatDiffMarkdown(diffs, { fingerprint = null, runUrl = null } 
     renderDeltaTable('Behavioral changes', d.behaviorChanges);
 
     if (d.summary.informational > 0) {
-      lines.push(`_Informational MathML-only diffs (not alerting): ${d.summary.informational}_`, '');
+      lines.push(`_Informational <mrow>-only grouping diffs (not alerting): ${d.summary.informational}_`, '');
     }
     if (!d.hasBaseline) {
       lines.push('_No committed baseline found for this platform yet._', '');

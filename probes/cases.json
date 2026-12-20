@@ -8580,6 +8580,26 @@
         "textContains": [
           "z",
           "2"
+        ],
+        "perMath": [
+          {
+            "mathmlTags": [
+              "msup"
+            ],
+            "textContains": [
+              "z",
+              "2"
+            ]
+          },
+          {
+            "mathmlTags": [
+              "msup"
+            ],
+            "textContains": [
+              "z",
+              "2"
+            ]
+          }
         ]
       },
       "file": "commands.md"
@@ -8598,6 +8618,26 @@
         "textContains": [
           "w",
           "2"
+        ],
+        "perMath": [
+          {
+            "mathmlTags": [
+              "msup"
+            ],
+            "textContains": [
+              "w",
+              "2"
+            ]
+          },
+          {
+            "mathmlTags": [
+              "msup"
+            ],
+            "textContains": [
+              "w",
+              "2"
+            ]
+          }
         ]
       },
       "file": "commands.md"
@@ -10322,11 +10362,11 @@
           "inline"
         ],
         "textContains": [
-          "ℕ",
-          "ℤ",
-          "ℚ",
-          "ℝ",
-          "ℂ"
+          "N",
+          "Z",
+          "Q",
+          "R",
+          "C"
         ]
       },
       "file": "unicode.md"

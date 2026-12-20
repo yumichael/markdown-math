@@ -77,6 +77,44 @@ jobs:
           printf '\n---\n\n' >> "$GITHUB_STEP_SUMMARY"
           cat monitor/out/audit.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Synthesize fallback infrastructure report on earlier failure
+        if: failure()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOB_SHA: ${{ github.sha }}
+        run: |
+          if [ ! -f monitor/out/report.json ]; then
+            mkdir -p monitor/out
+            node -e '
+              const fs = require("node:fs");
+              const now = new Date().toISOString();
+              const msg = "Monitor workflow failed before report.json was written; inspect the workflow logs.";
+              const report = {
+                generatedAt: now,
+                sourceRevision: process.env.JOB_SHA,
+                githubRef: process.env.JOB_SHA,
+                fingerprint: null,
+                runUrl: process.env.RUN_URL,
+                meaningfulCount: 0,
+                infraErrorCount: 1,
+                diffs: [{
+                  platform: "workflow",
+                  hasBaseline: false,
+                  summary: { total: 0, matchesExpectation: 0, regressions: 0, improvements: 0, behaviorChanges: 0, informational: 0, addedCases: 0, removedCases: 0, infraErrors: 1, meaningfulCount: 0 },
+                  regressions: [],
+                  improvements: [],
+                  behaviorChanges: [],
+                  informational: [],
+                  addedCases: [],
+                  removedCases: [],
+                  infraErrors: [msg],
+                }],
+              };
+              fs.writeFileSync("monitor/out/report.json", JSON.stringify(report, null, 2) + "\n");
+              fs.writeFileSync("monitor/out/report.md", `# Rendering Compatibility Probe Report\n\nWorkflow failure before report generation.\n\nRun: ${process.env.RUN_URL}\n`);
+            '
+          fi
+
       - name: Upload diagnostic artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -86,7 +124,7 @@ jobs:
           retention-days: 90
 
       - name: Notify via rolling GitHub issue
-        if: github.event_name == 'schedule' || inputs.notify == true
+        if: always() && (github.event_name == 'schedule' || inputs.notify == true)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -96,6 +134,7 @@ jobs:
             --markdown monitor/out/report.md
 
       - name: Fail job on infrastructure errors
+        if: success()
         run: |
           node -e '
             const r = JSON.parse(require("node:fs").readFileSync("monitor/out/report.json", "utf8"));
@@ -113,6 +152,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with:
           name: probe-monitor-diagnostics
           path: monitor-out
@@ -121,6 +161,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ ! -f monitor-out/report.json ]; then
+            echo "No monitor-out/report.json artifact found; skipping probe-history update."
+            exit 0
+          fi
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 

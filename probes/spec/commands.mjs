@@ -399,13 +399,29 @@ export function buildCommandsCases() {
     id: 'cmd.macro.gdef-scope',
     title: 'Global gdef macro used in a following expression',
     source: '$\\gdef\\probeGlobal{z^2}\\probeGlobal$ then $\\probeGlobal$.',
-    expect: { mathCount: 2, display: ['inline', 'inline'], textContains: ['z', '2'] },
+    expect: {
+      mathCount: 2,
+      display: ['inline', 'inline'],
+      textContains: ['z', '2'],
+      perMath: [
+        { mathmlTags: ['msup'], textContains: ['z', '2'] },
+        { mathmlTags: ['msup'], textContains: ['z', '2'] },
+      ],
+    },
   });
   add({
     id: 'cmd.macro.newcommand-cross-expr-scope',
     title: 'Macro defined with newcommand used in a separate expression',
     source: '$\\newcommand{\\probeLocal}{w^2}\\probeLocal$ then $\\probeLocal$.',
-    expect: { mathCount: 2, display: ['inline', 'inline'], textContains: ['w', '2'] },
+    expect: {
+      mathCount: 2,
+      display: ['inline', 'inline'],
+      textContains: ['w', '2'],
+      perMath: [
+        { mathmlTags: ['msup'], textContains: ['w', '2'] },
+        { mathmlTags: ['msup'], textContains: ['w', '2'] },
+      ],
+    },
   });
 
   return cases;

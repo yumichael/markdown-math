@@ -108,7 +108,7 @@ export async function runVSCodeWebviewSmoke(manifest, {
             if (katexEls.length === 0) return null;
             const sheets = [...document.styleSheets].map((s) => s.href).filter(Boolean);
             const katexStyleLoaded = sheets.some((h) => h.includes('katex'));
-            const boxes = katexEls.slice(0, 6).map((el) => {
+            const boxes = katexEls.map((el) => {
               const r = el.getBoundingClientRect();
               return { width: Math.round(r.width), height: Math.round(r.height) };
             });
@@ -116,7 +116,7 @@ export async function runVSCodeWebviewSmoke(manifest, {
               bodyHtml: (h1.parentElement || document.body).innerHTML,
               katexStyleLoaded,
               allBoxesNonZero: boxes.every((b) => b.width > 0 && b.height > 0),
-              sampleBoxes: boxes,
+              measuredBoxCount: boxes.length,
             };
           });
           if (found) {
@@ -133,22 +133,40 @@ export async function runVSCodeWebviewSmoke(manifest, {
     }
 
     const { sections, canaries } = sliceRenderedDocument(webviewSnapshot.bodyHtml);
-    const canaryFailures = verifyFileCanaries(canaries, 'webview', 'vscode-webview');
+    const canaryFailures = verifyFileCanaries(canaries, 'webview', 'vscode-webview', {
+      requireBottomCanary: true,
+    });
     const infraErrors = [...canaryFailures];
     if (!webviewSnapshot.katexStyleLoaded) infraErrors.push('KaTeX preview stylesheet did not load');
     if (!webviewSnapshot.allBoxesNonZero) infraErrors.push('Rendered .katex elements had zero bounding box');
 
     const results = {};
     const rawHtml = {};
-    for (const c of smokeCases) {
-      const html = sections.get(c.id) ?? null;
-      rawHtml[c.id] = html;
-      const res = analyzeCaseHtml(c, html, { platform: 'vscode-webview' });
-      // For the explicit error smoke case, observing render-error IS the expected webview behavior.
-      if (c.id === ERROR_SMOKE_CASE.id && res.status === 'render-error') {
-        res.matchesExpectation = true;
+    if (infraErrors.length > 0) {
+      for (const c of smokeCases) {
+        results[c.id] = {
+          status: 'infra-error',
+          matchesExpectation: false,
+          mathCount: 0,
+          reasons: [...infraErrors],
+        };
       }
-      results[c.id] = res;
+    } else {
+      for (const c of smokeCases) {
+        const html = sections.get(c.id) ?? null;
+        rawHtml[c.id] = html;
+        const res = analyzeCaseHtml(c, html, { platform: 'vscode-webview' });
+        if (c.id === ERROR_SMOKE_CASE.id) {
+          if (res.status === 'render-error') {
+            res.matchesExpectation = true;
+            delete res.reasons;
+          } else {
+            res.matchesExpectation = false;
+            res.reasons = [`expected render-error for invalid LaTeX smoke test, got ${res.status}`];
+          }
+        }
+        results[c.id] = res;
+      }
     }
 
     const anyFailed = infraErrors.length > 0 || Object.values(results).some((r) => !r.matchesExpectation);
@@ -169,6 +187,7 @@ export async function runVSCodeWebviewSmoke(manifest, {
         method: 'live Markdown Preview Webview via Playwright Electron',
         katexStyleLoaded: webviewSnapshot.katexStyleLoaded,
         allBoxesNonZero: webviewSnapshot.allBoxesNonZero,
+        measuredBoxCount: webviewSnapshot.measuredBoxCount,
         screenshotPath,
       },
       results,

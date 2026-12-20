@@ -5,17 +5,50 @@ function collapseWs(text) {
   return (text ?? '').replace(/\s+/g, ' ').trim();
 }
 
-function normSearch(text) {
-  return collapseWs(text).normalize('NFKC');
+// Preserve distinct Greek variants (e.g. ϕ U+03D5 vs φ U+03C6, ϵ vs ε) by using NFC,
+// folding only Mathematical Alphanumeric Symbols (U+1D400..U+1D7FF) when matching plain letters.
+function normExact(text) {
+  return collapseWs(text).normalize('NFC');
+}
+
+function foldMathAlnum(text) {
+  return normExact(text).replace(/[\u{1D400}-\u{1D7FF}ℂℍℕℙℚℝℤ]/gu, (ch) => ch.normalize('NFKC'));
+}
+
+function escapeAttr(val) {
+  return String(val).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
 
 const SKIP_MATHML_TAGS = new Set(['annotation', 'annotation-xml']);
+const SEMANTIC_MATHML_ATTRS = [
+  'columnalign',
+  'displaystyle',
+  'linethickness',
+  'mathbackground',
+  'mathcolor',
+  'mathvariant',
+  'notation',
+  'open',
+  'close',
+  'rowalign',
+  'separators',
+];
+
+function serializeSemanticAttrs(node) {
+  const parts = [];
+  for (const attr of SEMANTIC_MATHML_ATTRS) {
+    const val = node.getAttribute(attr);
+    if (val != null && val !== '') {
+      parts.push(` ${attr}="${escapeAttr(val)}"`);
+    }
+  }
+  return parts.join('');
+}
 
 function serializeMathNode(node) {
   if (!node) return '';
   if (node.nodeType === 3) {
-    const t = collapseWs(node.nodeValue);
-    return t;
+    return collapseWs(node.nodeValue);
   }
   if (node.nodeType !== 1) return '';
   const tag = node.tagName.toLowerCase();
@@ -24,16 +57,23 @@ function serializeMathNode(node) {
     const first = [...node.childNodes].find((c) => c.nodeType === 1 && !SKIP_MATHML_TAGS.has(c.tagName.toLowerCase()));
     return first ? serializeMathNode(first) : '';
   }
-  const children = [...node.childNodes].map(serializeMathNode).filter(Boolean);
-  // Collapse redundant single-child mrow / mstyle wrappers so trivial grouping tweaks don't cause baseline noise.
-  if ((tag === 'mrow' || tag === 'mstyle') && children.length === 1) {
-    return children[0];
-  }
-  if ((tag === 'mrow' || tag === 'mstyle') && children.length === 0) {
-    return '';
-  }
   if (tag === 'mspace') return '';
-  return `<${tag}>${children.join('')}</${tag}>`;
+
+  const attrs = serializeSemanticAttrs(node);
+  const children = [...node.childNodes].map(serializeMathNode).filter(Boolean);
+
+  // Only collapse mrow / mstyle wrappers that carry no preserved semantic attributes.
+  if ((tag === 'mrow' || tag === 'mstyle') && !attrs) {
+    if (children.length === 0) return '';
+    if (children.length === 1) return children[0];
+  }
+  return `<${tag}${attrs}>${children.join('')}</${tag}>`;
+}
+
+// Strip attribute-free <mrow> wrappers so diffing can separate pure grouping tweaks from semantic changes.
+export function stripMrowGrouping(mathml) {
+  if (typeof mathml !== 'string') return mathml;
+  return mathml.replace(/<\/?mrow>/g, '');
 }
 
 function collectMathTags(node, out = new Set()) {
@@ -57,6 +97,20 @@ function collectMathText(node, parts = []) {
   if (SKIP_MATHML_TAGS.has(tag)) return parts;
   for (const child of node.childNodes) collectMathText(child, parts);
   return parts;
+}
+
+function collectUnexpandedCommands(mathEl) {
+  if (!mathEl) return [];
+  const found = [];
+  for (const mtext of [...mathEl.querySelectorAll('mtext')]) {
+    const txt = collapseWs(mtext.textContent);
+    const color = (mtext.getAttribute('mathcolor') || '').toLowerCase();
+    // MathJax renders undefined/disallowed macros as red <mtext>\cmd</mtext>; KaTeX trust:false emits <mtext>\cmd</mtext>.
+    if ((color === 'red' && txt) || /^\\[A-Za-z]+$/.test(txt)) {
+      found.push(`unexpanded command: ${txt}`);
+    }
+  }
+  return found;
 }
 
 function collectMtables(mathEl) {
@@ -87,13 +141,14 @@ function extractMathElements(root, platform) {
       for (const me of merrors) {
         errors.push(collapseWs(me.getAttribute('data-mjx-error') || me.textContent));
       }
+      errors.push(...collectUnexpandedCommands(mathEl));
       const unhydrated = !mathEl && errors.length === 0;
       const isDisplay = el.classList.contains('js-display-math') || mathEl?.getAttribute('display') === 'block';
       items.push({
         el,
         display: isDisplay ? 'display' : 'inline',
         unhydrated,
-        errors: errors.filter(Boolean),
+        errors: [...new Set(errors.filter(Boolean))],
         latex: mathEl?.getAttribute('data-latex') ?? null,
         mathml: mathEl ? serializeMathNode(mathEl) : null,
         tags: mathEl ? [...collectMathTags(mathEl)].sort() : [],
@@ -107,7 +162,6 @@ function extractMathElements(root, platform) {
   // KaTeX-based renderers: vscode, vscode-webview, local-reference
   const allNodes = [...root.querySelectorAll('.katex, .katex-error')];
   for (const el of allNodes) {
-    // Skip nested .katex inside another .katex
     if (el.parentElement?.closest('.katex, .katex-error')) continue;
     if (el.classList.contains('katex-error')) {
       const isDisplay = Boolean(el.closest('.katex-display, .katex-block'));
@@ -129,12 +183,15 @@ function extractMathElements(root, platform) {
     const mathEl = el.querySelector('.katex-mathml math') || el.querySelector('math');
     const annotation = el.querySelector('annotation[encoding="application/x-tex"]');
     const merrors = mathEl ? [...mathEl.querySelectorAll('merror')] : [];
-    const errors = merrors.map((m) => collapseWs(m.textContent)).filter(Boolean);
+    const errors = [
+      ...merrors.map((m) => collapseWs(m.textContent)),
+      ...collectUnexpandedCommands(mathEl),
+    ].filter(Boolean);
     items.push({
       el,
       display: isDisplay ? 'display' : 'inline',
       unhydrated: false,
-      errors,
+      errors: [...new Set(errors)],
       latex: annotation?.textContent?.trim() ?? null,
       mathml: mathEl ? serializeMathNode(mathEl) : null,
       tags: mathEl ? [...collectMathTags(mathEl)].sort() : [],
@@ -158,6 +215,20 @@ function extractOutsideText(root, platform) {
   return collapseWs(clone.textContent);
 }
 
+function tokenMatchesText(text, token) {
+  const exactNeedle = normExact(token);
+  if (!exactNeedle) return true;
+  const exactHay = normExact(text);
+  const compactHay = exactHay.replace(/\s+/g, '');
+  const compactNeedle = exactNeedle.replace(/\s+/g, '');
+  if (exactHay.includes(exactNeedle) || compactHay.includes(compactNeedle)) return true;
+
+  // Fallback: fold only Mathematical Alphanumeric Symbols (U+1D400..U+1D7FF) without folding Greek variants.
+  const foldedHay = foldMathAlnum(text);
+  const foldedCompact = foldedHay.replace(/\s+/g, '');
+  return foldedHay.includes(exactNeedle) || foldedCompact.includes(compactNeedle);
+}
+
 export function analyzeCaseHtml(caseSpec, html, { platform }) {
   const expect = caseSpec.expect ?? { mathCount: 0 };
   if (html == null) {
@@ -172,7 +243,6 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
   const { document } = parseHTML(`<div id="__probe_root__">${html}</div>`);
   const root = document.getElementById('__probe_root__');
 
-  // Remove VS Code's injected mermaid config span if present
   for (const el of [...root.querySelectorAll('#markdown-mermaid')]) el.remove();
 
   const mathItems = extractMathElements(root, platform);
@@ -189,8 +259,7 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
   const allErrors = mathItems.flatMap((m) => m.errors);
   const renderedItems = mathItems.filter((m) => m.errors.length === 0);
   const outsideText = extractOutsideText(root, platform);
-  const combinedMathText = normSearch(renderedItems.map((m) => m.text).join(' '));
-  const compactMathText = combinedMathText.replace(/\s+/g, '');
+  const combinedMathText = renderedItems.map((m) => m.text).join(' ');
   const combinedTags = new Set(renderedItems.flatMap((m) => m.tags));
   const allMtables = renderedItems.flatMap((m) => m.mtables);
   const displayList = mathItems.map((m) => m.display);
@@ -198,7 +267,7 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
   const structuralIssues = [];
   const semanticIssues = [];
 
-  // Container checks
+  // Container checks: every rendered math node must satisfy the declared enclosing container.
   if (expect.forbiddenContainer && root.querySelector(expect.forbiddenContainer)) {
     structuralIssues.push(`unexpected <${expect.forbiddenContainer}> element created`);
   }
@@ -207,9 +276,9 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
     if (containerEls.length === 0) {
       structuralIssues.push(`expected enclosing <${expect.container}> element missing`);
     } else if (expect.mathCount > 0 && renderedItems.length > 0) {
-      const anyInside = renderedItems.some((m) => Boolean(m.el.closest(expect.container)));
-      if (!anyInside) {
-        structuralIssues.push(`rendered math is not inside <${expect.container}>`);
+      const allInside = renderedItems.every((m) => Boolean(m.el.closest(expect.container)));
+      if (!allInside) {
+        structuralIssues.push(`not all rendered math elements are inside <${expect.container}>`);
       }
     }
   }
@@ -240,7 +309,7 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
     semanticIssues.push(`expected ${expect.mathCount} math element(s), got ${mathItems.length}`);
   }
 
-  // Display mode checks (only when count matches and display specified)
+  // Display mode checks
   if (expect.display && mathItems.length === expect.display.length) {
     for (let i = 0; i < expect.display.length; i++) {
       if (displayList[i] !== expect.display[i]) {
@@ -274,35 +343,50 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
     }
   }
 
-  // Required & forbidden text tokens in MathML
+  // Required & forbidden text tokens across combined MathML
   if (expect.textContains && renderedItems.length > 0) {
     for (const token of expect.textContains) {
-      const needle = normSearch(token);
-      const compactNeedle = needle.replace(/\s+/g, '');
-      if (needle && !combinedMathText.includes(needle) && !compactMathText.includes(compactNeedle)) {
-        semanticIssues.push(`expected math token ${JSON.stringify(token)} missing from "${combinedMathText}"`);
+      if (!tokenMatchesText(combinedMathText, token)) {
+        semanticIssues.push(`expected math token ${JSON.stringify(token)} missing from "${normExact(combinedMathText)}"`);
       }
     }
   }
   if (expect.textNotContains && renderedItems.length > 0) {
     for (const token of expect.textNotContains) {
-      const needle = normSearch(token);
-      if (needle && (combinedMathText.includes(needle) || compactMathText.includes(needle.replace(/\s+/g, '')))) {
-        semanticIssues.push(`forbidden math token ${JSON.stringify(token)} found in "${combinedMathText}"`);
+      if (tokenMatchesText(combinedMathText, token)) {
+        semanticIssues.push(`forbidden math token ${JSON.stringify(token)} found in "${normExact(combinedMathText)}"`);
+      }
+    }
+  }
+
+  // Per-expression assertions for multi-formula cases (e.g. macro scoping across expressions)
+  if (expect.perMath && renderedItems.length === expect.perMath.length) {
+    for (let i = 0; i < expect.perMath.length; i++) {
+      const sub = expect.perMath[i];
+      const item = renderedItems[i];
+      for (const token of sub.textContains ?? []) {
+        if (!tokenMatchesText(item.text, token)) {
+          semanticIssues.push(`math[${i}] expected token ${JSON.stringify(token)} missing from "${normExact(item.text)}"`);
+        }
+      }
+      for (const tag of sub.mathmlTags ?? []) {
+        if (!item.tags.includes(tag)) {
+          semanticIssues.push(`math[${i}] expected MathML <${tag}> missing`);
+        }
       }
     }
   }
 
   // Surrounding prefix / suffix checks
   if (expect.prefixText) {
-    const normOutside = normSearch(outsideText);
-    if (!normOutside.includes(normSearch(expect.prefixText))) {
+    const normOutside = normExact(outsideText);
+    if (!normOutside.includes(normExact(expect.prefixText))) {
       semanticIssues.push(`expected prefix text ${JSON.stringify(expect.prefixText)} missing from "${normOutside}"`);
     }
   }
   if (expect.suffixText) {
-    const normOutside = normSearch(outsideText);
-    if (!normOutside.includes(normSearch(expect.suffixText))) {
+    const normOutside = normExact(outsideText);
+    if (!normOutside.includes(normExact(expect.suffixText))) {
       semanticIssues.push(`expected suffix text ${JSON.stringify(expect.suffixText)} missing from "${normOutside}"`);
     }
   }
@@ -322,7 +406,6 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
     status = 'literal';
     matchesExpectation = expect.mathCount === 0 && semanticIssues.length === 0;
   } else if (expect.mathCount === 0) {
-    // False positive: math rendered when none was expected
     status = 'rendered';
     matchesExpectation = false;
   } else if (semanticIssues.length > 0) {
@@ -341,8 +424,8 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
   };
   if (allErrors.length > 0) record.errors = allErrors;
   if (allMtables.length > 0) record.mtables = allMtables;
-  if (renderedItems.length > 0) {
-    record.mathml = renderedItems.map((m) => m.mathml);
+  if (mathItems.some((m) => m.mathml != null)) {
+    record.mathml = mathItems.map((m) => m.mathml);
   }
   if (reasons.length > 0) record.reasons = reasons;
 
@@ -351,13 +434,12 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
 
 /**
  * Slice a full rendered document containing PROBE_BEGIN / PROBE_END and PROBE_CANARY_START / PROBE_CANARY_END
- * paragraphs into a map of id -> inner HTML string, plus optional footnote lookup.
+ * paragraphs into a map of id -> inner HTML string, plus footnote index.
  */
 export function sliceRenderedDocument(fullHtml) {
   const { document } = parseHTML(`<div id="__doc__">${fullHtml}</div>`);
   const docRoot = document.getElementById('__doc__');
 
-  // Index footnotes if present (GitHub uses id="user-content-fn-<id>", markdown-it-footnote uses id="fn<n>")
   const footnotesById = new Map();
   for (const li of [...docRoot.querySelectorAll('section.footnotes li, .footnotes li')]) {
     const id = (li.getAttribute('id') || '').replace(/^user-content-/, '');
@@ -367,7 +449,7 @@ export function sliceRenderedDocument(fullHtml) {
   const sections = new Map();
   const canaries = new Map();
 
-  let currentKind = null; // 'case' | 'canary'
+  let currentKind = null;
   let currentId = null;
   let buffer = [];
 
@@ -411,7 +493,6 @@ export function sliceRenderedDocument(fullHtml) {
     }
   }
 
-  // If an unclosed block construct (like unclosed $$) swallowed PROBE_END, flush remaining buffer
   if (currentKind === 'case' && currentId && !sections.has(currentId)) {
     sections.set(currentId, buffer.join('\n'));
   }
@@ -419,7 +500,29 @@ export function sliceRenderedDocument(fullHtml) {
   return { sections, canaries, footnotesById };
 }
 
-export function verifyFileCanaries(canaries, fileKey, platform) {
+export function resolveFootnoteHtml(caseHtml, footnoteId, footnotesById) {
+  // 1. Resolve via footnote reference link href in the rendered case HTML (handles GitHub hash suffixes).
+  const { document } = parseHTML(`<div>${caseHtml}</div>`);
+  for (const a of [...document.querySelectorAll('a[href]')]) {
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('#')) {
+      const targetKey = href.slice(1).replace(/^user-content-/, '').toLowerCase();
+      if (footnotesById.has(targetKey)) {
+        return footnotesById.get(targetKey);
+      }
+    }
+  }
+  // 2. Fallback: exact or prefix match on fn-<footnoteId> (handles suffixes like fn-<id>-<hash>).
+  const exact = `fn-${footnoteId}`.toLowerCase();
+  if (footnotesById.has(exact)) return footnotesById.get(exact);
+  const prefix = `${exact}-`;
+  for (const [key, html] of footnotesById) {
+    if (key.startsWith(prefix)) return html;
+  }
+  return null;
+}
+
+export function verifyFileCanaries(canaries, fileKey, platform, { requireBottomCanary = true } = {}) {
   const failures = [];
   const topPos = canaries.get(`${fileKey}.top.pos`);
   const topNeg = canaries.get(`${fileKey}.top.neg`);
@@ -443,14 +546,18 @@ export function verifyFileCanaries(canaries, fileKey, platform) {
     failures.push(`top negative canary failed (${negCheck.status}: ${(negCheck.reasons ?? []).join('; ')})`);
   }
 
-  if (bottomPos !== undefined) {
-    const botCheck = analyzeCaseHtml(
-      { id: `${fileKey}.bottom.pos`, expect: { mathCount: 1, display: ['inline'], mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] } },
-      bottomPos,
-      { platform },
-    );
-    if (!botCheck.matchesExpectation) {
-      failures.push(`bottom positive canary failed — possible bleed-through (${botCheck.status}: ${(botCheck.reasons ?? []).join('; ')})`);
+  if (requireBottomCanary) {
+    if (bottomPos === undefined) {
+      failures.push('bottom positive canary missing — possible truncation or bleed-through');
+    } else {
+      const botCheck = analyzeCaseHtml(
+        { id: `${fileKey}.bottom.pos`, expect: { mathCount: 1, display: ['inline'], mathmlTags: ['msup'], textContains: ['x', '2', 'τ'] } },
+        bottomPos,
+        { platform },
+      );
+      if (!botCheck.matchesExpectation) {
+        failures.push(`bottom positive canary failed — possible bleed-through (${botCheck.status}: ${(botCheck.reasons ?? []).join('; ')})`);
+      }
     }
   }
 

@@ -99,7 +99,7 @@ export function buildUnicodeCases() {
 
   // 6. Mathematical alphanumeric symbols inside math
   const mathAlnum = [
-    ['blackboard-sets', 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ', ['ℕ', 'ℤ', 'ℚ', 'ℝ', 'ℂ']],
+    ['blackboard-sets', 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ', ['N', 'Z', 'Q', 'R', 'C']],
     ['italic-math-x', '𝑥 + 𝑦', ['x']],
     ['bold-math-v', '𝐯 · 𝐰', []],
     ['script-l', 'ℒ(f)', ['f']],

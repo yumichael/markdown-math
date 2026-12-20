@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
-import { analyzeCaseHtml, sliceRenderedDocument, verifyFileCanaries } from '../analyze.mjs';
+import { analyzeCaseHtml, resolveFootnoteHtml, sliceRenderedDocument, verifyFileCanaries } from '../analyze.mjs';
 
 async function loadAndHydratePage(page, url) {
   let lastError;
@@ -15,7 +15,6 @@ async function loadAndHydratePage(page, url) {
       }
       await page.waitForSelector('article.markdown-body', { timeout: 25000 });
 
-      // Scroll through the document to ensure any lazy math-renderer elements hydrate.
       await page.evaluate(async () => {
         const step = Math.max(500, Math.floor(window.innerHeight * 0.8));
         for (let y = 0; y <= document.body.scrollHeight; y += step) {
@@ -25,7 +24,6 @@ async function loadAndHydratePage(page, url) {
         window.scrollTo(0, 0);
       });
 
-      // Wait until every <math-renderer> inside article.markdown-body either contains <math> or .flash-error.
       await page.waitForFunction(() => {
         const renderers = [...document.querySelectorAll('article.markdown-body math-renderer')];
         if (renderers.length === 0) return true;
@@ -55,19 +53,6 @@ export async function runGitHub(manifest, {
   onlyFiles = null,
 } = {}) {
   const t0 = Date.now();
-  const browser = await chromium.launch({ headless: true });
-  const browserVersion = browser.version();
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  const page = await context.newPage();
-
-  const mathRendererAssets = new Set();
-  page.on('response', (res) => {
-    const u = res.url();
-    if (u.includes('math-renderer') && u.endsWith('.js')) {
-      mathRendererAssets.add(u);
-    }
-  });
-
   const casesByFile = new Map();
   for (const c of manifest.cases) {
     if (onlyFiles && !onlyFiles.includes(c.file)) continue;
@@ -80,17 +65,36 @@ export async function runGitHub(manifest, {
   const infraErrors = [];
   const fileUrls = {};
   const screenshots = {};
+  const mathRendererAssets = new Set();
+
+  let browser = null;
+  let browserVersion = null;
 
   try {
+    browser = await chromium.launch({ headless: true });
+    browserVersion = browser.version();
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+
+    page.on('response', (res) => {
+      const u = res.url();
+      if (u.includes('math-renderer') && u.endsWith('.js')) {
+        mathRendererAssets.add(u);
+      }
+    });
+
     for (const [file, fileCases] of casesByFile) {
       const fileKey = file.replace(/\.md$/, '');
+      const isIsolated = fileCases.some((c) => Boolean(c.isolatedFile));
       const url = `https://github.com/${repo}/blob/${ref}/probes/generated/${file}`;
       fileUrls[file] = url;
 
       try {
         const { bodyHtml } = await loadAndHydratePage(page, url);
         const { sections, canaries, footnotesById } = sliceRenderedDocument(bodyHtml);
-        const canaryFailures = verifyFileCanaries(canaries, fileKey, 'github');
+        const canaryFailures = verifyFileCanaries(canaries, fileKey, 'github', {
+          requireBottomCanary: !isIsolated,
+        });
 
         if (canaryFailures.length > 0) {
           const msg = `${file}: canary failure — ${canaryFailures.join('; ')}`;
@@ -116,9 +120,20 @@ export async function runGitHub(manifest, {
         for (const c of fileCases) {
           let html = sections.get(c.id) ?? null;
           if (html != null && c.expect?.footnoteId) {
-            const fnKey = `fn-${c.expect.footnoteId}`.toLowerCase();
-            const fnHtml = footnotesById.get(fnKey);
-            if (fnHtml) html = `${html}\n<section class="footnotes"><ol>${fnHtml}</ol></section>`;
+            const fnHtml = resolveFootnoteHtml(html, c.expect.footnoteId, footnotesById);
+            if (!fnHtml) {
+              const msg = `footnote definition for ${c.expect.footnoteId} not found in rendered document`;
+              infraErrors.push(`${c.id}: ${msg}`);
+              rawHtml[c.id] = html;
+              results[c.id] = {
+                status: 'infra-error',
+                matchesExpectation: false,
+                mathCount: 0,
+                reasons: [msg],
+              };
+              continue;
+            }
+            html = `${html}\n<section class="footnotes"><ol>${fnHtml}</ol></section>`;
           }
           rawHtml[c.id] = html;
           results[c.id] = analyzeCaseHtml(c, html, { platform: 'github' });
@@ -142,8 +157,23 @@ export async function runGitHub(manifest, {
         }
       }
     }
+  } catch (error) {
+    const msg = `GitHub Playwright initialization failed: ${error.message}`;
+    infraErrors.push(msg);
+    for (const fileCases of casesByFile.values()) {
+      for (const c of fileCases) {
+        if (!results[c.id]) {
+          results[c.id] = {
+            status: 'infra-error',
+            matchesExpectation: false,
+            mathCount: 0,
+            reasons: [msg],
+          };
+        }
+      }
+    }
   } finally {
-    await browser.close();
+    if (browser) await browser.close().catch(() => {});
   }
 
   return {

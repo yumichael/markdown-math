@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { computeInfraFingerprint } from '../src/diff.mjs';
 
 const { values } = parseArgs({
   options: {
@@ -129,24 +130,26 @@ const compatBody = [
   '_Automated probe runs never modify `GUIDE.md` or `src/math-policy.mjs`._',
 ].join('\n');
 
-await handleRollingIssue({
-  label: 'probe-monitor',
-  color: '0e8a16',
-  description: 'Automated rendering compatibility monitor findings',
-  title: 'Rendering compatibility probe changes detected',
-  markerKey: 'probe-fingerprint',
-  fingerprint: report.fingerprint ?? 'none',
-  body: compatBody,
-  hasAlert: report.meaningfulCount > 0,
-});
+if (report.meaningfulCount > 0 || report.infraErrorCount === 0) {
+  await handleRollingIssue({
+    label: 'probe-monitor',
+    color: '0e8a16',
+    description: 'Automated rendering compatibility monitor findings',
+    title: 'Rendering compatibility probe changes detected',
+    markerKey: 'probe-fingerprint',
+    fingerprint: report.fingerprint ?? 'none',
+    body: compatBody,
+    hasAlert: report.meaningfulCount > 0,
+  });
+} else {
+  console.log('Skipping probe-monitor resolution check because run had infrastructure errors.');
+}
 
 if (report.infraErrorCount > 0 || !values['dry-run']) {
   const infraLines = report.diffs
     .filter((d) => d.infraErrors.length > 0)
     .map((d) => `### ${d.platform}\n\n${d.infraErrors.map((e) => `- ${e}`).join('\n')}`);
-  const infraFingerprint = report.infraErrorCount > 0
-    ? `infra-${report.diffs.map((d) => `${d.platform}-${d.infraErrors.length}`).join('-')}`
-    : 'none';
+  const infraFingerprint = computeInfraFingerprint(report.diffs) ?? 'none';
   await handleRollingIssue({
     label: 'probe-infra',
     color: 'd93f0b',
