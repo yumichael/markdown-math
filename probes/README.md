@@ -57,6 +57,12 @@ After editing `probes/spec/`, regenerate the manifest and public Markdown files:
 ./probes/build.mjs
 ```
 
+## Updating the policy and probes
+
+Keep [probes/spec/](spec/index.mjs) and the generated [probes/cases.json](cases.json) as the machine-readable probe catalog, with checker policy expectations attached to policy-governed cases and checker-only tests in [tests/fixtures/math-cases.json](../tests/fixtures/math-cases.json). Platform observations live separately under `probes/baselines/` and distinguish observed rendering behavior from writing conventions, regression cases, and local syntax failures.
+
+To test a new command, syntax collision, or Markdown context, add a minimal case in `probes/spec/`, regenerate `probes/cases.json` and `probes/generated/` with `./probes/build.mjs`, and verify it with the monitor against latest stable VS Code and GitHub’s public rendered file view at a fixed commit. Inspect mathematical structure and meaning as well as visual output where relevant, review `./monitor/bin/audit-policy.mjs` before changing [GUIDE.md](../GUIDE.md) or [src/math-policy.mjs](../src/math-policy.mjs), and run `npm test` after updating the checker, specs, fixtures, or renderer dependencies. Automated rendering monitors stay isolated in `monitor/` and outside pre-commit and fast PR CI.
+
 ## Monthly workflow and inactive-repository scheduling
 
 [.github/workflows/probe-monitor.yml](../.github/workflows/probe-monitor.yml) runs on an off-peak monthly schedule (`17 7 3 * *`) and supports manual `workflow_dispatch`. It writes a Markdown summary to `$GITHUB_STEP_SUMMARY`, uploads `monitor/out` (including HTML snippets and screenshots for changed or failed cases) as a workflow artifact, and manages two separate rolling issues via `monitor/bin/notify-issue.mjs`:

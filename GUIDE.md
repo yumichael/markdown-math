@@ -1,45 +1,41 @@
 # Writing mathematics in Markdown
 
-Use this policy for mathematical Markdown intended to render in both supported views. It targets GitHub’s rendered file view and VS Code’s built-in Markdown preview with `markdown.math.enabled` enabled. Notebook renderers and third-party preview extensions need their own checks.
+Use this guide for mathematical Markdown intended to render cleanly in both GitHub’s rendered file view and VS Code’s built-in Markdown preview (with `markdown.math.enabled` enabled). Notebook renderers and third-party preview extensions need their own checks.
 
-## Writing rules
+## Compatibility rules
 
-Write inline mathematics with `$...$`, including in ordinary prose, list items, table cells, blockquotes, and bold or strikethrough text. Keep each expression on one source line, with no whitespace immediately inside the delimiters, and avoid empty delimiters. Use LaTeX for mathematical notation in prose, such as $M=2^m$ and $\nu_2(q)$.
+These rules prevent syntax that fails to render, stays literal, or renders differently between GitHub and VS Code.
 
-An opening `$` must follow start-of-line, whitespace, or `(`. Preserve a semantically meaningful hyphen and insert a space after it: write `pre- $k$` rather than `pre-$k$`. Leave whitespace or punctuation between a closing `$` and a following letter, digit, or underscore: write `values of $M$` rather than `$M$s`, and separate consecutive expressions as `$x$ $y$` rather than `$x$$y$`. A hyphen after a closing delimiter, as in `$M$-selection`, works in both renderers. Escape standalone currency dollar signs as `\$`, and wrap literal `$...$` math syntax in inline code spans because GitHub renders paired `\$x^2\$` as math.
+- **Delimiters and spacing:** Write inline math with `$...$` and display math with `$$...$$`, not `\(...\)`, `\[...\]`, or nested `$` inside math (such as `$\text{if $x>0$}$`). Keep each inline expression on one source line (wrapped lines starting with block markers such as `+ ` or `- ` break parsing on both platforms), and do not put a leading space or tab immediately after an opening `$`. Before an opening `$`, use start-of-line, whitespace, `(`, or bold/strikethrough delimiters (`**`, `__`, `~~`); preserve a semantically meaningful hyphen by adding a space after it (`pre- $k$`, not `pre-$k$`). Leave whitespace or punctuation between a closing `$` and a following letter, digit, or underscore (`values of $M$`, not `$M$s`; `$M$-selection` works in both renderers). Separate consecutive expressions with whitespace (`$x$ $y$`, not `$x$$y$` or `$x$,$y$`), and avoid an escaped backslash immediately before an opening `$` (`\\$x^2$`).
+- **Display boundaries:** Place display `$$...$$` blocks as standalone blocks (at top level or inside blockquotes and GitHub admonitions), separated from surrounding prose by blank lines before and after. Do not embed `$$...$$` inline inside a paragraph, list item, or table cell, where GitHub renders it as inline math while VS Code renders it as display. Do not put blank lines inside a display block, and avoid formula lines starting with `=`, `---`, list markers (`- `, `* `, `+ `), `>`, or `# ` because Markdown parses them as block syntax.
+- **Supported and unsupported contexts:** Inline math works in ordinary prose, list items, table cells, blockquotes, GitHub admonitions, and bold or strikethrough text. Keep all math outside italic spans (`*...*`, `_..._`), Markdown link labels, footnotes, inline HTML tags, and raw HTML blocks (such as `<details>`, `<table>`, and `<div>`). Keep display `$$` blocks outside lists as well.
+- **Tables:** Never put a raw pipe `|` inside table math; use `\lvert`, `\rvert`, or `\mid` instead.
+- **Row breaks and Markdown collisions:** In multiline display environments inside `$$...$$`, place `\\` row breaks at the end of a source line. Avoid `\\` inside inline math, mid-line `\\` (including optional spacing such as `\\[4pt]`), and `\\\\`; rewrite inline cases or use `(x,y)^{\mathsf T}` for compact vectors. Avoid GitHub-stripped Markdown backslash escapes inside math (`\{`, `\}`, `\%`, `\$`, `\&`, `\#`, `\_`); use `\lbrace` and `\rbrace` for braces. Avoid backticks, raw `~` (use `\sim`, `\tilde`, or `\,`), tight `*` pairs or `**`, emphasis-flanking `*` across multiple inline formulas in one paragraph (such as `$a^*$ and $b^*$`; spaced `$a * b$ and $c * d$` is safe), HTML-tag lookalikes (`<...>`), HTML entities (`&amp;`, `&lt;`), Markdown links, and bare URLs inside math.
+- **Commands and environments:** Use `\mathrm{ord}` instead of `\operatorname{ord}`. Avoid commands, macros, and environments rejected by either renderer, including `\bm`, `\phantom`, `\hphantom`, `\vphantom`, `\newcommand`, `\renewcommand`, `\def`, `\gdef`, `\DeclareMathOperator`, `\label`, `\ref`, `\eqref` (`\tag` works in both), `\ce`, `multline*`, `\slashed`, `\htmlClass`, `\htmlStyle`, `\href`, `\url`, and `\includegraphics`.
+- **Literal dollar signs and non-math prose:** Escape currency amounts as `\$` (for example, `\$5` or `\$5 to \$10`, where a following digit prevents closing a math span). Wrap literal `$...$` math syntax, shell variables or command substitutions (`$HOME`, `${VAR}`, `$(cmd)`), and bare `$` symbols in inline code spans; GitHub unescapes `\$` before scanning for math (so paired `\$x^2\$`, mixed `\$x$`, and paired `\$(a) and \$(b)` still render as math), and multiple bare `$` signs on one line can pair as math in one or both renderers.
 
-Use plain text or Unicode notation in headings for predictable anchors and navigation.
+## Style conventions
 
-Keep math outside italic spans, Markdown link labels, footnotes, inline HTML tags, and raw HTML blocks such as `<details>`. In tables, use `\lvert`, `\rvert`, or `\mid` instead of a raw or Markdown-escaped pipe inside an equation. For example:
+These conventions render on both platforms and keep source Markdown uniform, readable, and predictable to navigate.
+
+- Use LaTeX for mathematical notation in prose, such as $M=2^m$ and $\nu_2(q)$.
+- Use plain text or Unicode notation in headings for predictable anchors and outline navigation.
+- Keep inline expressions nonempty and without trailing or Unicode whitespace immediately inside the delimiters; avoid empty `$$` tokens in prose.
+- Put unindented `$$` delimiters on their own lines (or a bare `> $$` delimiter line inside blockquotes) rather than same-line `$$x^2$$` or fenced `math` blocks; reserve code spans and code fences for source examples and actual code.
+- Use plain `$...$` rather than GitHub’s `` $`...`$ `` syntax, and prefer `\lvert`, `\rvert`, or `\mid` over Markdown-escaped `\|` inside table math to avoid ambiguity with LaTeX norms.
+
+For example, in tables and display blocks:
 
 | Quantity         | Condition |
 | ---------------- | --------- |
 | $\lvert x\rvert$ | $a\mid b$ |
 
-Place display equations at the top level, separated from surrounding prose by blank lines before and after. Put unindented `$$` delimiters on their own lines, without blank lines inside the formula, and avoid lines starting with `=`, `---`, `- `, `> `, or `# ` inside display math because Markdown parses them as block syntax. Move displays outside lists, blockquotes, footnotes, and HTML blocks.
-
 $$
 H(z)=\widetilde G\!\left((z-N)^2\right).
 $$
 
-In multiline display environments inside `$$...$$`, place `\\` row breaks at the end of a source line. Avoid `\\` inside inline math, mid-line `\\` (including optional spacing such as `\\[4pt]`), and `\\\\`; rewrite inline cases or use `(x,y)^{\mathsf T}` for compact vectors. Avoid GitHub-stripped backslash escapes inside math (`\{`, `\}`, `\%`, `\$`, `\&`, `\#`, `\_`); use `\lbrace` and `\rbrace` for braces. Avoid backticks, raw `~`, tight `*` or `**`, unpaired `*` across multiple inline formulas in one paragraph, HTML tag lookalikes (`<...>`), Markdown links, and bare URLs inside math. Use `\mathrm{ord}` instead of `\operatorname{ord}`, and avoid commands or macros rejected by either renderer (such as `\bm`, `\phantom`, `\newcommand`, `\def`, `\DeclareMathOperator`, `\slashed`, `\htmlClass`, `\htmlStyle`, `\href`, `\url`, and `\includegraphics`).
+## Scope and references
 
-Use dollar delimiters rather than `\(...\)`, `\[...\]`, or GitHub’s `` $`...`$ `` syntax. Reserve code spans and code fences for source examples and actual code; write ordinary equations as display math rather than fenced `math` blocks.
+These rules reflect bounded observations against GitHub’s public rendered file view and VS Code’s built-in Markdown preview, not an exhaustive LaTeX specification. A successful local KaTeX render does not guarantee GitHub compatibility, and automated checking does not establish mathematical correctness.
 
-## What the compatibility evidence establishes
-
-The [probe catalog](probes/cases.json), generated Markdown probes under `probes/generated/`, and committed platform baselines under `probes/baselines/` record automated rendering observations against GitHub’s public rendered file view, latest stable VS Code (`markdown.api.render` and a live Preview Webview smoke test), and the repository’s pinned local reference.
-
-Inline math rendered in prose, headings, table headers and cells, lists, blockquotes, and bold or strikethrough text. Italic spans, Markdown link labels, footnotes, inline HTML, and displays nested inside lists or `<details>` failed or stayed literal on at least one platform. GitHub also rejected opening `$` attached to preceding characters other than whitespace or `(`, stripped GFM backslash escapes (`\{`, `\}`, `\%`, `\$`, `\&`, `\#`, `\_`) inside math, altered inline or mid-line `\\` row breaks while rendering end-of-line `\\` inside multiline `$$...$$` environments, rendered paired `\$...\$` as math, and rejected commands such as `\operatorname`, `\bm`, and `\phantom`. Raw pipes broke table cells in both parsers, and tight display blocks or block-trigger lines inside `$$...$$` broke parsing.
-
-These are bounded observations, not an exhaustive LaTeX support specification. Consult the official [GitHub math documentation](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions), [VS Code math documentation](https://code.visualstudio.com/docs/languages/markdown#_math-formula-rendering), and [VS Code math plugin](https://github.com/microsoft/vscode-markdown-it-katex) when extending the supported subset. A successful local KaTeX render does not establish GitHub compatibility.
-
-## Validation
-
-Use the [checker](README.md#usage) for the known compatibility rules, optionally with local KaTeX syntax validation. Consult the table of diagnostics in the README for their meanings. The checker is not an exhaustive test of platform compatibility or mathematical correctness.
-
-## Tracking the boundary
-
-Keep [probes/spec/](probes/spec/index.mjs) and the generated [probes/cases.json](probes/cases.json) as the machine-readable probe catalog, with checker policy expectations attached to policy-governed cases and checker-only tests in [tests/fixtures/math-cases.json](tests/fixtures/math-cases.json). Platform observations live separately under `probes/baselines/` and distinguish observed rendering behavior from writing conventions, regression cases, and local syntax failures. Run `npm test` after changing the checker, specs, fixtures, or renderer dependencies.
-
-For a new command or Markdown context, add a minimal case in `probes/spec/`, regenerate `probes/cases.json` and `probes/generated/` via `./probes/build.mjs`, and verify it with the automated monitor ([probes/README.md](probes/README.md)) against latest stable VS Code and GitHub’s public rendered file view at a fixed commit. Inspect mathematical structure and meaning as well as visual output where relevant, and review the policy-vs-reality audit before updating the guide or checker rules. Automated rendering monitors stay isolated in `monitor/` and outside pre-commit and fast PR CI.
+For platform-specific syntax and command support, consult the [GitHub math documentation](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions), [VS Code math documentation](https://code.visualstudio.com/docs/languages/markdown#_math-formula-rendering), and [VS Code math plugin](https://github.com/microsoft/vscode-markdown-it-katex). To check most of these rules automatically (including local KaTeX validation with `--render`), see the [checker usage and diagnostics](README.md#usage).

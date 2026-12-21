@@ -101,9 +101,13 @@ test('covers expanded compatibility rules cleanly without false positives on saf
   assert.deepEqual(checkMath('<!-- <details> -->\n\n$$\nx^2\n$$\n'), []);
   assert.deepEqual(checkMath('<span>Costs $5 to $10.</span>'), []);
   assert.deepEqual(checkMath('Compare $a * b$ and $c * d$.'), []);
+  assert.deepEqual(checkMath('> Formula:\n>\n> $$\n> x^2 + \\tau\n> $$\n'), []);
+  assert.deepEqual(checkMath('> [!WARNING]\n>\n> $$\n> x^2 + \\tau\n> $$\n'), []);
 
   // Newly caught compatibility failures
   const ruleSet = (src) => [...new Set(checkMath(src, { render: false }).map((i) => i.rule))].sort();
+  assert.deepEqual(ruleSet('> Formula:\n> $$\n> x^2\n> $$'), ['display-boundaries']);
+  assert.deepEqual(ruleSet('> $$x^2$$'), ['display-style']);
   assert.deepEqual(ruleSet('Pair: $x$$y$.'), ['delimiters']);
   assert.deepEqual(ruleSet("word'$H$."), ['delimiter-adjacency']);
   assert.deepEqual(ruleSet('[word](https://example.com)$x$'), ['delimiter-adjacency']);
