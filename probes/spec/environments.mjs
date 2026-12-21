@@ -14,7 +14,7 @@ export function buildEnvironmentsCases() {
       title: `${env} 2x2 on single line with \\\\`,
       source: `$$\n\\begin{${env}}a&b\\\\c&d\\end{${env}}\n$$`,
       expect: displayMathExpect({ mtable: { rows: 2, cols: 2 }, textContains: ['a', 'b', 'c', 'd'] }),
-      policy: env === 'pmatrix' ? { kind: 'observed', rules: ['MATH004'] } : { kind: 'observed', rules: ['MATH004'] },
+      policy: { kind: 'observed', rules: ['markdown-collision'] },
     });
     add({
       id: `env.${env.toLowerCase()}.${env === 'Bmatrix' ? 'upper-' : env === 'Vmatrix' ? 'upper-' : ''}2x2-multiline`,
@@ -30,7 +30,7 @@ export function buildEnvironmentsCases() {
     title: 'Column pmatrix 2x1 with \\\\',
     source: '$$\n\\begin{pmatrix}a\\\\b\\end{pmatrix}\n$$',
     expect: displayMathExpect({ mtable: { rows: 2, cols: 1 }, textContains: ['a', 'b'] }),
-    policy: { kind: 'observed', rules: ['MATH004'] },
+    policy: { kind: 'observed', rules: ['markdown-collision'] },
   });
 
   // 3x3 matrix
@@ -91,7 +91,7 @@ export function buildEnvironmentsCases() {
     title: 'aligned 2-row equation on single line with \\\\',
     source: '$$\n\\begin{aligned}a+b&=c\\\\d+e&=f\\end{aligned}\n$$',
     expect: displayMathExpect({ mtable: { rows: 2, cols: 2 }, textContains: ['a', 'b', 'c', 'd', 'e', 'f'] }),
-    policy: { kind: 'observed', rules: ['MATH004'] },
+    policy: { kind: 'observed', rules: ['markdown-collision'] },
   });
   add({
     id: 'env.aligned.multiline-double-bslash',

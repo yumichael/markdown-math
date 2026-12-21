@@ -72,14 +72,14 @@ export function buildCommandsCases() {
     title: 'AMS operatorname command',
     source: '$\\operatorname{ord}(x)$',
     expect: inlineMathExpect({ textContains: ['ord', 'x'] }),
-    policy: { kind: 'observed', rules: ['MATH003'] },
+    policy: { kind: 'observed', rules: ['unsupported-command'] },
   });
   add({
     id: 'cmd.op.operatorname-star',
     title: 'Starred operatorname* with limits',
     source: '$\\operatorname*{arg\\,max}_{x} f(x)$',
     expect: inlineMathExpect({ textContains: ['arg', 'max', 'f'] }),
-    policy: { kind: 'observed', rules: ['MATH003'] },
+    policy: { kind: 'observed', rules: ['unsupported-command'] },
   });
   add({
     id: 'cmd.op.mathrm-ord',

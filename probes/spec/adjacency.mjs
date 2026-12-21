@@ -22,7 +22,7 @@ export function buildAdjacencyCases() {
       title: `${label} prefix in prose`,
       source: `word${ch}$H$`,
       expect: inlineMathExpect({ textContains: ['H'], prefixText: `word${ch}` }),
-      policy: { kind: 'observed', rules: ['MATH002'] },
+      policy: { kind: 'observed', rules: ['delimiter-adjacency'] },
     });
     add({
       id: `adj.hyphen.suffix.${slug}`,
@@ -36,7 +36,7 @@ export function buildAdjacencyCases() {
       title: `${label} on both sides in prose`,
       source: `pre${ch}$H$${ch}post`,
       expect: inlineMathExpect({ textContains: ['H'], prefixText: `pre${ch}`, suffixText: `${ch}post` }),
-      policy: slug === 'ascii' ? { kind: 'observed', rules: ['MATH002'] } : { kind: 'observed', rules: ['MATH002'] },
+      policy: { kind: 'observed', rules: ['delimiter-adjacency'] },
     });
     add({
       id: `adj.hyphen.heading-prefix.${slug}`,
@@ -95,21 +95,21 @@ export function buildAdjacencyCases() {
       title: `${label} immediately before opening dollar`,
       source: `pre${ch}$H$`,
       expect: inlineMathExpect({ textContains: ['H'] }),
-      policy: { kind: 'regression', rules: ['MATH002'] },
+      policy: { kind: 'regression', rules: ['delimiter-adjacency'] },
     });
     add({
       id: `adj.word.suffix.${slug}`,
       title: `${label} immediately after closing dollar`,
       source: `$H$${ch}post`,
       expect: inlineMathExpect({ textContains: ['H'] }),
-      policy: { kind: 'regression', rules: ['MATH002'] },
+      policy: { kind: 'regression', rules: ['delimiter-adjacency'] },
     });
     add({
       id: `adj.word.both.${slug}`,
       title: `${label} immediately on both sides`,
       source: `${ch}$H$${ch}`,
       expect: inlineMathExpect({ textContains: ['H'] }),
-      policy: { kind: 'regression', rules: ['MATH002'] },
+      policy: { kind: 'regression', rules: ['delimiter-adjacency'] },
     });
   }
   add({
@@ -117,14 +117,14 @@ export function buildAdjacencyCases() {
     title: 'Plural s suffix directly after closing dollar',
     source: '$M$s',
     expect: inlineMathExpect({ textContains: ['M'] }),
-    policy: { kind: 'regression', rules: ['MATH002'] },
+    policy: { kind: 'regression', rules: ['delimiter-adjacency'] },
   });
   add({
     id: 'adj.word.touching-words',
     title: 'ASCII words touching both sides',
     source: 'word$H$word',
     expect: inlineMathExpect({ textContains: ['H'] }),
-    policy: { kind: 'regression', rules: ['MATH002'] },
+    policy: { kind: 'regression', rules: ['delimiter-adjacency'] },
   });
 
   // 3. Apostrophes & quotation marks

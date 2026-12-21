@@ -16,7 +16,7 @@ export function buildContextsCases() {
         container: `h${level}`,
         textContains: level === 2 ? ['H'] : ['x', '2', 'α'],
       }),
-      policy: level === 2 ? { kind: 'convention', rules: ['MATH009'] } : undefined,
+      policy: level === 2 ? { kind: 'convention', rules: ['plain-heading'] } : undefined,
     });
   }
   add({
@@ -63,14 +63,14 @@ export function buildContextsCases() {
     title: 'Inline math inside asterisk italic span',
     source: '*Take $x^2$.*',
     expect: inlineMathExpect({ container: 'em', mathmlTags: ['msup'], textContains: ['x', '2'] }),
-    policy: { kind: 'observed', rules: ['MATH006'] },
+    policy: { kind: 'observed', rules: ['unsupported-context'] },
   });
   add({
     id: 'ctx.italic.underscore',
     title: 'Inline math inside underscore italic span',
     source: '_Take $x^2$._',
     expect: inlineMathExpect({ container: 'em', mathmlTags: ['msup'], textContains: ['x', '2'] }),
-    policy: { kind: 'regression', rules: ['MATH006'] },
+    policy: { kind: 'regression', rules: ['unsupported-context'] },
   });
   add({
     id: 'ctx.italic.math-only',
@@ -135,7 +135,7 @@ export function buildContextsCases() {
     title: 'Display math indented inside list item',
     source: '- Item\n\n  $$\n  x^2\n  $$',
     expect: displayMathExpect({ container: 'li', mathmlTags: ['msup'], textContains: ['x', '2'] }),
-    policy: { kind: 'observed', rules: ['MATH007'] },
+    policy: { kind: 'observed', rules: ['unsupported-context'] },
   });
   add({
     id: 'ctx.list.display-indented-4',
@@ -148,7 +148,7 @@ export function buildContextsCases() {
     title: 'Single-line display math inside list item',
     source: '- Item $$x^2 + \\tau$$',
     expect: displayMathExpect({ container: 'li', textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'observed', rules: ['display-boundaries'] },
   });
 
   // Blockquotes & GitHub admonitions
@@ -170,14 +170,14 @@ export function buildContextsCases() {
     title: 'Display math inside blockquote',
     source: '> Formula:\n>\n> $$\n> x^2 + \\tau\n> $$',
     expect: displayMathExpect({ container: 'blockquote', textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'ctx.blockquote.display-same-line',
     title: 'Single-line display math inside blockquote',
     source: '> $$x^2 + \\tau$$',
     expect: displayMathExpect({ container: 'blockquote', textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
   add({
     id: 'ctx.admonition.note-inline',
@@ -190,7 +190,7 @@ export function buildContextsCases() {
     title: 'Display math in GitHub WARNING admonition',
     source: '> [!WARNING]\n>\n> $$\n> x^2 + \\tau\n> $$',
     expect: displayMathExpect({ textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'convention', rules: ['display-style'] },
   });
 
   // Tables
@@ -219,7 +219,7 @@ export function buildContextsCases() {
     title: 'Double-dollar math inside table cell',
     source: '| Cell |\n| --- |\n| $$x^2$$ |',
     expect: displayMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['x', '2'] }),
-    policy: { kind: 'convention', rules: ['MATH007'] },
+    policy: { kind: 'observed', rules: ['display-boundaries'] },
   });
 
   // Links & images

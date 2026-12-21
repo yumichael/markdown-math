@@ -3,15 +3,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const CONVENTION_RULES = new Set(['MATH009']);
-
 function readJsonIfExists(path) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null;
 }
 
 export async function runPolicyAudit({ repoRoot }) {
   const manifest = JSON.parse(readFileSync(join(repoRoot, 'probes', 'cases.json'), 'utf8'));
-  const { checkMath } = await import(pathToFileURL(join(repoRoot, 'src', 'math-policy.mjs')).href);
+  const { checkMath, RULES } = await import(pathToFileURL(join(repoRoot, 'src', 'math-policy.mjs')).href);
 
   const github = readJsonIfExists(join(repoRoot, 'probes', 'baselines', 'github.json'));
   const vscode = readJsonIfExists(join(repoRoot, 'probes', 'baselines', 'vscode.json'));
@@ -52,10 +50,10 @@ export async function runPolicyAudit({ repoRoot }) {
     }
 
     const isExplicitConvention = c.policy?.kind === 'convention';
-    const hasCompatRule = rules.some((r) => !CONVENTION_RULES.has(r));
+    const compatRules = rules.filter((r) => RULES[r]?.kind === 'compat');
     if (
       !isExplicitConvention &&
-      hasCompatRule &&
+      compatRules.length > 0 &&
       gh?.matchesExpectation === true &&
       vs?.matchesExpectation === true
     ) {
@@ -63,7 +61,7 @@ export async function runPolicyAudit({ repoRoot }) {
         id: c.id,
         suite: c.suite,
         title: c.title,
-        rules,
+        rules: compatRules,
         policyKind: c.policy?.kind ?? null,
       });
     }

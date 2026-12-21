@@ -145,6 +145,7 @@ export function buildFalsePositivesCases() {
     title: 'Raw HTML code tag containing dollar math',
     source: 'Literal <code>$x^2$</code> tag.',
     expect: nonMathExpect({ container: 'code' }),
+    policy: { kind: 'regression', rules: [] },
   });
   add({
     id: 'fp.html.pre-tag',
@@ -163,6 +164,7 @@ export function buildFalsePositivesCases() {
     title: 'Inline HTML comment containing math inside prose',
     source: 'Visible <!-- $x^2$ --> text.',
     expect: nonMathExpect(),
+    policy: { kind: 'regression', rules: [] },
   });
 
   // 8. Ordinary prose with multiple dollar signs (potential accidental pairing)

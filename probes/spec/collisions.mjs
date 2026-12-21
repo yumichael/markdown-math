@@ -18,21 +18,21 @@ export function buildCollisionsCases() {
     title: 'Unescaped raw pipe between operands in table cell',
     source: '| Quantity |\n| --- |\n| $a|b$ |',
     expect: inlineMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['a', 'b'] }),
-    policy: { kind: 'observed', rules: ['MATH001'] },
+    policy: { kind: 'observed', rules: ['delimiters'] },
   });
   add({
     id: 'col.pipe.table-escaped',
     title: 'Markdown-escaped pipe inside table math',
     source: '| Quantity |\n| --- |\n| $a\\|b$ |',
     expect: inlineMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['a', 'b'] }),
-    policy: { kind: 'convention', rules: ['MATH010'] },
+    policy: { kind: 'convention', rules: ['table-pipe'] },
   });
   add({
     id: 'col.pipe.table-double-escaped',
     title: 'Double-escaped norm pipe inside table math',
     source: '| Norm |\n| --- |\n| $\\|x\\|$ |',
     expect: inlineMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['x'] }),
-    policy: { kind: 'convention', rules: ['MATH010'] },
+    policy: { kind: 'convention', rules: ['table-pipe'] },
   });
   add({
     id: 'col.pipe.table-lvert-rvert',
@@ -209,7 +209,7 @@ export function buildCollisionsCases() {
     title: 'Double backslash inside inline math',
     source: 'Matrix $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$.',
     expect: inlineMathExpect({ mtable: { rows: 2, cols: 2 }, textContains: ['a', 'b', 'c', 'd'] }),
-    policy: { kind: 'observed', rules: ['MATH004'] },
+    policy: { kind: 'observed', rules: ['markdown-collision'] },
   });
 
   // 5. Angle brackets & HTML tag collisions
@@ -290,7 +290,7 @@ export function buildCollisionsCases() {
     title: 'Single backtick inside dollar math',
     source: 'Grave $a`b$.',
     expect: inlineMathExpect({ textContains: ['a', 'b'] }),
-    policy: { kind: 'regression', rules: ['MATH005'] },
+    policy: { kind: 'regression', rules: ['markdown-collision'] },
   });
   add({
     id: 'col.backtick.pair-inside',
