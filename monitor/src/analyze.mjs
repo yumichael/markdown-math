@@ -395,17 +395,25 @@ export function analyzeCaseHtml(caseSpec, html, { platform }) {
   }
 
   // mtable row/column checks
+  const mtableMatches = (table, spec) => {
+    if (spec.rows != null && table.rows !== spec.rows) return false;
+    if (spec.minRows != null && table.rows < spec.minRows) return false;
+    if (spec.cols != null && !table.colsPerRow.every((c) => c === spec.cols)) return false;
+    return true;
+  };
   if (expect.mtable && renderedItems.length > 0) {
-    const { rows, cols, minRows } = expect.mtable;
-    const match = allMtables.some((t) => {
-      if (rows != null && t.rows !== rows) return false;
-      if (minRows != null && t.rows < minRows) return false;
-      if (cols != null && !t.colsPerRow.every((c) => c === cols)) return false;
-      return true;
-    });
-    if (!match) {
+    if (!allMtables.some((t) => mtableMatches(t, expect.mtable))) {
       semanticIssues.push(
         `mtable mismatch: expected ${JSON.stringify(expect.mtable)}, observed ${JSON.stringify(allMtables)}`,
+      );
+    }
+  }
+  if (expect.mtables && renderedItems.length > 0) {
+    const ok = allMtables.length >= expect.mtables.length
+      && expect.mtables.every((spec, idx) => mtableMatches(allMtables[idx], spec));
+    if (!ok) {
+      semanticIssues.push(
+        `mtables mismatch: expected ${JSON.stringify(expect.mtables)}, observed ${JSON.stringify(allMtables)}`,
       );
     }
   }
