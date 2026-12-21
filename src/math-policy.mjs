@@ -238,6 +238,10 @@ function findFormulaRange(raw, masked, delim, content, cursor) {
   return null;
 }
 
+function stripBlockquotePrefix(line) {
+  return line.replace(/^(?: {0,3}> ?)+/, '');
+}
+
 function formulaStarFlanking(math) {
   const cleaned = `$${math.replace(/\\(?:begin|end)\{[^}]*\}/g, '').replace(/\\\*/g, '')}$`;
   return {
@@ -371,18 +375,26 @@ export function checkMath(source, { render = false } = {}) {
         add(start, 'delimiters', 'Unclosed $$ display math delimiter.');
       }
 
-      if (stack.includes('list_item_open') || detailsDepth > 0) {
+      const inUnsupportedBlock = stack.includes('list_item_open') || detailsDepth > 0;
+      const inBlockquote = stack.includes('blockquote_open');
+      const isAllowedBlock = !inUnsupportedBlock && stack.every((t) => t === 'blockquote_open');
+
+      if (inUnsupportedBlock) {
         add(start, 'unsupported-context', 'Move display math outside lists and <details> blocks; GitHub leaves it literal.');
-      } else if (stack.includes('blockquote_open')) {
-        add(start, 'display-style', 'Move display math outside blockquotes.');
       }
 
-      if (!stack.length && detailsDepth === 0) {
-        if (start > 0 && lines[start - 1].trim() !== '') {
-          add(start, 'display-boundaries', 'Separate display math from preceding prose with a blank line.');
+      if (isAllowedBlock) {
+        if (start > 0) {
+          const prevLine = inBlockquote ? stripBlockquotePrefix(lines[start - 1]) : lines[start - 1];
+          if (prevLine.trim() !== '') {
+            add(start, 'display-boundaries', 'Separate display math from preceding prose with a blank line.');
+          }
         }
-        if (end < lines.length && lines[end].trim() !== '') {
-          add(end - 1, 'display-boundaries', 'Separate display math from following prose with a blank line.');
+        if (end < lines.length) {
+          const nextLine = inBlockquote ? stripBlockquotePrefix(lines[end]) : lines[end];
+          if (nextLine.trim() !== '') {
+            add(end - 1, 'display-boundaries', 'Separate display math from following prose with a blank line.');
+          }
         }
       }
 
@@ -401,8 +413,12 @@ export function checkMath(source, { render = false } = {}) {
       if (!trimmed) {
         add(start, 'display-style', 'Avoid empty display math blocks.');
       } else {
-        if (isClosed && !stack.length && detailsDepth === 0 && (lines[start] !== '$$' || lines[end - 1] !== '$$')) {
-          add(start, 'display-style', 'Use unindented $$ delimiters on their own lines.');
+        if (isClosed && isAllowedBlock) {
+          const openLine = inBlockquote ? stripBlockquotePrefix(lines[start]) : lines[start];
+          const closeLine = inBlockquote ? stripBlockquotePrefix(lines[end - 1]) : lines[end - 1];
+          if (openLine !== '$$' || closeLine !== '$$') {
+            add(start, 'display-style', 'Use unindented $$ delimiters on their own lines.');
+          }
         }
         checkFormula(trimmed, start, true);
       }

@@ -170,7 +170,7 @@ export function buildContextsCases() {
     title: 'Display math inside blockquote',
     source: '> Formula:\n>\n> $$\n> x^2 + \\tau\n> $$',
     expect: displayMathExpect({ container: 'blockquote', textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['display-style'] },
+    policy: { kind: 'observed', rules: [] },
   });
   add({
     id: 'ctx.blockquote.display-same-line',
@@ -190,7 +190,7 @@ export function buildContextsCases() {
     title: 'Display math in GitHub WARNING admonition',
     source: '> [!WARNING]\n>\n> $$\n> x^2 + \\tau\n> $$',
     expect: displayMathExpect({ textContains: ['x', '2', 'τ'] }),
-    policy: { kind: 'convention', rules: ['display-style'] },
+    policy: { kind: 'observed', rules: [] },
   });
 
   // Tables

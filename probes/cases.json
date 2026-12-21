@@ -3720,10 +3720,8 @@
         ]
       },
       "policy": {
-        "kind": "convention",
-        "rules": [
-          "display-style"
-        ]
+        "kind": "observed",
+        "rules": []
       },
       "file": "contexts.md"
     },
@@ -3787,10 +3785,8 @@
         ]
       },
       "policy": {
-        "kind": "convention",
-        "rules": [
-          "display-style"
-        ]
+        "kind": "observed",
+        "rules": []
       },
       "file": "contexts.md"
     },

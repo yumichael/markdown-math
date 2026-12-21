@@ -94,6 +94,6 @@ npm run check:docs
 npm run test:package
 ```
 
-The package smoke test installs a temporary Git snapshot in an isolated consumer with only the documented renderer override and verifies both the initial installation and a locked npm ci. The CI workflow runs the same test. Probes under `probes/` intentionally violate the policy and are outside automated document checks. Follow the [guide](GUIDE.md#tracking-the-boundary) when extending the supported subset.
+The package smoke test installs a temporary Git snapshot in an isolated consumer with only the documented renderer override and verifies both the initial installation and a locked npm ci. The CI workflow runs the same test. Probes under `probes/` intentionally violate the policy and are outside automated document checks. Follow [probes/README.md](probes/README.md#updating-the-policy-and-probes) when extending the supported subset or updating policy rules.
 
 The initial checker and executable fixtures were extracted from [rug](https://github.com/yumichael/rug/tree/1a207caed508b0cebe56a9d9ec98f0c1cfe58ba4).
