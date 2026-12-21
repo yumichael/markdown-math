@@ -4678,8 +4678,10 @@
         "tableRows": 1,
         "tableCols": 1,
         "textContains": [
+          "{",
           "x",
-          "0"
+          "0",
+          "}"
         ]
       },
       "file": "collisions.md"
@@ -7480,7 +7482,10 @@
           "∑",
           "i",
           "n"
-        ]
+        ],
+        "mtable": {
+          "rows": 2
+        }
       },
       "file": "commands.md"
     },
@@ -9836,9 +9841,16 @@
         "display": [
           "display"
         ],
-        "mtable": {
-          "minRows": 2
-        },
+        "mtables": [
+          {
+            "rows": 2,
+            "cols": 2
+          },
+          {
+            "rows": 2,
+            "cols": 2
+          }
+        ],
         "textContains": [
           "g",
           "h",
@@ -9857,9 +9869,16 @@
         "display": [
           "display"
         ],
-        "mtable": {
-          "minRows": 2
-        },
+        "mtables": [
+          {
+            "rows": 2,
+            "cols": 2
+          },
+          {
+            "rows": 2,
+            "cols": 2
+          }
+        ],
         "textContains": [
           "A",
           "1",
@@ -9881,9 +9900,16 @@
         "display": [
           "display"
         ],
-        "mtable": {
-          "minRows": 2
-        },
+        "mtables": [
+          {
+            "rows": 2,
+            "cols": 2
+          },
+          {
+            "rows": 2,
+            "cols": 2
+          }
+        ],
         "textContains": [
           "1",
           "0"

@@ -227,19 +227,19 @@ export function buildEnvironmentsCases() {
     id: 'env.nested.cases-in-aligned',
     title: 'Nested cases inside aligned environment',
     source: '$$\n\\begin{aligned}\ng(x) &= \\begin{cases} 1 & x > 0 \\\\ 0 & x \\le 0 \\end{cases} \\\\\nh(x) &= 1 - g(x)\n\\end{aligned}\n$$',
-    expect: displayMathExpect({ mtable: { minRows: 2 }, textContains: ['g', 'h', 'x'] }),
+    expect: displayMathExpect({ mtables: [{ rows: 2, cols: 2 }, { rows: 2, cols: 2 }], textContains: ['g', 'h', 'x'] }),
   });
   add({
     id: 'env.nested.pmatrix-in-aligned',
     title: 'Nested pmatrix inside aligned environment',
     source: '$$\n\\begin{aligned}\nA &= \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} \\\\\nB &= A^2\n\\end{aligned}\n$$',
-    expect: displayMathExpect({ mtable: { minRows: 2 }, textContains: ['A', '1', '2', '3', '4', 'B'] }),
+    expect: displayMathExpect({ mtables: [{ rows: 2, cols: 2 }, { rows: 2, cols: 2 }], textContains: ['A', '1', '2', '3', '4', 'B'] }),
   });
   add({
     id: 'env.nested.block-pmatrix',
     title: 'Block matrix (pmatrix nested inside pmatrix)',
     source: '$$\n\\begin{pmatrix}\n\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} & 0 \\\\\n0 & 1\n\\end{pmatrix}\n$$',
-    expect: displayMathExpect({ mtable: { minRows: 2 }, textContains: ['1', '0'] }),
+    expect: displayMathExpect({ mtables: [{ rows: 2, cols: 2 }, { rows: 2, cols: 2 }], textContains: ['1', '0'] }),
   });
 
   // 6. Single-row environments (no row break needed — positive control)

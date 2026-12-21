@@ -301,3 +301,21 @@ test('formatDiffMarkdown surfaces added and removed baseline coverage counts', (
   assert.match(md, /newCase/);
   assert.match(md, /oldCase/);
 });
+
+test('enforces expect.mtables for nested matrix row counts', () => {
+  const collapsedInner = analyzeCaseHtml(
+    { id: 'env.nested.block-pmatrix', expect: { mathCount: 1, display: ['display'], mtables: [{ rows: 2, cols: 2 }, { rows: 2, cols: 2 }] } },
+    '<math-renderer class="js-display-math"><math display="block"><mtable><mtr><mtd><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></math-renderer>',
+    { platform: 'github' },
+  );
+  assert.equal(collapsedInner.status, 'altered');
+  assert.equal(collapsedInner.matchesExpectation, false);
+
+  const intactInner = analyzeCaseHtml(
+    { id: 'env.nested.block-pmatrix', expect: { mathCount: 1, display: ['display'], mtables: [{ rows: 2, cols: 2 }, { rows: 2, cols: 2 }] } },
+    '<math-renderer class="js-display-math"><math display="block"><mtable><mtr><mtd><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable></math></math-renderer>',
+    { platform: 'github' },
+  );
+  assert.equal(intactInner.status, 'rendered');
+  assert.equal(intactInner.matchesExpectation, true);
+});

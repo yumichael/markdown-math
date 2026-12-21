@@ -58,7 +58,7 @@ export function buildCollisionsCases() {
     id: 'col.pipe.table-set-builder',
     title: 'Set-builder notation with mid in table cell',
     source: '| Set |\n| --- |\n| $\\{x \\in \\mathbb{Z} \\mid x > 0\\}$ |',
-    expect: inlineMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['x', '0'] }),
+    expect: inlineMathExpect({ container: 'table', tableRows: 1, tableCols: 1, textContains: ['{', 'x', '0', '}'] }),
   });
   add({
     id: 'col.pipe.prose-abs',

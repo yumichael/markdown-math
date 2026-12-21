@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "platform": "github",
   "meta": {
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "repo": "yumichael/markdown-math",
     "sourceRevision": "6568d4f1aa8d89350e8a5b04f0e73b6e0dce26e4",
     "method": "Playwright Chromium against public GitHub blob pages",
@@ -2426,8 +2426,8 @@
       ]
     },
     "cmd.largeop.substack": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "altered",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
@@ -2442,6 +2442,9 @@
       ],
       "mathml": [
         "<math><munder><mo>∑</mo><mtable><mtr><mtd><mn>0</mn><mo><</mo><mi>i</mi><mo><</mo><mi>n</mi><mtext></mtext><mi>i</mi><mtext>odd</mtext></mtd></mtr></mtable></munder><msub><mi>a</mi><mi>i</mi></msub></math>"
+      ],
+      "reasons": [
+        "mtable mismatch: expected {\"rows\":2}, observed [{\"rows\":1,\"colsPerRow\":[1]}]"
       ]
     },
     "cmd.largeop.sum": {
@@ -3617,14 +3620,18 @@
       ]
     },
     "col.pipe.table-set-builder": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "altered",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "inline"
       ],
       "mathml": [
         "<math><mrow><mi>x</mi><mo>∈</mo><mi mathvariant=\"double-struck\">Z</mi><mo>∣</mo><mi>x</mi><mo>></mo><mn>0</mn></mrow></math>"
+      ],
+      "reasons": [
+        "expected math token \"{\" missing from \"x ∈ Z ∣ x > 0\"",
+        "expected math token \"}\" missing from \"x ∈ Z ∣ x > 0\""
       ]
     },
     "col.star.across-two-formulas": {
@@ -5616,8 +5623,8 @@
       ]
     },
     "env.nested.block-pmatrix": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "altered",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
@@ -5639,11 +5646,14 @@
       ],
       "mathml": [
         "<math><mrow><mo>(</mo><mtable><mtr><mtd><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn><mtext></mtext><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+      ],
+      "reasons": [
+        "mtables mismatch: expected [{\"rows\":2,\"cols\":2},{\"rows\":2,\"cols\":2}], observed [{\"rows\":2,\"colsPerRow\":[2,2]},{\"rows\":1,\"colsPerRow\":[3]}]"
       ]
     },
     "env.nested.cases-in-aligned": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "altered",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
@@ -5665,11 +5675,14 @@
       ],
       "mathml": [
         "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mstyle><mi></mi><mo>=</mo><mrow><mo>{</mo><mtable columnalign=\"left left\"><mtr><mtd><mn>1</mn></mtd><mtd><mi>x</mi><mo>></mo><mn>0</mn><mtext></mtext><mn>0</mn></mtd><mtd><mi>x</mi><mo>≤</mo><mn>0</mn></mtd></mtr></mtable><mo></mo></mrow></mstyle></mtd></mtr><mtr><mtd><mi>h</mi><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mstyle><mi></mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>g</mi><mo>(</mo><mi>x</mi><mo>)</mo></mstyle></mtd></mtr></mtable></math>"
+      ],
+      "reasons": [
+        "mtables mismatch: expected [{\"rows\":2,\"cols\":2},{\"rows\":2,\"cols\":2}], observed [{\"rows\":2,\"colsPerRow\":[2,2]},{\"rows\":1,\"colsPerRow\":[3]}]"
       ]
     },
     "env.nested.pmatrix-in-aligned": {
-      "status": "rendered",
-      "matchesExpectation": true,
+      "status": "altered",
+      "matchesExpectation": false,
       "mathCount": 1,
       "display": [
         "display"
@@ -5691,6 +5704,9 @@
       ],
       "mathml": [
         "<math><mtable columnalign=\"right left\" displaystyle=\"true\"><mtr><mtd><mi>A</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>2</mn><mtext></mtext><mn>3</mn></mtd><mtd><mn>4</mn></mtd></mtr></mtable><mo>)</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mi>B</mi></mtd><mtd><mstyle><mi></mi><mo>=</mo><msup><mi>A</mi><mn>2</mn></msup></mstyle></mtd></mtr></mtable></math>"
+      ],
+      "reasons": [
+        "mtables mismatch: expected [{\"rows\":2,\"cols\":2},{\"rows\":2,\"cols\":2}], observed [{\"rows\":2,\"colsPerRow\":[2,2]},{\"rows\":1,\"colsPerRow\":[3]}]"
       ]
     },
     "env.pmatrix.2x1-column": {

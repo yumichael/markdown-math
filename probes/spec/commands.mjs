@@ -216,7 +216,10 @@ export function buildCommandsCases() {
       id: `cmd.largeop.${slug}`,
       title: `Large operator ${slug}`,
       source: `$$\n${tex}\n$$`,
-      expect: displayMathExpect({ textContains: tokens }),
+      expect: displayMathExpect({
+        textContains: tokens,
+        ...(slug === 'substack' ? { mtable: { rows: 2 } } : {}),
+      }),
     });
   }
 
