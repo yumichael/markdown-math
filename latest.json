@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-21T01:09:47.051Z",
+  "sourceRevision": "f993348978076c55eb1959efb5a001393da54139",
+  "githubRef": "f993348978076c55eb1959efb5a001393da54139",
+  "fingerprint": null,
+  "meaningfulCount": 0,
+  "infraErrorCount": 0,
+  "platforms": [
+    {
+      "platform": "github",
+      "versions": {
+        "chromium": "161.0.8219.4",
+        "mathRendererAssets": [
+          "https://github.githubassets.com/assets/chunk-lazy-element-math-renderer-fd04ef23166d3e17.js"
+        ],
+        "node": "v26.15.1"
+      },
+      "summary": {
+        "total": 595,
+        "matchesExpectation": 414,
+        "regressions": 0,
+        "improvements": 0,
+        "behaviorChanges": 0,
+        "informational": 0,
+        "addedCases": 0,
+        "removedCases": 0,
+        "infraErrors": 0,
+        "meaningfulCount": 0
+      }
+    },
+    {
+      "platform": "vscode",
+      "versions": {
+        "vscode": "1.151.1",
+        "katex": "0.16.47",
+        "mathEnabled": true,
+        "node": "v26.15.1"
+      },
+      "summary": {
+        "total": 595,
+        "matchesExpectation": 541,
+        "regressions": 0,
+        "improvements": 0,
+        "behaviorChanges": 0,
+        "informational": 0,
+        "addedCases": 0,
+        "removedCases": 0,
+        "infraErrors": 0,
+        "meaningfulCount": 0
+      }
+    },
+    {
+      "platform": "vscode-webview",
+      "versions": null,
+      "summary": {
+        "total": 8,
+        "matchesExpectation": 8,
+        "regressions": 0,
+        "improvements": 0,
+        "behaviorChanges": 0,
+        "informational": 0,
+        "addedCases": 0,
+        "removedCases": 0,
+        "infraErrors": 0,
+        "meaningfulCount": 0
+      }
+    },
+    {
+      "platform": "local-reference",
+      "versions": {
+        "markdown-it": "15.1.1",
+        "@vscode/markdown-it-katex": "1.1.2",
+        "katex": "0.19.1",
+        "node": "v26.15.1"
+      },
+      "summary": {
+        "total": 595,
+        "matchesExpectation": 536,
+        "regressions": 0,
+        "improvements": 0,
+        "behaviorChanges": 0,
+        "informational": 0,
+        "addedCases": 0,
+        "removedCases": 0,
+        "infraErrors": 0,
+        "meaningfulCount": 0
+      }
+    }
+  ]
+}
